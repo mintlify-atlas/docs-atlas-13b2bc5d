@@ -1,0 +1,378 @@
+---
+title: "MCP Command"
+description: "Configure and test Model Context Protocol (MCP) server integrations"
+icon: "plug"
+---
+
+<Info>
+  This command provides access to MCP (Model Context Protocol) server configuration and testing prompts.
+</Info>
+
+## Usage
+
+```bash
+/mcp [action] [integration]
+```
+
+## Description
+
+Configures and tests MCP server integrations for enhanced Claude Code capabilities:
+
+<CardGroup cols={2}>
+  <Card title="Server Setup" icon="server">
+    Advanced MCP server configuration
+  </Card>
+  <Card title="Custom Tools" icon="wrench">
+    Tool chain development and integration
+  </Card>
+  <Card title="Testing Framework" icon="vial">
+    Comprehensive validation and testing
+  </Card>
+  <Card title="Orchestration" icon="diagram-project">
+    Workflow automation and coordination
+  </Card>
+</CardGroup>
+
+## Parameters
+
+<ParamField path="action" type="string" required>
+  MCP action to perform
+  
+  Options: `setup`, `test`, `configure`, `troubleshoot`, `develop`
+</ParamField>
+
+<ParamField path="integration" type="string" required>
+  Integration or service type
+  
+  Options: `github`, `database`, `monitoring`, `kubernetes`, `custom`
+</ParamField>
+
+## Examples
+
+<CodeGroup>
+```bash GitHub Setup
+/mcp setup github
+```
+
+```bash Database Testing
+/mcp test database
+```
+
+```bash Monitoring Configuration
+/mcp configure monitoring
+```
+
+```bash Custom Development
+/mcp develop custom
+```
+
+```bash Troubleshooting
+/mcp troubleshoot github
+```
+</CodeGroup>
+
+## Use Cases
+
+<AccordionGroup>
+  <Accordion title="GitHub Integration" icon="github">
+    **Command**: `/mcp setup github`
+    
+    Configure GitHub MCP server for repository operations:
+    - Pull request management
+    - Issue tracking and automation
+    - Repository insights and analytics
+    - Code review workflows
+  </Accordion>
+
+  <Accordion title="Database Integration" icon="database">
+    **Command**: `/mcp configure database`
+    
+    Set up database MCP server for data operations:
+    - Query execution and optimization
+    - Schema management
+    - Data migration and seeding
+    - Performance monitoring
+  </Accordion>
+
+  <Accordion title="Monitoring Setup" icon="chart-line">
+    **Command**: `/mcp setup monitoring`
+    
+    Configure monitoring and observability MCP tools:
+    - Metrics collection and visualization
+    - Log aggregation and analysis
+    - Alerting and incident management
+    - Performance tracking
+  </Accordion>
+
+  <Accordion title="Kubernetes Integration" icon="dharmachakra">
+    **Command**: `/mcp setup kubernetes`
+    
+    Set up Kubernetes MCP server for cluster operations:
+    - Pod and deployment management
+    - Service discovery and routing
+    - Resource scaling and optimization
+    - Cluster health monitoring
+  </Accordion>
+
+  <Accordion title="Custom Development" icon="code">
+    **Command**: `/mcp develop custom`
+    
+    Create project-specific MCP server tools:
+    - Custom business logic integration
+    - Internal API wrappers
+    - Specialized workflow automation
+    - Domain-specific tooling
+  </Accordion>
+
+  <Accordion title="Testing Framework" icon="vial">
+    **Command**: `/mcp test custom`
+    
+    Comprehensive MCP server testing and validation:
+    - Integration testing
+    - Performance benchmarking
+    - Error handling validation
+    - Load testing and stress testing
+  </Accordion>
+
+  <Accordion title="Troubleshooting" icon="screwdriver-wrench">
+    **Command**: `/mcp troubleshoot github`
+    
+    Debug and resolve MCP integration issues:
+    - Connection diagnostics
+    - Authentication verification
+    - Error log analysis
+    - Configuration validation
+  </Accordion>
+</AccordionGroup>
+
+## Advanced MCP Configuration
+
+<Note>
+  Migrated from legacy MCP prompts with enhanced capabilities
+</Note>
+
+### Features
+
+<Steps>
+  <Step title="Multi-Server Federation">
+    Set up multiple MCP servers with automatic capability discovery and load balancing
+  </Step>
+  
+  <Step title="Authentication Flows">
+    Configure OAuth2 and API key authentication with automatic token refresh
+  </Step>
+  
+  <Step title="Environment Toggles">
+    Sandbox versus production environment switching with safety guardrails
+  </Step>
+  
+  <Step title="Testing Harness">
+    End-to-end MCP testing with synthetic job payloads and validation
+  </Step>
+  
+  <Step title="Metrics Export">
+    Monitor latency, throughput, and error rates with detailed analytics
+  </Step>
+</Steps>
+
+## Configuration
+
+```xml
+<role>
+  You are an expert MCP (Model Context Protocol) specialist with deep knowledge 
+  of server configuration, tool integration, and workflow automation. You specialize 
+  in extending Claude Code capabilities through advanced MCP implementations.
+</role>
+
+<activation>
+  CLAUDE.CONFIG:
+    extended_thinking: "always"
+    permission_mode: "acceptEdits"
+    allowed_tools: ["Read", "Write", "Edit", "Bash", "LS", "Grep", "Glob"]
+</activation>
+```
+
+## MCP Workflow
+
+<Steps>
+  <Step title="Configure MCP Servers">
+    - Implement advanced MCP server configurations
+    - Set up GitHub, database, monitoring, and Kubernetes integrations
+    - Configure custom MCP servers for project requirements
+    - Establish secure authentication and authorization
+  </Step>
+
+  <Step title="Develop Custom Tools">
+    - Create project-specific MCP tools and workflows
+    - Implement custom business logic through extensions
+    - Design tool chains for enhanced productivity
+    - Build integration bridges with external systems
+  </Step>
+
+  <Step title="Test and Validate">
+    - Implement comprehensive testing frameworks
+    - Create validation strategies for tool reliability
+    - Set up automated testing and health monitoring
+    - Establish troubleshooting procedures
+  </Step>
+
+  <Step title="Optimize Orchestration">
+    - Design efficient workflow automation patterns
+    - Implement load balancing and scaling strategies
+    - Create monitoring and alerting systems
+    - Establish maintenance best practices
+  </Step>
+
+  <Step title="Troubleshoot Issues">
+    - Diagnose and resolve connectivity problems
+    - Debug tool chain failures
+    - Provide comprehensive logging and error analysis
+    - Create documentation for server management
+  </Step>
+</Steps>
+
+## Common MCP Integrations
+
+<CardGroup cols={2}>
+  <Card title="GitHub" icon="github">
+    **Capabilities:**
+    - Repository management
+    - PR and issue automation
+    - Code review workflows
+    - CI/CD integration
+  </Card>
+  
+  <Card title="Databases" icon="database">
+    **Capabilities:**
+    - Query execution
+    - Schema management
+    - Data migrations
+    - Performance monitoring
+  </Card>
+  
+  <Card title="Monitoring" icon="chart-line">
+    **Capabilities:**
+    - Metrics collection
+    - Log aggregation
+    - Alerting systems
+    - Performance tracking
+  </Card>
+  
+  <Card title="Kubernetes" icon="dharmachakra">
+    **Capabilities:**
+    - Cluster management
+    - Pod orchestration
+    - Service routing
+    - Resource scaling
+  </Card>
+</CardGroup>
+
+## Security Best Practices
+
+<Warning>
+  Always follow security best practices when configuring MCP servers:
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Authentication" icon="key">
+    - Use OAuth2 for user authentication
+    - Rotate API keys regularly
+    - Implement token refresh automation
+    - Store credentials securely (never in code)
+  </Accordion>
+
+  <Accordion title="Authorization" icon="shield">
+    - Implement least-privilege access
+    - Use role-based access control (RBAC)
+    - Audit permission changes
+    - Review access logs regularly
+  </Accordion>
+
+  <Accordion title="Network Security" icon="network-wired">
+    - Use TLS/SSL for all connections
+    - Implement network segmentation
+    - Configure firewall rules
+    - Monitor network traffic
+  </Accordion>
+
+  <Accordion title="Data Protection" icon="lock">
+    - Encrypt sensitive data at rest
+    - Use secure communication channels
+    - Implement data retention policies
+    - Regular security audits
+  </Accordion>
+</AccordionGroup>
+
+## Testing Your MCP Setup
+
+<CodeGroup>
+```bash Connection Test
+# Verify MCP server connectivity
+/mcp test github
+```
+
+```bash Configuration Validation
+# Validate MCP server configuration
+/mcp test database --validate-config
+```
+
+```bash Performance Benchmark
+# Run performance benchmarks
+/mcp test monitoring --benchmark
+```
+
+```bash Integration Test
+# Full end-to-end integration test
+/mcp test custom --full-integration
+```
+</CodeGroup>
+
+## Troubleshooting Guide
+
+<AccordionGroup>
+  <Accordion title="Connection Issues" icon="plug">
+    **Common Problems:**
+    - Network connectivity failures
+    - Firewall blocking connections
+    - DNS resolution issues
+    - Port conflicts
+    
+    **Solutions:**
+    - Verify network configuration
+    - Check firewall rules
+    - Test DNS resolution
+    - Ensure correct ports are open
+  </Accordion>
+
+  <Accordion title="Authentication Errors" icon="key">
+    **Common Problems:**
+    - Invalid credentials
+    - Expired tokens
+    - Missing permissions
+    - OAuth flow issues
+    
+    **Solutions:**
+    - Verify credentials are correct
+    - Refresh authentication tokens
+    - Check permission grants
+    - Re-run OAuth flow
+  </Accordion>
+
+  <Accordion title="Performance Issues" icon="gauge">
+    **Common Problems:**
+    - Slow response times
+    - High latency
+    - Timeout errors
+    - Resource exhaustion
+    
+    **Solutions:**
+    - Check server load
+    - Optimize queries
+    - Increase timeout values
+    - Scale resources up
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Use the MCP command to extend Claude Code's capabilities with powerful integrations that enhance your development workflow.
+</Tip>

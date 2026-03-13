@@ -1,0 +1,330 @@
+---
+title: "validate-environment"
+description: "Check if development environment is properly configured for command execution"
+---
+
+Performs comprehensive validation of the development environment and tooling to ensure proper configuration for executing commands.
+
+## Usage
+
+```bash
+/validate-environment
+```
+
+## Description
+
+Automatically validates the development environment across multiple dimensions and provides actionable remediation steps for any identified issues.
+
+## Validation Categories
+
+### Claude Code Environment
+
+**Installation**
+- Claude Code version and update status
+- Installation completeness
+- Update availability
+
+**Configuration**
+- .claude/ directory structure
+- Settings file validity
+- Permission configurations
+- Custom command availability
+
+**Workflows**
+- Workflow definition validation
+- Dependency resolution
+- Integration configurations
+
+**Memory**
+- Session memory status
+- Context management
+- History retention
+
+### Development Tools
+
+**Version Control**
+- Git installation and version
+- Git configuration (user.name, user.email)
+- Authentication status (SSH keys, tokens)
+- Repository access
+
+**Package Managers**
+- npm/yarn availability and configuration
+- pip/poetry for Python projects
+- cargo for Rust projects
+- go mod for Go projects
+
+**Build Tools**
+- Compiler/interpreter versions
+- Build system setup
+- Dependency resolution
+
+**Testing Frameworks**
+- Test runner installation
+- Configuration validation
+- Coverage tools availability
+
+**Code Quality Tools**
+- Linter installation (ESLint, flake8, etc.)
+- Formatter setup (Prettier, Black, etc.)
+- Static analysis tools
+
+### External Integrations
+
+**GitHub/GitLab**
+- API access tokens
+- Authentication status
+- Permissions validation
+- Rate limit status
+
+**Cloud Providers**
+- AWS CLI tools and authentication
+- GCP SDK and credentials
+- Azure CLI configuration
+
+**Container Platforms**
+- Docker installation and access
+- Podman availability
+- Container registry access
+
+**Monitoring Services**
+- APM tool integration
+- Logging service connections
+- Alert system configuration
+
+**Security Tools**
+- Security scanner availability
+- Vulnerability database updates
+- SAST/DAST tool configuration
+
+**Database Connections**
+- Database client tools
+- Connection string validity
+- Authentication credentials
+- Network connectivity
+
+### MCP Server Status
+
+**Server Availability**
+- Configured MCP servers running
+- Server health checks
+- Response time validation
+
+**Tool Functionality**
+- MCP tool responsiveness
+- Permission validation
+- Error rate monitoring
+
+**Resource Access**
+- MCP resource availability
+- Data freshness
+- Cache status
+
+**Authentication**
+- Server authentication status
+- Token validity
+- Expiration warnings
+
+**Performance**
+- Response time benchmarks
+- Reliability metrics
+- Connection stability
+
+### Security Configuration
+
+**Secrets Management**
+- Environment variable handling
+- Secret storage validation
+- Credential encryption status
+
+**Access Controls**
+- File permission validation
+- User access verification
+- Privilege escalation checks
+
+**Network Security**
+- Firewall configuration
+- Proxy settings validation
+- SSL/TLS configuration
+
+**Certificate Validation**
+- SSL certificate status
+- Expiration date checking
+- Certificate chain validation
+
+**Compliance Tools**
+- Security scanning tools
+- Compliance checking tools
+- Audit logging status
+
+### Project-Specific Requirements
+
+**Dependencies**
+- Project dependency installation
+- Version compatibility checks
+- Transitive dependency resolution
+
+**Environment Variables**
+- Required configuration variables
+- Variable value validation
+- Secret detection
+
+**Database Schema**
+- Database connectivity
+- Schema migration status
+- Data integrity checks
+
+**Service Dependencies**
+- External service availability
+- Configuration validation
+- Network connectivity
+
+## Validation Results
+
+### Health Score (0-100%)
+
+- **90-100%**: Excellent - Ready for all operations
+- **80-89%**: Good - Minor issues, most operations will work
+- **70-79%**: Fair - Some limitations, targeted operations recommended
+- **60-69%**: Poor - Significant gaps, setup required
+- **Below 60%**: Critical - Environment setup required
+
+### Issue Severity Levels
+
+- **Critical**: Blocks essential functionality
+- **High**: Limits advanced capabilities
+- **Medium**: Reduces efficiency or reliability
+- **Low**: Minor improvements for optimal experience
+- **Info**: Recommendations for enhanced functionality
+
+## Example Validation Report
+
+```
+Claude Code Environment Validation Report
+==========================================
+
+Overall Health Score: 85/100 (Good)
+
+✓ Claude Code Installation: v1.2.3 (Latest)
+✓ Configuration: .claude/ directory properly configured
+⚠️  MCP Servers: GitHub server authentication expires in 5 days
+✓ Development Tools: All required tools available
+❌ Security Configuration: Secrets found in environment variables
+✓ Project Dependencies: All dependencies satisfied
+
+Priority Actions:
+1. [High] Renew GitHub token for MCP server
+   Command: /auth github
+   Estimated time: 5 minutes
+
+2. [Medium] Move secrets to secure storage
+   Command: /setup secrets-manager
+   Estimated time: 15 minutes
+
+3. [Low] Update Docker to latest version
+   Command: docker update
+   Estimated time: 10 minutes
+
+Estimated Total Setup Time: 30 minutes
+```
+
+## Remediation Guidance
+
+### Automatic Fixes
+
+Issues that can be resolved automatically:
+- Missing configuration file creation
+- Package installation and updates
+- Permission adjustments
+- Basic tool configuration
+
+### Guided Setup
+
+Step-by-step instructions for:
+- Authentication setup for external services
+- Complex tool configuration
+- Integration setup procedures
+- Security configuration hardening
+
+### Environment-Specific Instructions
+
+**macOS**
+- Homebrew package management
+- Keychain integration
+- Xcode command line tools
+
+**Linux**
+- Distribution-specific package managers
+- systemd service configuration
+- AppArmor/SELinux considerations
+
+**Windows/WSL**
+- WSL 2 configuration
+- Windows Terminal setup
+- Cross-platform path handling
+
+**Container Environments**
+- Docker-in-Docker configuration
+- Volume mount permissions
+- Network configuration
+
+## Continuous Monitoring
+
+### Daily Health Checks
+
+- Automated environment status monitoring
+- Token expiration tracking
+- Service availability validation
+- Configuration drift detection
+
+### Proactive Alerts
+
+- Expiring tokens (7-day warning)
+- Failing services
+- Security vulnerabilities
+- Configuration changes
+
+### Trend Analysis
+
+- Environment health over time
+- Degradation pattern detection
+- Improvement tracking
+- Correlation with issues
+
+### Team Dashboards
+
+- Shared environment status
+- Team health overview
+- Common issues tracking
+- Best practice compliance
+
+## Integration with Commands
+
+### Auto-Validation
+
+Runs automatically before:
+- Complex workflow execution
+- Multi-step operations
+- External service integration
+- Deployment operations
+
+### Smart Routing
+
+Redirects to appropriate setup commands:
+- Missing dependencies → installation guide
+- Authentication issues → auth setup
+- Configuration problems → configuration wizard
+
+### Progress Tracking
+
+- Monitors environment improvements
+- Tracks remediation progress
+- Validates fixes
+- Updates health score
+
+## Related Commands
+
+- `/setup` - Initial environment setup
+- `/auth` - Authentication configuration
+- `/health-check` - System health validation
+- `/smart-suggest` - Context-aware recommendations

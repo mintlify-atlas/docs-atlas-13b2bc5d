@@ -1,0 +1,200 @@
+---
+title: "monitor"
+description: "Comprehensive monitoring setup with observability best practices"
+---
+
+Implements comprehensive monitoring setup with observability best practices including metrics, logs, traces, and alerts for production systems.
+
+## Usage
+
+```bash
+/monitor [component] [provider]
+```
+
+## Parameters
+
+- **component**: app, infra, database, api, all (default: all)
+- **provider**: datadog, prometheus, newrelic, grafana, cloudwatch (default: auto-detect)
+
+## Examples
+
+```bash
+/monitor
+/monitor app datadog
+/monitor database prometheus
+/monitor all grafana
+```
+
+## Key Features
+
+### Application Monitoring
+
+- **Performance Metrics**: Response time, throughput, latency tracking
+- **Error Tracking**: Error rates, exception reporting, stack traces
+- **User Experience**: Real user monitoring, session replay
+- **Custom Business Metrics**: Business KPI tracking and dashboards
+
+### Infrastructure Monitoring
+
+- **Resource Utilization**: CPU, memory, disk, network metrics
+- **Container Orchestration**: Kubernetes/Docker metrics
+- **Cloud Service Health**: AWS/GCP/Azure service monitoring
+- **Capacity Planning**: Trend analysis and forecasting
+
+### Database Monitoring
+
+- **Query Performance**: Slow query detection and analysis
+- **Connection Pool**: Connection usage and health monitoring
+- **Replication Lag**: Master-replica synchronization tracking
+- **Storage Utilization**: Disk space and growth monitoring
+
+### API Monitoring
+
+- **Endpoint Performance**: Per-endpoint response times
+- **Rate Limiting**: API quota usage and throttling
+- **Error Rates**: 4xx/5xx error tracking
+- **Dependency Health**: Third-party service availability
+
+## Alerting Configuration
+
+### Intelligent Threshold Setting
+
+- Baseline establishment from historical data
+- Anomaly detection using machine learning
+- Dynamic thresholds based on traffic patterns
+- Multi-condition alert rules
+
+### Alert Routing
+
+- Severity-based escalation paths
+- On-call rotation integration
+- PagerDuty/Opsgenie integration
+- Slack/Teams notification channels
+
+### Runbook Automation
+
+- Automated diagnostic data collection
+- Remediation action suggestions
+- Historical incident context
+- Root cause analysis assistance
+
+## Dashboard Creation
+
+### Auto-Generated Dashboards
+
+- Service overview (golden signals)
+- Infrastructure health (resource usage)
+- Application performance (APM metrics)
+- Business metrics (custom KPIs)
+
+### SLI/SLO Tracking
+
+- Service Level Indicator definition
+- Service Level Objective monitoring
+- Error budget tracking
+- Compliance reporting
+
+### Custom Views
+
+- Team-specific dashboards
+- Executive summary views
+- Incident response dashboards
+- Capacity planning views
+
+## Monitoring Stack Setup
+
+### Prometheus + Grafana
+
+- Metric collection and storage
+- Visualization and dashboards
+- Alertmanager integration
+- Long-term retention configuration
+
+### Datadog
+
+- Unified monitoring platform
+- APM and distributed tracing
+- Log management integration
+- Synthetic monitoring
+
+### CloudWatch (AWS)
+
+- Native AWS service monitoring
+- Custom metrics and logs
+- Lambda function monitoring
+- Cost optimization insights
+
+### New Relic
+
+- Full-stack observability
+- Transaction tracing
+- Error analytics
+- Deployment tracking
+
+## Observability Best Practices
+
+### The Three Pillars
+
+1. **Metrics**: Quantitative measurements over time
+2. **Logs**: Detailed event records for debugging
+3. **Traces**: Request flow through distributed systems
+
+### Instrumentation
+
+- Application code instrumentation
+- Automatic metric collection
+- Structured logging implementation
+- Distributed tracing setup
+
+### Data Retention
+
+- High-resolution recent data (hours/days)
+- Aggregated historical data (weeks/months)
+- Long-term trend storage (years)
+- Compliance and audit requirements
+
+## Performance Optimization
+
+### Metric Collection Efficiency
+
+- Sampling strategies for high-volume metrics
+- Metric aggregation and rollups
+- Push vs. pull model selection
+- Cardinality management
+
+### Cost Management
+
+- Metric usage analysis
+- Retention policy optimization
+- Dashboard query optimization
+- Alert noise reduction
+
+## Integration Features
+
+### CI/CD Integration
+
+- Deployment event tracking
+- Performance regression detection
+- Automated rollback triggers
+- Release health monitoring
+
+### Incident Management
+
+- Automatic incident creation
+- Context enrichment for incidents
+- Postmortem generation
+- SLA compliance tracking
+
+### Development Workflow
+
+- Local development monitoring
+- Staging environment parity
+- Feature flag monitoring
+- A/B test metrics
+
+## Related Commands
+
+- `/health-check` - System health validation
+- `/optimize` - Performance optimization
+- `/incident-response` - Incident handling
+- `/deploy` - Deployment with monitoring

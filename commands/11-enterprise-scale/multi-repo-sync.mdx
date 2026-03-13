@@ -1,0 +1,555 @@
+---
+title: "/multi-repo-sync"
+description: "Synchronize changes across multiple repositories"
+icon: "arrows-rotate"
+---
+
+## Overview
+
+The `/multi-repo-sync` command provides sophisticated multi-repository synchronization and coordination capabilities for managing complex polyrepo environments.
+
+<Note>
+Essential for coordinating changes, releases, and deployments across distributed repository architectures.
+</Note>
+
+## Command Structure
+
+```bash
+/multi-repo-sync [action] [scope] [strategy] [parameters]
+```
+
+### Parameters
+
+<ParamField path="action" type="string" required>
+  Synchronization action
+  - `coordinate` - Coordinate changes across repos
+  - `sync` - Synchronize code and dependencies
+  - `release` - Coordinate releases
+  - `migrate` - Migrate changes
+  - `analyze` - Analyze sync status
+  - `govern` - Apply governance policies
+</ParamField>
+
+<ParamField path="scope" type="string" required>
+  Synchronization scope
+  - `organization` - All organizational repositories
+  - `team` - Team repositories
+  - `project` - Project repositories
+  - `service` - Service repositories
+  - `component` - Component repositories
+</ParamField>
+
+<ParamField path="strategy" type="string" default="hybrid">
+  Synchronization strategy
+  - `atomic` - Atomic cross-repo changes
+  - `staged` - Staged rollout
+  - `independent` - Independent repository updates
+  - `hybrid` - Hybrid approach
+  - `federated` - Federated synchronization
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash Coordinate Breaking Change
+/multi-repo-sync coordinate organization atomic --breaking-change --api-v2
+```
+
+```bash Dependency Update
+/multi-repo-sync sync team hybrid --dependencies=automatic --security-patch
+```
+
+```bash Release Coordination
+/multi-repo-sync release project staged --version=2.0.0 --changelog
+```
+
+```bash Governance Sync
+/multi-repo-sync govern organization federated --compliance=soc2
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Change Coordination" icon="shuffle">
+    Coordinate atomic changes across multiple repositories
+  </Card>
+  <Card title="Dependency Sync" icon="link">
+    Automatically synchronize shared dependencies
+  </Card>
+  <Card title="Release Management" icon="tags">
+    Coordinate releases and version bumps
+  </Card>
+  <Card title="Branch Strategy" icon="code-branch">
+    Unified branch and merge strategies
+  </Card>
+</CardGroup>
+
+## Repository Coordination
+
+<Steps>
+  <Step title="Repository Discovery">
+    Discover and catalog repositories in scope
+    
+    ```bash
+    # Repository inventory
+    - Scan organization for all repositories
+    - Classify by type and ownership
+    - Identify repository relationships
+    - Map dependency networks
+    ```
+  </Step>
+  
+  <Step title="Dependency Analysis">
+    Analyze cross-repository dependencies
+    
+    <Accordion title="Dependency Types">
+      - **Code Dependencies**: Package and library dependencies
+      - **Build Dependencies**: Build tool and configuration dependencies
+      - **API Dependencies**: Service-to-service API dependencies
+      - **Data Dependencies**: Shared data schemas and contracts
+      - **Deployment Dependencies**: Infrastructure and deployment order
+    </Accordion>
+  </Step>
+  
+  <Step title="Change Planning">
+    Plan synchronized changes
+    
+    <CardGroup cols={2}>
+      <Card title="Impact Analysis" icon="wave-pulse">
+        Analyze the impact of proposed changes
+      </Card>
+      <Card title="Dependency Order" icon="arrow-down-1-9">
+        Determine optimal change sequencing
+      </Card>
+    </CardGroup>
+  </Step>
+  
+  <Step title="Synchronized Execution">
+    Execute changes across repositories
+    
+    - Create coordinated branches
+    - Apply changes in dependency order
+    - Run tests and validation
+    - Create coordinated pull requests
+  </Step>
+  
+  <Step title="Verification">
+    Verify synchronization success
+    
+    - Validate all changes applied correctly
+    - Run integration tests
+    - Check dependency consistency
+    - Generate sync report
+  </Step>
+</Steps>
+
+## Change Coordination Strategies
+
+<Tabs>
+  <Tab title="Atomic Changes">
+    ### Atomic Cross-Repository Changes
+    
+    All changes are coordinated and merged together as a single unit.
+    
+    <Info>
+    Ideal for breaking changes that must be deployed simultaneously.
+    </Info>
+    
+    ```typescript
+    Atomic Coordination:
+    1. Create feature branch in all repos
+    2. Apply changes in dependency order
+    3. Run cross-repo integration tests
+    4. Merge all PRs simultaneously
+    5. Deploy in coordinated sequence
+    ```
+    
+    <Warning>
+    Atomic changes require careful coordination and testing to avoid system-wide failures.
+    </Warning>
+  </Tab>
+  
+  <Tab title="Staged Rollout">
+    ### Staged Multi-Repository Rollout
+    
+    Changes are rolled out in stages with validation between each stage.
+    
+    ```mermaid
+    graph LR
+        A[Stage 1: Core Libs] */} B[Stage 2: Services]
+        B */} C[Stage 3: APIs]
+        C */} D[Stage 4: UIs]
+        D */} E[Complete]
+    ```
+    
+    - Lower risk than atomic changes
+    - Allows validation between stages
+    - Can pause or rollback at any stage
+    - Better for large-scale changes
+  </Tab>
+  
+  <Tab title="Independent Updates">
+    ### Independent Repository Updates
+    
+    Each repository is updated independently with backward compatibility.
+    
+    - Lowest coordination overhead
+    - Requires backward compatibility
+    - Suitable for non-breaking changes
+    - Flexible deployment timing
+    
+    <Check>Independent updates work best with semantic versioning and API contracts</Check>
+  </Tab>
+</Tabs>
+
+## Dependency Synchronization
+
+<AccordionGroup>
+  <Accordion title="Automatic Dependency Updates">
+    ### Automated Dependency Propagation
+    
+    ```yaml
+    # Dependency sync configuration
+    sync:
+      packages:
+        - name: "@myorg/shared-utils"
+          strategy: automatic
+          version: "^2.0.0"
+          repositories:
+            - service-a
+            - service-b
+            - web-app
+      
+      update_strategy:
+        - Update dependency in all repos
+        - Run tests in each repo
+        - Create PRs automatically
+        - Auto-merge if tests pass
+    ```
+    
+    <CardGroup cols={2}>
+      <Card title="Version Consistency" icon="equals">
+        Ensure consistent versions across repositories
+      </Card>
+      <Card title="Security Updates" icon="shield">
+        Rapidly propagate security patches
+      </Card>
+    </CardGroup>
+  </Accordion>
+  
+  <Accordion title="Breaking Change Management">
+    ### Managing Breaking Changes
+    
+    - Identify all consumers of the changed dependency
+    - Create migration plan and timeline
+    - Provide deprecation warnings
+    - Coordinate updates across all consumers
+    - Support multiple versions during transition
+    
+    <Warning>
+    Breaking changes require careful planning and communication with all teams.
+    </Warning>
+  </Accordion>
+  
+  <Accordion title="Semantic Versioning">
+    ### Semantic Version Coordination
+    
+    - Enforce semantic versioning across repositories
+    - Automatically determine version bumps
+    - Generate changelogs
+    - Coordinate major version releases
+    
+    ```text
+    Version Update Coordination:
+    ├── Patch: Auto-update all repos
+    ├── Minor: Auto-update with testing
+    └── Major: Coordinate manual updates
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Branch and Merge Strategies
+
+```mermaid
+graph TD
+    A[Main Branch] */} B[Create Sync Branch]
+    B */} C[Apply Changes Repo 1]
+    B */} D[Apply Changes Repo 2]
+    B */} E[Apply Changes Repo 3]
+    C */} F[Integration Tests]
+    D */} F
+    E */} F
+    F */} G{Tests Pass?}
+    G */}|Yes| H[Merge All]
+    G */}|No| I[Fix Issues]
+    I */} F
+    H */} J[Coordinated Deploy]
+```
+
+### Gitflow Coordination
+
+<Tabs>
+  <Tab title="Feature Branches">
+    - Create feature branches in all affected repos
+    - Use consistent branch naming: `feature/sync-<feature-name>`
+    - Link branches with metadata
+    - Coordinate PR creation and review
+  </Tab>
+  
+  <Tab title="Release Branches">
+    - Create release branches across repos
+    - Coordinate version bumps
+    - Generate unified changelogs
+    - Tag releases simultaneously
+  </Tab>
+  
+  <Tab title="Hotfix Coordination">
+    - Rapidly coordinate hotfix branches
+    - Prioritize security patches
+    - Fast-track review and merge
+    - Coordinate emergency deployments
+  </Tab>
+</Tabs>
+
+## Release Coordination
+
+<Steps>
+  <Step title="Release Planning">
+    Plan coordinated release across repositories
+    
+    - Identify repositories in release scope
+    - Determine version bump strategy
+    - Plan release timeline
+    - Coordinate with teams
+  </Step>
+  
+  <Step title="Version Bumping">
+    Coordinate version updates
+    
+    ```bash
+    # Automated version bumping
+    multi-repo-sync release coordinate \
+      --bump=minor \
+      --repos=service-a,service-b,lib-c
+    ```
+  </Step>
+  
+  <Step title="Changelog Generation">
+    Generate unified changelog
+    
+    - Aggregate commits from all repos
+    - Group by type (features, fixes, breaking)
+    - Link to relevant PRs and issues
+    - Highlight breaking changes
+  </Step>
+  
+  <Step title="Tagging and Publishing">
+    Tag and publish releases
+    
+    - Create git tags in all repos
+    - Publish packages to registries
+    - Generate release notes
+    - Notify stakeholders
+  </Step>
+</Steps>
+
+## Testing and Validation
+
+<CardGroup cols={2}>
+  <Card title="Unit Tests" icon="flask">
+    Run unit tests in each repository
+  </Card>
+  <Card title="Integration Tests" icon="puzzle-piece">
+    Cross-repository integration testing
+  </Card>
+  <Card title="Contract Tests" icon="file-contract">
+    API contract validation across services
+  </Card>
+  <Card title="E2E Tests" icon="globe">
+    End-to-end testing of the full system
+  </Card>
+</CardGroup>
+
+### Test Coordination
+
+```yaml
+# Test coordination workflow
+tests:
+  unit:
+    - Run in parallel for all repos
+    - Must pass before proceeding
+  
+  integration:
+    - Run after all unit tests pass
+    - Test cross-repo interactions
+    - Validate API contracts
+  
+  e2e:
+    - Deploy to staging environment
+    - Run full system tests
+    - Validate user journeys
+```
+
+## Deployment Coordination
+
+<Tabs>
+  <Tab title="Synchronized Deploy">
+    ### Synchronized Deployment
+    
+    All repositories deployed at the same time.
+    
+    ```typescript
+    Deployment Order:
+    1. Deploy infrastructure changes
+    2. Deploy backend services (in dependency order)
+    3. Deploy APIs and middleware
+    4. Deploy frontend applications
+    5. Run smoke tests
+    6. Complete deployment
+    ```
+    
+    <Warning>
+    Synchronized deployments have higher risk but ensure consistency.
+    </Warning>
+  </Tab>
+  
+  <Tab title="Rolling Deploy">
+    ### Rolling Deployment
+    
+    Gradual deployment across repositories with validation.
+    
+    - Deploy in waves with validation
+    - Monitor metrics between waves
+    - Ability to pause or rollback
+    - Lower risk than synchronized
+  </Tab>
+  
+  <Tab title="Blue-Green">
+    ### Blue-Green Deployment
+    
+    - Deploy all repos to green environment
+    - Run comprehensive tests
+    - Switch traffic to green
+    - Keep blue as rollback option
+  </Tab>
+</Tabs>
+
+## Governance and Standards
+
+<AccordionGroup>
+  <Accordion title="Repository Standards">
+    Apply consistent standards across repositories
+    
+    - Code quality standards
+    - Security scanning
+    - License compliance
+    - Documentation requirements
+  </Accordion>
+  
+  <Accordion title="Access Control">
+    Synchronize access control policies
+    
+    - Role-based access control
+    - Team permissions
+    - Branch protection rules
+    - Review requirements
+  </Accordion>
+  
+  <Accordion title="Compliance">
+    Ensure compliance across repositories
+    
+    - Audit trail maintenance
+    - Security scanning
+    - Vulnerability management
+    - Compliance reporting
+  </Accordion>
+</AccordionGroup>
+
+## Monitoring and Observability
+
+<ResponseField name="Sync Status" type="status">
+  Current synchronization status: synced, drifted, or failed
+</ResponseField>
+
+<ResponseField name="Version Consistency" type="percentage">
+  Percentage of dependencies with consistent versions
+</ResponseField>
+
+<ResponseField name="Failed Syncs" type="number">
+  Number of failed synchronization attempts
+</ResponseField>
+
+<ResponseField name="Drift Detection" type="list">
+  List of repositories with configuration drift
+</ResponseField>
+
+## Best Practices
+
+<Check>**Clear Communication** - Communicate changes and coordination plans to all teams</Check>
+<Check>**Automated Testing** - Implement comprehensive automated tests for validation</Check>
+<Check>**Semantic Versioning** - Use semantic versioning consistently</Check>
+<Check>**Backward Compatibility** - Maintain backward compatibility when possible</Check>
+<Check>**Gradual Rollout** - Use staged rollouts for large changes</Check>
+<Check>**Rollback Plans** - Always have rollback procedures ready</Check>
+
+## Integration with CI/CD
+
+```yaml
+# Multi-repo sync workflow
+name: Multi-Repo Sync
+on:
+  workflow_dispatch:
+    inputs:
+      sync_type:
+        description: 'Type of sync'
+        required: true
+        type: choice
+        options:
+          - dependency-update
+          - breaking-change
+          - release
+
+jobs:
+  coordinate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        repo: [service-a, service-b, service-c]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+        with:
+          repository: ${{ matrix.repo }}
+      
+      - name: Apply Changes
+        run: |
+          multi-repo-sync coordinate \
+            --repo=${{ matrix.repo }} \
+            --type=${{ inputs.sync_type }}
+      
+      - name: Run Tests
+        run: npm test
+      
+      - name: Create PR
+        uses: peter-evans/create-pull-request@v4
+        with:
+          title: "[Multi-Repo Sync] ${{ inputs.sync_type }}"
+          body: "Automated sync from multi-repo-sync workflow"
+```
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/dependency-map" icon="diagram-project" href="/commands/11-enterprise-scale/dependency-map">
+    Map dependencies across repositories
+  </Card>
+  <Card title="/monorepo" icon="folder-tree" href="/commands/11-enterprise-scale/monorepo">
+    Manage monorepo structures
+  </Card>
+  <Card title="/impact-analysis" icon="wave-pulse" href="/commands/11-enterprise-scale/impact-analysis">
+    Analyze change impact across repos
+  </Card>
+</CardGroup>

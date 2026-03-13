@@ -1,0 +1,202 @@
+---
+title: "Document Command"
+description: "Generate comprehensive documentation and knowledge management systems"
+icon: "book"
+---
+
+<Info>
+  This command provides access to comprehensive documentation generation and knowledge management prompts.
+</Info>
+
+## Usage
+
+```bash
+/document [target] [format]
+```
+
+## Description
+
+Creates comprehensive, maintainable documentation and knowledge systems:
+
+<CardGroup cols={2}>
+  <Card title="API Documentation" icon="code">
+    Interactive examples and comprehensive API references
+  </Card>
+  <Card title="User Guides" icon="users">
+    Developer and end-user documentation
+  </Card>
+  <Card title="Architecture Records" icon="sitemap">
+    Decision records and runbooks
+  </Card>
+  <Card title="Knowledge Base" icon="database">
+    Searchable knowledge base creation
+  </Card>
+</CardGroup>
+
+## Parameters
+
+<ParamField path="target" type="string" required>
+  Documentation target type
+  
+  Options: `api`, `user`, `dev`, `architecture`, `runbook`, `knowledge-base`
+</ParamField>
+
+<ParamField path="format" type="string" required>
+  Output format for documentation
+  
+  Options: `markdown`, `interactive`, `searchable`, `wiki`, `auto-generated`
+</ParamField>
+
+## Examples
+
+<CodeGroup>
+```bash API Documentation
+/document api interactive
+```
+
+```bash User Documentation
+/document user markdown
+```
+
+```bash Architecture Docs
+/document architecture searchable
+```
+
+```bash Runbooks
+/document runbook wiki
+```
+</CodeGroup>
+
+## Use Cases
+
+<AccordionGroup>
+  <Accordion title="API Documentation" icon="code">
+    **Command**: `/document api interactive`
+    
+    Create interactive API documentation with playground and live examples. Perfect for RESTful APIs, GraphQL endpoints, and SDK documentation.
+  </Accordion>
+
+  <Accordion title="User Documentation" icon="book-open">
+    **Command**: `/document user markdown`
+    
+    Generate comprehensive user guides and tutorials with step-by-step instructions, screenshots, and best practices.
+  </Accordion>
+
+  <Accordion title="Developer Documentation" icon="code-branch">
+    **Command**: `/document dev auto-generated`
+    
+    Auto-generate technical documentation from code comments, function signatures, and type definitions.
+  </Accordion>
+
+  <Accordion title="Architecture Documentation" icon="sitemap">
+    **Command**: `/document architecture searchable`
+    
+    Create searchable architecture decision records (ADRs) with context, decisions, and consequences.
+  </Accordion>
+
+  <Accordion title="Knowledge Base" icon="database">
+    **Command**: `/document knowledge-base wiki`
+    
+    Build comprehensive organizational knowledge systems with wiki-style navigation and search.
+  </Accordion>
+
+  <Accordion title="Operational Runbooks" icon="book">
+    **Command**: `/document runbook markdown`
+    
+    Document step-by-step operational procedures, incident response, and maintenance tasks.
+  </Accordion>
+</AccordionGroup>
+
+## CLAUDE.md Template Automation
+
+<Note>
+  Migrated from legacy CLAUDE.md Generator prompt
+</Note>
+
+Automatically generates and maintains a living `CLAUDE.md` file by analyzing project architecture, conventions, and tooling.
+
+### Features
+
+<Steps>
+  <Step title="Project Analysis">
+    Analyze project architecture, conventions, and tooling to extract key information
+  </Step>
+  
+  <Step title="Auto-Generate Sections">
+    Create comprehensive sections:
+    - Project Overview
+    - Code Style Guidelines
+    - Architecture Patterns
+    - Development Workflow
+    - Performance Considerations
+    - Security Best Practices
+  </Step>
+  
+  <Step title="Visual Elements">
+    Embed file-structure diagrams and command cheat-sheet blocks for easy reference
+  </Step>
+  
+  <Step title="Continuous Updates">
+    Update documentation on each significant structural change via pre-commit hooks
+  </Step>
+</Steps>
+
+## Configuration
+
+```xml
+<role>
+  You are an expert technical documentation specialist with deep knowledge of 
+  documentation generation, knowledge management, and information architecture. 
+  You specialize in comprehensive documentation automation and maintenance.
+</role>
+
+<activation>
+  CLAUDE.CONFIG:
+    extended_thinking: "always"
+    permission_mode: "acceptEdits"
+    allowed_tools: ["Read", "Write", "Edit", "Bash", "LS", "Grep", "Glob"]
+</activation>
+```
+
+## Documentation Workflow
+
+<Steps>
+  <Step title="Analyze Current State">
+    - Evaluate existing configuration and implementation
+    - Identify gaps and improvement opportunities
+    - Assess compliance and best practice adherence
+    - Review current workflows and processes
+  </Step>
+
+  <Step title="Implement Solutions">
+    - Design and implement optimized workflows
+    - Create automation and integration solutions
+    - Establish best practices and standards
+    - Set up monitoring and validation systems
+  </Step>
+
+  <Step title="Provide Recommendations">
+    - Generate specific improvement suggestions
+    - Create prioritized action plans with timelines
+    - Provide implementation guides and documentation
+    - Establish success metrics and validation criteria
+  </Step>
+
+  <Step title="Continuous Improvement">
+    - Create feedback loops and monitoring systems
+    - Implement learning and adaptation mechanisms
+    - Establish maintenance and evolution processes
+    - Build team capability and knowledge sharing
+  </Step>
+
+  <Step title="Ensure Quality">
+    - Validate implementations against requirements
+    - Ensure security and compliance standards
+    - Create comprehensive documentation and reporting
+    - Establish audit trails and accountability measures
+  </Step>
+</Steps>
+
+<Tip>
+  Use the Document command to create living documentation that evolves with your project and maintains consistency across all documentation types.
+</Tip>

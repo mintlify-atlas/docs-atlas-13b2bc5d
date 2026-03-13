@@ -1,0 +1,210 @@
+---
+title: "tech-debt"
+description: "Comprehensive technical debt management with automated detection and prioritization"
+---
+
+Provides comprehensive technical debt management with automated detection, ROI-based prioritization, and resolution tracking.
+
+## Usage
+
+```bash
+/tech-debt [action] [scope] [priority]
+```
+
+## Parameters
+
+- **action**: assess, prioritize, plan, track, resolve, report
+- **scope**: file, module, service, full-codebase, architecture
+- **priority**: critical, high, medium, low, all
+
+## Examples
+
+```bash
+/tech-debt assess full-codebase all
+/tech-debt prioritize service high
+/tech-debt plan module critical
+/tech-debt track full-codebase all
+/tech-debt resolve file critical
+```
+
+## Key Features
+
+### Automated Detection
+
+Analyzes codebase across multiple dimensions:
+
+- **Code Quality**: Complex functions, code duplication, naming issues
+- **Architecture**: Tight coupling, circular dependencies, monolithic components
+- **Documentation**: Missing API docs, outdated comments, no ADRs
+- **Testing**: Low coverage, brittle tests, no integration tests
+- **Security**: Outdated dependencies, weak crypto, missing validation
+- **Performance**: N+1 queries, large bundles, memory leaks
+
+### Quantification Metrics
+
+- **Debt Ratio**: Percentage of codebase affected
+- **Estimated Resolution Cost**: Hours × hourly rate
+- **Monthly Interest Cost**: Maintenance overhead
+- **ROI for Resolution**: Return on investment over time
+- **Business Impact**: High/Medium/Low impact rating
+
+### Code Quality Analysis
+
+**Complexity Issues**
+- Cyclomatic complexity measurement
+- Function length and responsibility analysis
+- Nested condition depth evaluation
+
+**Code Duplication**
+- Pattern recognition across files
+- Total lines of duplicated code
+- Maintenance risk assessment
+
+**Error Handling**
+- Missing error handling detection
+- Inconsistent error responses
+- Exception handling patterns
+
+## Prioritization Framework
+
+### ROI-Based Prioritization
+
+Ranks technical debt by:
+- **Business Impact**: Revenue effect, security risk, user satisfaction
+- **Effort Required**: Implementation time and complexity
+- **ROI Score**: Value/effort ratio
+- **Payback Period**: Time to recoup investment
+- **Risk Reduction**: Percentage improvement
+
+### Priority Matrix
+
+**Critical Priority** (High Impact, Low-Medium Effort)
+- Quick wins with significant business value
+- Security vulnerabilities requiring immediate attention
+- System stability issues affecting users
+
+**High Priority** (High Impact, Medium-High Effort)
+- Major refactoring with clear benefits
+- Performance improvements for user experience
+- Documentation gaps affecting productivity
+
+**Medium Priority** (Medium Impact, Low-Medium Effort)
+- Code quality improvements
+- Test coverage enhancement
+- Developer productivity gains
+
+**Low Priority** (Low Impact or High Effort)
+- Nice-to-have improvements
+- Long-term modernization efforts
+- Future-proofing initiatives
+
+### Risk Assessment
+
+- **Security Vulnerabilities**: Data breach potential, compliance risk
+- **System Stability**: Service outage likelihood, data loss risk
+- **Developer Productivity**: Velocity impact, onboarding difficulty
+- **Compliance Risk**: Regulatory requirements, audit readiness
+
+## Debt Resolution Planning
+
+### Strategic Roadmap
+
+**6-Month Reduction Plan**
+
+- **Month 1**: Critical security and stability (risk reduction focus)
+- **Month 2**: Core architecture improvements (foundation building)
+- **Month 3**: Developer productivity (velocity improvement)
+- **Month 4**: Code quality and testing (maintainability focus)
+- **Month 5**: Documentation and knowledge (sustainability)
+- **Month 6**: Long-term maintenance (prevention)
+
+### Sprint Integration Strategy
+
+**Debt-to-Feature Ratio**
+- Target allocation: 70% features, 30% technical debt
+- Minimum debt work: 20% per sprint (non-negotiable)
+- Maximum debt work: 50% per sprint (for critical issues)
+- Buffer allocation: 10% for urgent blockers
+
+**Selection Criteria**
+- Directly enables upcoming features (40% weight)
+- Reduces immediate business risk (30% weight)
+- Improves team velocity (20% weight)
+- Learning opportunity for team (10% weight)
+
+## Monitoring and Prevention
+
+### Continuous Monitoring
+
+**Daily Metrics**
+- New debt introduced per day
+- Debt resolved per day
+- Net debt change trend
+- Debt velocity direction
+
+**Quality Gates**
+- Cyclomatic complexity thresholds
+- Code duplication limits
+- Test coverage requirements
+- Documentation standards
+
+### Automated Prevention
+
+**Pre-commit Hooks**
+- Complexity check (fail if > threshold)
+- Duplication check (warn if > 6 lines)
+- Test coverage requirement (80% for new code)
+- Documentation requirement (docstrings for public APIs)
+
+**CI/CD Gates**
+- Code quality score minimum (7.5/10)
+- Security scan (no high severity vulnerabilities)
+- Performance regression check (no > 10% degradation)
+- Dependency audit (no known vulnerabilities)
+
+### Team Education
+
+**Monthly Tech Talks**
+- True cost of technical debt
+- Refactoring techniques workshop
+- Architecture patterns that prevent debt
+- Test-driven development practices
+
+**Quarterly Debt Days**
+- Team debt assessment and planning
+- Collaborative refactoring sessions
+- Knowledge sharing on prevention
+- Retrospective on effectiveness
+
+## Reporting and Analytics
+
+### Executive Summary
+
+- Overall debt score and trend
+- Estimated debt cost and interest
+- Monthly maintenance burden
+- Team velocity impact
+- ROI of debt reduction efforts
+
+### Team Performance Impact
+
+- Velocity correlation with debt levels
+- Bug rate in high vs low debt areas
+- Team satisfaction correlation
+- Onboarding efficiency metrics
+
+### Integration Features
+
+**Git Hooks**: Pre-commit debt analysis and warnings
+**CI/CD**: Automated debt monitoring and reporting
+**Project Management**: Jira/Azure DevOps story creation
+**Documentation**: Confluence/GitHub Wiki updates
+**Communication**: Slack alerts for threshold violations
+
+## Related Commands
+
+- `/code-review` - Identify debt during reviews
+- `/sprint-planning` - Integrate debt into sprints
+- `/audit-security` - Security-related debt
+- `/optimize` - Performance debt resolution
+- `/health-check` - Overall system health

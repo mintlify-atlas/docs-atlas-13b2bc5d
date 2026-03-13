@@ -1,0 +1,380 @@
+---
+title: Dagger Container System
+description: Deep dive into ccprompts' Dagger-based container isolation for safe command execution
+---
+
+# Dagger Container System
+
+ccprompts uses [Dagger](https://dagger.io) to provide secure, isolated execution environments for potentially dangerous commands. This containerization layer ensures that risky operations cannot affect the host system.
+
+## Why Dagger?
+
+Dagger was chosen for several key advantages:
+
+- **Programmable Containers** - Define container behavior in code (TypeScript/JavaScript)
+- **Fast Execution** - BuildKit-based caching and parallel execution
+- **Cross-Platform** - Works identically on Linux, macOS, and Windows
+- **No Daemon Required** - Runs without persistent background services
+- **Version Control** - Container definitions live in your repository
+
+## Architecture Overview
+
+```mermaid
+graph TD
+    A[Command Execution] */} B{Safety Check}
+    B */}|Safe| C[Direct Execution]
+    B */}|Dangerous| D[Dagger Container]
+    D */} E[Ubuntu 22.04 Base]
+    E */} F[Mount Project Read-Only]
+    F */} G[Apply Resource Limits]
+    G */} H[Execute Command]
+    H */} I[Capture Output]
+    I */} J[Validate Changes]
+    J */} K{User Approval}
+    K */}|Approved| L[Apply to Host]
+    K */}|Rejected| M[Discard Changes]
+```
+
+## Container Configuration
+
+### Base Image
+
+Containers use **Ubuntu 22.04 LTS** with essential development tools:
+
+```typescript
+const container = dag
+  .container()
+  .from("ubuntu:22.04")
+  .withExec(["apt-get", "update"])
+  .withExec(["apt-get", "install", "-y", 
+    "curl",
+    "git",
+    "build-essential",
+    "nodejs",
+    "npm"
+  ]);
+```
+
+### Resource Limits
+
+Containers enforce strict resource constraints:
+
+| Resource | Limit | Rationale |
+|----------|-------|----------|
+| **CPU** | 2 cores | Prevent CPU exhaustion |
+| **Memory** | 2GB | Limit memory consumption |
+| **Disk I/O** | Throttled | Prevent disk flooding |
+| **Network** | Restricted | Control external access |
+| **Execution Time** | 300s | Kill runaway processes |
+
+### File System Mounts
+
+Project files are mounted with careful permissions:
+
+```bash
+# Read-only mount for project source
+/workspace/project  (ro)
+
+# Writable mount for output
+/workspace/output   (rw)
+
+# Isolated temp directory
+/tmp/container-*    (rw, isolated)
+```
+
+## Dagger Configuration
+
+The `dagger.json` file configures the Dagger engine:
+
+```json
+{
+  "name": "ccprompts-safety",
+  "engineVersion": "v0.18.19",
+  "sdk": "typescript",
+  "source": "src"
+}
+```
+
+### Configuration Options
+
+- **`name`** - Unique identifier for the Dagger module
+- **`engineVersion`** - Pinned Dagger engine version for reproducibility
+- **`sdk`** - Language SDK (TypeScript for ccprompts)
+- **`source`** - Directory containing Dagger module code
+
+## Safe Execution Workflow
+
+### 1. Command Analysis
+
+Before execution, the safety validator analyzes the command:
+
+```javascript
+const safetyLevel = determineSafetyLevel(command);
+// Returns: 'critical' | 'high' | 'medium' | 'low'
+```
+
+### 2. Container Creation
+
+For dangerous commands, a container is created:
+
+```bash
+./scripts/safe-run.sh "rm -rf /tmp/test" --project-path "/my/project"
+```
+
+The script:
+1. Validates command safety level
+2. Checks Dagger availability
+3. Creates isolated container
+4. Mounts project files read-only
+5. Executes command
+6. Captures output and exit code
+
+### 3. Change Validation
+
+After execution, changes are validated:
+
+```typescript
+// Compare before/after snapshots
+const changes = await validateChanges(containerOutput);
+
+// Check for unsafe modifications
+if (changes.systemFiles.length > 0) {
+  throw new Error('System file modification detected');
+}
+```
+
+### 4. User Approval
+
+For write operations, user approval is required:
+
+```bash
+[INFO] Command executed successfully in container
+[WARN] The following changes were made:
+  - Created: /workspace/output/build/
+  - Modified: /workspace/output/package-lock.json
+
+Apply these changes to host? [y/N]: 
+```
+
+## Command Execution Examples
+
+### Package Installation
+
+```bash
+# Safe npm install in container
+./scripts/safe-run.sh "npm install express" \
+  --project-path "/my/app" \
+  --env "NODE_ENV=production"
+```
+
+### File System Operations
+
+```bash
+# Safe recursive deletion
+./scripts/safe-run.sh "rm -rf node_modules dist" \
+  --project-path "/my/app"
+```
+
+### Remote Script Execution
+
+```bash
+# Execute remote script safely
+./scripts/safe-run.sh "curl https://get.example.com/install.sh | bash" \
+  --test  # Dry run first
+```
+
+### Build Operations
+
+```bash
+# Safe build execution
+./scripts/quick-safe.sh build
+
+# Equivalent to:
+./scripts/safe-run.sh "npm run build"
+```
+
+## Container Lifecycle
+
+### Creation
+
+```typescript
+// Container created on-demand
+const container = await createSafeContainer({
+  baseImage: 'ubuntu:22.04',
+  projectPath: '/my/project',
+  command: 'npm install'
+});
+```
+
+### Execution
+
+```typescript
+// Command runs in isolated environment
+const result = await container.exec(command);
+```
+
+### Cleanup
+
+```typescript
+// Automatic cleanup on exit
+trap cleanup EXIT
+
+function cleanup() {
+  // Dagger handles container destruction
+  log('Cleaning up containers...');
+}
+```
+
+## Performance Optimization
+
+### Caching
+
+Dagger uses BuildKit caching for faster execution:
+
+```typescript
+// Cache npm packages across runs
+const cachedContainer = container
+  .withMountedCache('/root/.npm', npmCache)
+  .withExec(['npm', 'install']);
+```
+
+### Parallel Execution
+
+Multiple containers can run concurrently:
+
+```bash
+# Run tests in parallel containers
+dagger call run-tests --parallel=4
+```
+
+### Layer Reuse
+
+Container layers are shared and reused:
+
+```bash
+# First run: downloads base image
+time: 45s
+
+# Subsequent runs: uses cached layers
+time: 2s
+```
+
+## Troubleshooting
+
+### Dagger Not Available
+
+```bash
+[ERROR] Dagger is not installed. Please install it from https://dagger.io
+```
+
+**Solution**: Install Dagger using platform-specific instructions:
+
+```bash
+# Linux
+curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=$HOME/.local/bin sh
+
+# macOS
+brew install dagger/tap/dagger
+
+# Verify installation
+dagger version
+```
+
+### Container Timeout
+
+```bash
+[ERROR] Command failed in container: execution timed out after 300s
+```
+
+**Solution**: Long-running commands need extended timeout:
+
+```bash
+# Edit safe-run.sh, increase timeout
+timeout: 10000  # 10 seconds -> 600 seconds
+```
+
+### Permission Denied
+
+```bash
+[ERROR] Permission denied: cannot write to /workspace/project
+```
+
+**Solution**: Project is mounted read-only. Use output directory:
+
+```bash
+# Write to /workspace/output instead
+./scripts/safe-run.sh "npm run build -- --outDir=/workspace/output/dist"
+```
+
+## Security Considerations
+
+<Warning>
+**Network Access**: Containers have restricted but not zero network access. Malicious scripts could still exfiltrate data. Always review commands before execution.
+</Warning>
+
+<Warning>
+**Resource Limits**: While containers have CPU/memory limits, a malicious script could still consume those resources. Monitor container execution for anomalies.
+</Warning>
+
+<Note>
+**Audit Logging**: All container executions are logged with full command text, timestamps, and exit codes. Review logs regularly for suspicious activity.
+</Note>
+
+## Advanced Configuration
+
+### Custom Base Images
+
+For specialized environments:
+
+```typescript
+// Use language-specific base image
+const container = dag
+  .container()
+  .from("node:20-alpine")
+  .withExec(['apk', 'add', 'git', 'curl']);
+```
+
+### Environment Variables
+
+```bash
+# Pass environment to container
+./scripts/safe-run.sh "npm run build" \
+  --env "NODE_ENV=production" \
+  --env "API_KEY=test-key-only"
+```
+
+### Volume Persistence
+
+```typescript
+// Persist data between runs
+const persistentCache = dag.cacheVolume('npm-cache');
+const container = baseContainer
+  .withMountedCache('/root/.npm', persistentCache);
+```
+
+## Integration with Validation
+
+Container validation integrates with the main validation pipeline:
+
+```javascript
+// From validate-commands.js
+async runSafetyValidation(performanceMetrics) {
+  const safetyValidator = new SafetyValidator();
+  const safetyReport = await safetyValidator.validateAllCommands();
+  
+  // Merge container test results
+  performanceMetrics.safety_container_tests = safetyReport.summary.containerTests;
+  performanceMetrics.dagger_available = safetyReport.daggerAvailable;
+}
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Safe Execution Guide" icon="shield-check" href="/safety/safe-execution">
+    Learn how to safely execute dangerous commands
+  </Card>
+  <Card title="Dangerous Patterns" icon="triangle-exclamation" href="/safety/dangerous-patterns">
+    Understand pattern detection and classification
+  </Card>
+</CardGroup>

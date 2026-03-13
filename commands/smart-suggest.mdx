@@ -1,0 +1,286 @@
+---
+title: "smart-suggest"
+description: "AI-powered prompt recommendations based on current project state and development context"
+---
+
+Provides AI-powered prompt recommendations based on intelligent analysis of project state, recent activities, and development patterns.
+
+## Usage
+
+```bash
+/smart-suggest
+```
+
+## Description
+
+Analyzes your project comprehensively and suggests optimal commands to run based on current needs, priorities, and team context.
+
+## Analysis Factors
+
+### Project Context Detection
+
+**Development Phase**
+- Startup (0-6 months): Basic structure, rapid changes
+- Growth (6-18 months): Established patterns, scaling challenges
+- Mature (18+ months): Stable architecture, optimization focus
+- Legacy (3+ years): Modernization needs, technical debt
+
+**Team Size**
+- Solo developer: Individual productivity focus
+- Small team (2-10): Collaboration and communication
+- Large organization (10+): Process and standardization
+
+**Technology Stack**
+- Primary languages and frameworks
+- Build tools and infrastructure
+- Deployment targets
+- Integration requirements
+
+**Industry Domain**
+- Fintech: Compliance and security focus
+- Healthcare: HIPAA and data protection
+- E-commerce: Performance and scalability
+- SaaS: Reliability and feature velocity
+
+### Current State Indicators
+
+**Recent Git Activity**
+- Commit frequency and patterns
+- Branch activity and merges
+- Contributor activity levels
+- Merge conflict frequency
+
+**Build/Test Status**
+- CI/CD success rates
+- Test coverage trends
+- Build time changes
+- Failure patterns
+
+**Performance Metrics**
+- Response time trends
+- Error rate changes
+- Resource usage patterns
+- Performance bottlenecks
+
+**Security Posture**
+- Known vulnerabilities
+- Security configuration issues
+- Compliance status
+- Audit findings
+
+**Documentation Health**
+- Coverage percentage
+- Last update dates
+- User feedback and issues
+- Missing critical docs
+
+### Team Productivity Signals
+
+**Development Velocity**
+- Commits per week
+- PR merge time
+- Feature completion rate
+- Velocity trends
+
+**Quality Metrics**
+- Bug reports and rates
+- Code review duration
+- Code complexity trends
+- Technical debt growth
+
+**Operational Health**
+- Deployment frequency
+- Rollback percentage
+- Incident resolution time
+- System reliability
+
+## Suggestion Categories
+
+### Immediate Actions (Today)
+
+High-impact, low-effort improvements:
+- Critical security vulnerability fixes
+- Performance optimizations with clear ROI
+- Documentation updates for frequent questions
+- Test additions for recent bugs
+
+### Short-term Improvements (This Week)
+
+Focused improvements addressing pain points:
+- Process improvements for bottlenecks
+- Tool integrations reducing manual work
+- Quality improvements for problem areas
+- Knowledge sharing for critical components
+
+### Strategic Initiatives (This Month/Quarter)
+
+Larger investments for long-term benefit:
+- Architecture modernization for scalability
+- Security hardening for compliance
+- Testing strategy overhaul
+- Documentation system implementation
+
+### Learning Opportunities (Ongoing)
+
+Skills and knowledge development:
+- Technology deep-dives for decisions
+- Best practice implementation
+- Tool mastery for productivity
+- Domain expertise development
+
+## Contextual Timing
+
+**Pre-Sprint Planning**: Architecture and strategy suggestions
+**Sprint Start**: Feature development and testing recommendations
+**Mid-Sprint**: Quick fixes and productivity improvements
+**Sprint End**: Quality assurance and documentation updates
+**Post-Release**: Performance analysis and optimization
+
+## Smart Sequencing
+
+1. **Foundation First**: Security and infrastructure before features
+2. **Risk Mitigation**: Address high-risk areas before expansion
+3. **Skill Building**: Learning aligned with project needs
+4. **Efficiency Gains**: Productivity improvements before scaling
+
+## Example Scenarios
+
+### Early-Stage Startup (Python/Django)
+
+**Context**: 2-person team, 3-month-old project, rapid development
+
+```
+⚠️ IMMEDIATE ACTIONS (Today):
+1. /pre-commit standard - No quality gates detected
+   Impact: Prevent bugs before main branch
+   Effort: 30 minutes | Success: 95%
+
+2. /backup essential - No backup strategy found
+   Impact: Protect against data loss
+   Effort: 1 hour | Success: 90%
+
+⚡ SHORT-TERM (This Week):
+1. /test unit basic - Coverage at 15% (target: 60%)
+   Impact: Reduce debugging time
+   Effort: 4-6 hours | Success: 85%
+
+2. /document api auto - API endpoints undocumented
+   Impact: Enable frontend development
+   Effort: 2-3 hours | Success: 90%
+
+🎯 STRATEGIC (This Month):
+1. /setup-ci github basic - Manual deployment
+   Impact: Reduce deployment risk
+   Effort: 1-2 days | Success: 80%
+```
+
+### Growing SaaS Company (React/Node.js)
+
+**Context**: 8-person team, 18-month-old product, scaling
+
+```
+⚠️ IMMEDIATE ACTIONS (Today):
+1. /optimize performance database - Query times > 2s
+   Impact: Improve user experience
+   Effort: 2-4 hours | Success: 85%
+
+2. /monitor production - No monitoring system
+   Impact: Proactive issue detection
+   Effort: 3-4 hours | Success: 90%
+
+⚡ SHORT-TERM (This Week):
+1. /refactor extract-services - Monolith stress
+   Impact: Improve maintainability
+   Effort: 1-2 weeks | Success: 75%
+
+2. /code-review automated - Manual review bottleneck
+   Impact: Faster reviews
+   Effort: 4-6 hours | Success: 85%
+
+🎯 STRATEGIC (This Quarter):
+1. /audit-security comprehensive - Enterprise prep
+   Impact: Enable enterprise sales
+   Effort: 1-2 weeks | Success: 80%
+```
+
+### Enterprise Legacy System (Java/Spring)
+
+**Context**: 25-person team, 5-year-old system
+
+```
+⚠️ IMMEDIATE ACTIONS (Today):
+1. /audit-security dependencies - 15 high vulnerabilities
+   Impact: Reduce security risk
+   Effort: 4-6 hours | Success: 95%
+
+2. /health-check comprehensive - Stability concerns
+   Impact: Identify critical issues
+   Effort: 1-2 hours | Success: 90%
+
+⚡ SHORT-TERM (This Sprint):
+1. /tech-debt prioritize - Impacting velocity
+   Impact: Improve development speed
+   Effort: 1 week | Success: 80%
+
+2. /test mutation - Test quality concerns
+   Impact: Reduce regression risk
+   Effort: 1-2 weeks | Success: 75%
+
+🎯 STRATEGIC (Next Quarter):
+1. /modernize architecture - Microservices migration
+   Impact: Improve scalability
+   Effort: 3-6 months | Success: 65%
+```
+
+### High-Growth Fintech (Multi-language)
+
+**Context**: 50+ person team, regulatory requirements
+
+```
+⚠️ IMMEDIATE ACTIONS (Today):
+1. /incident-response validate - Recent incidents
+   Impact: Improve response time
+   Effort: 2-3 hours | Success: 90%
+
+2. /comply pci-dss audit - Audit next month
+   Impact: Pass compliance audit
+   Effort: 1 day | Success: 85%
+
+⚡ SHORT-TERM (This Sprint):
+1. /harden production - Financial data security
+   Impact: Reduce security risk
+   Effort: 1-2 weeks | Success: 80%
+
+2. /monitor advanced - Enhanced observability
+   Impact: Faster issue detection
+   Effort: 1 week | Success: 85%
+
+🎯 STRATEGIC (Next Quarter):
+1. /workflow-builder compliance - Automate compliance
+   Impact: Reduce overhead
+   Effort: 1-2 months | Success: 75%
+```
+
+## Output Format
+
+1. **Executive Summary**: Top 3 recommendations with rationale
+2. **Immediate Actions**: Quick wins for today/this week
+3. **Strategic Planning**: Medium to long-term opportunities
+4. **Learning Path**: Skill development aligned with evolution
+5. **Risk Mitigation**: Security, performance, reliability considerations
+6. **Success Metrics**: How to measure improvement
+
+## Continuous Learning
+
+The suggestion engine improves by:
+- Tracking prompt usage and outcomes
+- Learning from team feedback and patterns
+- Adapting to project evolution
+- Incorporating industry best practices
+
+## Related Commands
+
+- `/validate-environment` - Verify tooling setup
+- `/health-check` - Current system status
+- `/tech-debt` - Technical debt assessment
+- `/best-practices` - Standards and guidelines

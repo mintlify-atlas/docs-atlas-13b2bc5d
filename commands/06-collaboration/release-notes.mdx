@@ -1,0 +1,304 @@
+---
+title: "release-notes"
+description: "Automated comprehensive release note generation with intelligent content curation"
+---
+
+Automates comprehensive release note generation with intelligent content curation, multi-audience formatting, and multi-channel distribution.
+
+## Usage
+
+```bash
+/release-notes [version] [audience] [format]
+```
+
+## Parameters
+
+- **version**: auto, major, minor, patch, specific-version
+- **audience**: technical, business, customer, internal, all
+- **format**: markdown, html, email, slack, pdf, changelog
+
+## Examples
+
+```bash
+/release-notes auto customer markdown
+/release-notes v2.1.0 technical html
+/release-notes minor business email
+/release-notes patch all slack
+```
+
+## Key Features
+
+### Automated Content Extraction
+
+**Source Analysis**
+- Git commits (last 147 commits analyzed)
+- Pull requests merged (23 PRs)
+- Issues closed (18 issues)
+- Contributors (8 team members)
+
+**Change Categorization**
+- New features (12 items)
+- Bug fixes (8 items)
+- Performance improvements (6 items)
+- Security enhancements (3 items)
+- Breaking changes (2 items)
+
+**Impact Analysis**
+- Customer-facing changes (18 items)
+- Internal-only improvements (5 items)
+- Critical fixes (3 items)
+- Performance gains (15-25% improvement)
+- Security enhancements (3 vulnerabilities fixed)
+
+### Intelligent Categorization
+
+**Feature Organization**
+- Group by functional area
+- Priority by business impact
+- Link to related PRs and issues
+- Include confidence levels
+- Estimate user impact percentage
+
+**Performance Tracking**
+- Before/after metrics comparison
+- Percentage improvements
+- Real-world impact examples
+- Benchmark results
+
+## Multi-Audience Adaptation
+
+### Customer-Facing Release Notes
+
+**Focus Areas**
+- New features and capabilities
+- User experience improvements
+- Bug fixes affecting users
+- Performance enhancements
+- Security updates (high-level)
+
+**Tone and Language**
+- Non-technical, benefit-focused
+- Clear value propositions
+- Visual elements (screenshots, GIFs)
+- Call-to-action for new features
+
+**Example Format**
+```
+What's New in Version 2.1.0
+===========================
+
+🆕 Advanced Search & Filtering
+Find exactly what you're looking for with new search filters.
+→ Available in all paid plans
+
+⚡ Performance Improvements
+Pages load 60% faster with optimized performance.
+
+🔒 Enhanced Security
+Added two-factor authentication for better protection.
+```
+
+### Technical Release Notes
+
+**Comprehensive Details**
+- API changes and breaking changes
+- New endpoints and methods
+- Performance metrics and benchmarks
+- Security vulnerability details
+- Migration guides and steps
+
+**Implementation Details**
+```
+API Changes
+===========
+
+Breaking Changes:
+- API Version: v2 → v3
+- Endpoint: /api/v2/* → /api/v3/*
+- Migration: See docs/api-migration-v3.md
+- Backward Compatibility: Until 2024-07-01
+
+New Features:
+- Advanced Search API (GET /api/v3/search)
+- WebSocket Notifications (wss://api.company.com/ws)
+- Rate Limiting (1000 requests/hour per API key)
+
+Performance Improvements:
+- Database queries: 15% faster
+- Bundle size: 40% reduction
+- API response: 25% improvement
+```
+
+### Business Impact Release Notes
+
+**Executive Summary**
+- Business value delivered
+- Revenue impact estimates
+- Customer satisfaction improvements
+- Operational efficiency gains
+- Strategic objectives achieved
+
+**Metrics and ROI**
+```
+Business Value Delivered
+========================
+
+Customer Experience:
+├── 35% increase in search efficiency
+├── 60% faster page load times
+├── 95% reduction in payment failures
+└── 40% improvement in engagement
+
+Operational Efficiency:
+├── 30% reduction in server costs
+├── 50% fewer support tickets
+├── 15% improvement in reliability
+
+Revenue Impact:
+├── +$50K monthly revenue recovery
+├── 15% projected retention increase
+├── 25% feature adoption increase
+```
+
+## Visual Asset Generation
+
+### Automated Assets
+
+**Screenshots**
+- Before/after comparisons
+- Feature highlights with annotations
+- UI improvements demonstration
+- Mobile responsive views
+
+**Performance Charts**
+- Load time comparisons
+- Response time improvements
+- Resource usage reduction
+- Scalability metrics
+
+**Architecture Diagrams**
+- New system components
+- Integration flows
+- Sequence diagrams
+- Data flow visualization
+
+### Interactive Demos
+
+- Feature walkthroughs
+- Video demonstrations
+- Live demo environments
+- Interactive tutorials
+
+## Distribution Automation
+
+### Multi-Channel Distribution
+
+**Email Campaigns**
+- Customer segmentation (enterprise, beta, standard)
+- Personalized content based on plan
+- A/B testing for subject lines
+- Click tracking and analytics
+
+**Slack Integration**
+- Automated posting to channels
+- Threaded discussions
+- @mentions for relevant teams
+- Link previews and formatting
+
+**Blog Publication**
+- Auto-publish to company blog
+- SEO optimization
+- Social media sharing
+- Newsletter integration
+
+**In-App Notifications**
+- Banner announcements
+- What's New modal
+- Feature tours
+- Update prompts
+
+### Release Communication Timeline
+
+**T-1 week**: Enterprise customer heads-up
+**T-3 days**: Beta release notes, documentation preview
+**T-1 day**: Internal team briefing, social media scheduling
+**Release Day**: Multi-channel publication
+**T+1 day**: Feedback monitoring, Q&A response
+**T+1 week**: Impact analysis and adoption report
+
+## Feedback and Analytics
+
+### Release Impact Tracking
+
+**Adoption Metrics** (7 days post-release)
+- Feature adoption rates by user segment
+- Performance impact validation
+- User engagement changes
+- Support ticket trends
+
+**Customer Feedback**
+- Overall satisfaction score (4.6/5.0)
+- Positive feedback percentage (89%)
+- Feature requests generated (23 new)
+- Bug reports filed (3 minor)
+
+**Business Metrics**
+- Support ticket reduction (-52%)
+- User retention improvement (+12%)
+- Feature usage increase (+28%)
+- Success rate improvements
+
+### Continuous Improvement
+
+**Communication Effectiveness**
+- Email open rates and click-through
+- In-app notification engagement
+- Social media reach and engagement
+- Documentation page views
+
+**Content Quality**
+- Customer feedback scores
+- Technical accuracy ratings
+- Completeness ratings
+- Clarity ratings
+
+**Process Efficiency**
+- Time to publish (2.5 hours vs 3 hour target)
+- Review cycles (2 vs previous 4)
+- Translation time (for international releases)
+- Distribution automation time
+
+## Integration Features
+
+### CI/CD Integration
+
+```yaml
+# GitHub Actions Example
+name: Release Notes Generation
+on:
+  release:
+    types: [published]
+
+jobs:
+  generate-notes:
+    steps:
+      - name: Generate Release Notes
+        run: |
+          /release-notes ${{ github.event.release.tag_name }} all markdown
+          /release-notes ${{ github.event.release.tag_name }} customer email
+```
+
+### Version Control Integration
+
+- Git tag-based versioning
+- Commit message parsing
+- PR description extraction
+- Issue linking and closure
+
+## Related Commands
+
+- `/daily-standup` - Track release progress
+- `/code-review` - Quality before release
+- `/deploy` - Release deployment
+- `/document` - Supporting documentation
+- `/sprint-planning` - Release planning

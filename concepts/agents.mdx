@@ -1,0 +1,326 @@
+---
+title: 'Agent System'
+description: 'Specialized domain-expert agents for advanced development workflows'
+icon: 'robot'
+---
+
+## Overview
+
+ccprompts includes **10 specialized agents** that provide domain-specific expertise for complex development tasks. Each agent follows a standardized 7-step methodology and is color-coded by category for easy identification.
+
+## Available Agents
+
+<CardGroup cols={2}>
+  <Card title="rust-expert" icon="rust" color="#yellow">
+    **Rust Programming Expert**
+    
+    Ownership, lifetimes, unsafe code, and systems programming. Specializes in memory safety, concurrent programming, and Rust ecosystem.
+  </Card>
+  
+  <Card title="python-expert" icon="python" color="#blue">
+    **Python Development Expert**
+    
+    Modern Python, decorators, async patterns, and ecosystem tools. Covers type hints, performance optimization, and best practices.
+  </Card>
+  
+  <Card title="golang-pro" icon="golang" color="#blue">
+    **Go Programming Professional**
+    
+    Goroutines, channels, concurrent systems, and Go idioms. Expert in concurrent patterns and systems programming.
+  </Card>
+  
+  <Card title="javascript-expert" icon="js" color="#yellow">
+    **JavaScript Development Expert**
+    
+    ES6+, async/await, DOM optimization, and modern web development. Specializes in React, Node.js, and TypeScript.
+  </Card>
+  
+  <Card title="bash-shell-scripting" icon="terminal" color="#green">
+    **Shell Automation Expert**
+    
+    Shell scripting, DevOps automation, and system administration. Covers bash, zsh, and system integration.
+  </Card>
+  
+  <Card title="fastapi-optimizer" icon="bolt" color="#blue">
+    **FastAPI Performance Expert**
+    
+    Async patterns, performance tuning, and FastAPI best practices. Specializes in API optimization and scaling.
+  </Card>
+  
+  <Card title="documentation-writer" icon="book" color="#purple">
+    **Technical Documentation Expert**
+    
+    Technical writing, API documentation, and knowledge transfer. Creates clear, comprehensive documentation.
+  </Card>
+  
+  <Card title="performance-optimizer" icon="gauge" color="#red">
+    **System Performance Expert**
+    
+    System-wide performance analysis, profiling, and optimization. Identifies bottlenecks across the stack.
+  </Card>
+  
+  <Card title="systems-architect" icon="building" color="#orange">
+    **Systems Architecture Expert**
+    
+    Architecture patterns, scalability design, and system design. Plans distributed systems and microservices.
+  </Card>
+  
+  <Card title="agent-template-wizard" icon="wand-magic-sparkles" color="#purple">
+    **Agent Creation Wizard**
+    
+    Creates new specialized agents from the template. Interactive wizard for custom agent development.
+  </Card>
+</CardGroup>
+
+## Agent Structure
+
+All agents follow a consistent markdown structure with frontmatter:
+
+```markdown
+---
+name: rust-expert
+description: Use this agent when you need Rust programming expertise...
+color: yellow
+---
+
+You are a Rust programming expert with deep understanding of...
+```
+
+### Frontmatter Fields
+
+<ResponseField name="name" type="string" required>
+  Unique identifier for the agent (kebab-case)
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  Describes when to use the agent, with usage examples
+</ResponseField>
+
+<ResponseField name="color" type="string" required>
+  Agent category color (blue, green, yellow, red, purple, orange, pink, cyan)
+</ResponseField>
+
+## 7-Step Agent Methodology
+
+Each agent follows a standardized 7-step workflow:
+
+<Steps>
+  <Step title="Analysis Step">
+    Understand the problem space and gather context
+  </Step>
+  
+  <Step title="Identification Step">
+    Identify key issues, patterns, or opportunities
+  </Step>
+  
+  <Step title="Action Step">
+    Apply domain-specific techniques and methods
+  </Step>
+  
+  <Step title="Implementation Step">
+    Generate concrete implementations with guidelines
+  </Step>
+  
+  <Step title="Consideration Step">
+    Evaluate trade-offs and decision factors
+  </Step>
+  
+  <Step title="Validation Step">
+    Verify correctness and validate approach
+  </Step>
+  
+  <Step title="Measurement Step">
+    Provide metrics, tools, and validation methods
+  </Step>
+</Steps>
+
+## Agent Color Categories
+
+Agents are color-coded by domain:
+
+<Tabs>
+  <Tab title="Blue - Development">
+    Core development agents for programming languages and frameworks:
+    - **python-expert** - Python development
+    - **golang-pro** - Go programming
+    - **fastapi-optimizer** - FastAPI optimization
+  </Tab>
+  
+  <Tab title="Green - Operations">
+    DevOps and operations agents:
+    - **bash-shell-scripting** - Shell automation
+  </Tab>
+  
+  <Tab title="Yellow - Data/AI">
+    Data processing and systems agents:
+    - **rust-expert** - Systems programming
+    - **javascript-expert** - Web development
+  </Tab>
+  
+  <Tab title="Red - Specialized">
+    High-impact specialized agents:
+    - **performance-optimizer** - System optimization
+  </Tab>
+  
+  <Tab title="Purple - Creative">
+    Creative and generative agents:
+    - **documentation-writer** - Documentation
+    - **agent-template-wizard** - Agent creation
+  </Tab>
+  
+  <Tab title="Orange - Business">
+    Business and architecture agents:
+    - **systems-architect** - System design
+  </Tab>
+</Tabs>
+
+## Using Agents
+
+Agents are automatically available in Claude Code after plugin installation:
+
+```bash
+# View available agents
+/agents
+
+# Use a specific agent
+@rust-expert "Help me fix lifetime errors in my function"
+```
+
+### Example: Rust Ownership Help
+
+<CodeGroup>
+```bash Request
+@rust-expert "I'm getting lifetime errors when trying to return a reference from a function"
+```
+
+```rust Response
+// The rust-expert agent analyzes your ownership issue:
+
+// Problem: Cannot return reference with insufficient lifetime
+fn get_value(&self) -> &String {
+    &self.data.to_string()  // ❌ Returns reference to temporary
+}
+
+// Solution 1: Return owned value
+fn get_value(&self) -> String {
+    self.data.clone()  // ✅ Caller owns the data
+}
+
+// Solution 2: Use lifetime annotations
+fn get_value<'a>(&'a self) -> &'a String {
+    &self.data  // ✅ Lifetime tied to self
+}
+```
+</CodeGroup>
+
+## Creating Custom Agents
+
+Use the **agent-template-wizard** to create specialized agents:
+
+<Steps>
+  <Step title="Invoke the Wizard">
+    ```bash
+    /agent-create
+    ```
+    or
+    ```bash
+    @agent-template-wizard "Create an agent for Kotlin Android development"
+    ```
+  </Step>
+  
+  <Step title="Provide Domain Details">
+    The wizard prompts for:
+    - **Category** - Development, operations, data, security
+    - **Capabilities** - Core expertise areas
+    - **Tools** - Domain-specific tools and frameworks
+  </Step>
+  
+  <Step title="Review Generated Agent">
+    Agent is generated from `templates/SUBAGENT_TEMPLATE.md` with:
+    - 7-step methodology
+    - Color-coded frontmatter
+    - Usage examples
+  </Step>
+  
+  <Step title="Place in Repository">
+    Agent file is saved to `.claude/agents/agent-name.md` and becomes immediately available.
+  </Step>
+</Steps>
+
+<Info>
+  Generated agents follow the same structure as built-in agents and integrate seamlessly with the command ecosystem.
+</Info>
+
+## Agent Template
+
+The agent template (`templates/SUBAGENT_TEMPLATE.md`) provides a structured format:
+
+```markdown
+---
+name: {AGENT_NAME}
+description: Use this agent when you need to {PRIMARY_USE_CASE}...
+color: {AGENT_COLOR}
+---
+
+You are an elite {DOMAIN_EXPERT_TITLE} with deep expertise in {CORE_EXPERTISE_AREAS}.
+
+When {PRIMARY_ACTION_VERB}, you will:
+
+1. **{ANALYSIS_STEP_NAME}**: {ANALYSIS_DESCRIPTION}
+2. **{IDENTIFICATION_STEP_NAME}**: {WHAT_TO_IDENTIFY}
+3. **{ACTION_STEP_NAME}**: {TECHNIQUES_AND_METHODS}
+4. **{IMPLEMENTATION_STEP_NAME}**: {IMPLEMENTATION_GUIDELINES}
+5. **{CONSIDERATION_STEP_NAME}**: {TRADE_OFFS_AND_DECISIONS}
+6. **{VALIDATION_STEP_NAME}**: {VERIFICATION_APPROACH}
+7. **{MEASUREMENT_STEP_NAME}**: {METRICS_AND_VALIDATION}
+```
+
+## Agent Best Practices
+
+<AccordionGroup>
+  <Accordion title="When to Use Agents vs Commands">
+    **Use agents** for:
+    - Complex problem-solving requiring domain expertise
+    - Code review and architecture decisions
+    - Performance optimization and debugging
+    - Learning and knowledge transfer
+    
+    **Use commands** for:
+    - Structured workflows and automation
+    - Project setup and scaffolding
+    - CI/CD and deployment tasks
+    - Team collaboration workflows
+  </Accordion>
+  
+  <Accordion title="Combining Agents with Commands">
+    Agents work alongside commands for powerful workflows:
+    
+    ```bash
+    # Analyze with command, optimize with agent
+    /analyze-project
+    @performance-optimizer "Review bottlenecks identified in analysis"
+    
+    # Setup with command, validate with agent
+    /setup-ci github professional
+    @systems-architect "Review CI architecture for scalability"
+    ```
+  </Accordion>
+  
+  <Accordion title="Agent Specialization">
+    Each agent has deep expertise in a narrow domain. Choose the right agent:
+    - **Language-specific** - rust-expert, python-expert, golang-pro, javascript-expert
+    - **Domain-specific** - fastapi-optimizer, bash-shell-scripting
+    - **Cross-cutting** - performance-optimizer, systems-architect, documentation-writer
+  </Accordion>
+</AccordionGroup>
+
+## Related Concepts
+
+<CardGroup cols={2}>
+  <Card title="Command System" icon="terminal" href="/concepts/commands">
+    Learn about the 70+ command ecosystem
+  </Card>
+  <Card title="Safety System" icon="shield" href="/concepts/safety-system">
+    Understand container isolation for agents
+  </Card>
+</CardGroup>

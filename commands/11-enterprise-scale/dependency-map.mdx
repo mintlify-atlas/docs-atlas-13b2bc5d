@@ -1,0 +1,354 @@
+---
+title: "/dependency-map"
+description: "Map and analyze dependencies across multi-repository architectures"
+icon: "diagram-project"
+---
+
+## Overview
+
+The `/dependency-map` command provides comprehensive dependency analysis and mapping for multi-repository environments, identifying code dependencies, shared libraries, and cross-repository relationships.
+
+<Note>
+This command is essential for understanding and managing complex dependency networks in polyrepo and monorepo architectures.
+</Note>
+
+## Command Structure
+
+```bash
+/dependency-map [analysis-scope] [depth] [output-format] [parameters]
+```
+
+### Parameters
+
+<ParamField path="analysis-scope" type="string" required>
+  Scope of dependency analysis
+  - `organization` - Full organizational analysis
+  - `team` - Team-level dependencies
+  - `project` - Project-specific dependencies
+  - `service` - Service dependencies
+  - `component` - Component-level analysis
+</ParamField>
+
+<ParamField path="depth" type="string" default="deep">
+  Analysis depth level
+  - `shallow` - Direct dependencies only
+  - `moderate` - Two levels deep
+  - `deep` - Complete dependency tree
+  - `transitive` - All transitive dependencies
+</ParamField>
+
+<ParamField path="output-format" type="string" default="visual">
+  Output visualization format
+  - `visual` - Interactive dependency graph
+  - `tree` - Tree-structured output
+  - `matrix` - Dependency matrix
+  - `json` - JSON data structure
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash Organization-Wide Mapping
+/dependency-map organization deep visual --include-external
+```
+
+```bash Service Dependencies
+/dependency-map service deep matrix --api-contracts
+```
+
+```bash Build Dependencies
+/dependency-map project transitive tree --build-system
+```
+
+```bash Security Analysis
+/dependency-map organization deep json --vulnerability-scan
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Repository Mapping" icon="map">
+    Complete mapping of all repositories and their relationships across the organization
+  </Card>
+  <Card title="Dependency Analysis" icon="link">
+    Deep analysis of code, build, API, and deployment dependencies
+  </Card>
+  <Card title="Impact Analysis" icon="wave-pulse">
+    Understand the impact of changes across dependent repositories and services
+  </Card>
+  <Card title="Visualization" icon="chart-network">
+    Interactive visual representations of dependency networks and relationships
+  </Card>
+</CardGroup>
+
+## Dependency Analysis Types
+
+<Tabs>
+  <Tab title="Code Dependencies">
+    ### Code-Level Dependencies
+    
+    <Steps>
+      <Step title="Import Analysis">
+        Analyze code imports and package dependencies
+      </Step>
+      <Step title="Shared Libraries">
+        Identify shared libraries and common components
+      </Step>
+      <Step title="API Contracts">
+        Map API contracts and interface dependencies
+      </Step>
+      <Step title="Version Tracking">
+        Track dependency versions and compatibility
+      </Step>
+    </Steps>
+    
+    ```text
+    Repository Dependencies:
+    ├── Direct Dependencies: 45 cross-repo dependencies
+    ├── Shared Libraries: 12 shared components
+    ├── API Dependencies: 23 service-to-service
+    └── Build Dependencies: 18 build tools
+    ```
+  </Tab>
+  
+  <Tab title="Build Dependencies">
+    ### Build System Dependencies
+    
+    - Build tool dependencies and versions
+    - Compilation order and requirements
+    - Artifact dependencies and packaging
+    - Plugin and extension dependencies
+    
+    <Warning>
+    Circular build dependencies can cause build failures and must be resolved.
+    </Warning>
+  </Tab>
+  
+  <Tab title="Deployment Dependencies">
+    ### Deployment Dependencies
+    
+    - Service deployment order and sequencing
+    - Infrastructure dependencies
+    - Configuration dependencies
+    - Runtime dependencies and requirements
+    
+    <Info>
+    Deployment dependencies determine the order and timing of releases.
+    </Info>
+  </Tab>
+  
+  <Tab title="API Dependencies">
+    ### API Contract Dependencies
+    
+    - REST API dependencies and contracts
+    - GraphQL schema dependencies
+    - gRPC service dependencies
+    - Event and message dependencies
+  </Tab>
+</Tabs>
+
+## Dependency Mapping Process
+
+<Steps>
+  <Step title="Repository Discovery">
+    Discover and catalog all repositories in scope
+    
+    ```bash
+    - Scan organization for all repositories
+    - Classify by type and ownership
+    - Assess repository size and complexity
+    ```
+  </Step>
+  
+  <Step title="Dependency Extraction">
+    Extract dependencies from code and configuration
+    
+    - Parse package manifests (package.json, pom.xml, etc.)
+    - Analyze import statements and module dependencies
+    - Extract API contract definitions
+  </Step>
+  
+  <Step title="Relationship Mapping">
+    Map relationships between repositories
+    
+    <Accordion title="Relationship Types">
+      - **Direct Dependencies**: Explicit package dependencies
+      - **Transitive Dependencies**: Indirect dependencies via shared packages
+      - **Build Dependencies**: Required for compilation and packaging
+      - **Runtime Dependencies**: Required during execution
+      - **API Dependencies**: Service-to-service communication
+    </Accordion>
+  </Step>
+  
+  <Step title="Analysis and Visualization">
+    Analyze dependency network and create visualizations
+    
+    - Calculate dependency metrics (depth, breadth, complexity)
+    - Identify circular dependencies and conflicts
+    - Generate interactive dependency graphs
+  </Step>
+</Steps>
+
+## Dependency Metrics
+
+<CardGroup cols={3}>
+  <Card title="Dependency Depth" icon="layer-group">
+    Maximum depth of dependency chains
+  </Card>
+  <Card title="Coupling Score" icon="link-simple">
+    Degree of coupling between repositories
+  </Card>
+  <Card title="Circular Dependencies" icon="arrows-rotate">
+    Number of circular dependency chains detected
+  </Card>
+  <Card title="Shared Components" icon="share-nodes">
+    Count of shared libraries and components
+  </Card>
+  <Card title="Version Conflicts" icon="triangle-exclamation">
+    Number of dependency version conflicts
+  </Card>
+  <Card title="Outdated Dependencies" icon="clock-rotate-left">
+    Dependencies requiring updates
+  </Card>
+</CardGroup>
+
+## Visualization Options
+
+### Interactive Dependency Graph
+
+```mermaid
+graph TD
+    A[Service A] */} B[Shared Library 1]
+    A */} C[Shared Library 2]
+    D[Service B] */} B
+    D */} E[Shared Library 3]
+    F[Service C] */} C
+    F */} E
+    B */} G[Core Framework]
+    C */} G
+    E */} G
+```
+
+<Accordion title="Graph Visualization Features">
+  - **Interactive Navigation**: Click to zoom and explore
+  - **Filtering**: Filter by dependency type, depth, or repository
+  - **Highlighting**: Highlight dependency chains and critical paths
+  - **Clustering**: Group related repositories and dependencies
+  - **Export**: Export to SVG, PNG, or PDF formats
+</Accordion>
+
+## Dependency Matrix
+
+<ResponseField name="Matrix View">
+  Provides a grid view showing which repositories depend on which others, useful for understanding bidirectional relationships.
+</ResponseField>
+
+```text
+           | Repo A | Repo B | Repo C | Repo D |
+-----------|--------|--------|--------|--------|
+Repo A     |   -    |   ✓    |   ✓    |   -    |
+Repo B     |   -    |   -    |   ✓    |   ✓    |
+Repo C     |   -    |   -    |   -    |   ✓    |
+Repo D     |   -    |   -    |   -    |   -    |
+```
+
+## Advanced Analysis Features
+
+<AccordionGroup>
+  <Accordion title="Impact Analysis">
+    - Identify which repositories are affected by changes
+    - Calculate blast radius of breaking changes
+    - Determine testing scope for changes
+    - Plan rollout strategies for updates
+  </Accordion>
+  
+  <Accordion title="Circular Dependency Detection">
+    - Detect circular dependency chains
+    - Identify problematic circular patterns
+    - Suggest refactoring to break cycles
+    - Track resolution progress
+  </Accordion>
+  
+  <Accordion title="Version Conflict Resolution">
+    - Identify conflicting dependency versions
+    - Analyze compatibility requirements
+    - Suggest resolution strategies
+    - Track upgrade paths
+  </Accordion>
+  
+  <Accordion title="Security Analysis">
+    - Identify vulnerable dependencies
+    - Track security advisories
+    - Calculate vulnerability exposure
+    - Prioritize security updates
+  </Accordion>
+</AccordionGroup>
+
+## Output Report Structure
+
+<Tabs>
+  <Tab title="Summary">
+    - Total repositories analyzed
+    - Total dependencies identified
+    - Dependency depth and complexity
+    - Critical dependencies and bottlenecks
+  </Tab>
+  
+  <Tab title="Detailed Analysis">
+    - Repository-by-repository breakdown
+    - Dependency chains and paths
+    - Shared component usage
+    - Version compatibility matrix
+  </Tab>
+  
+  <Tab title="Recommendations">
+    - Refactoring opportunities
+    - Dependency optimization suggestions
+    - Architecture improvements
+    - Risk mitigation strategies
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+<Check>**Regular Mapping** - Run dependency mapping regularly to catch issues early</Check>
+<Check>**Version Management** - Use semantic versioning and maintain compatibility</Check>
+<Check>**Minimize Coupling** - Reduce unnecessary dependencies between repositories</Check>
+<Check>**Document Dependencies** - Maintain clear documentation of critical dependencies</Check>
+
+## Integration with CI/CD
+
+```yaml
+# GitHub Actions example
+name: Dependency Analysis
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Run Dependency Map
+        run: dependency-map project deep json --output=deps.json
+      - name: Check for Breaking Changes
+        run: check-dependency-impact deps.json
+```
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/multi-repo-sync" icon="arrows-rotate" href="/commands/11-enterprise-scale/multi-repo-sync">
+    Synchronize changes across multiple repositories
+  </Card>
+  <Card title="/impact-analysis" icon="chart-line" href="/commands/11-enterprise-scale/impact-analysis">
+    Analyze impact of changes across systems
+  </Card>
+  <Card title="/monorepo" icon="folder-tree" href="/commands/11-enterprise-scale/monorepo">
+    Manage monorepo structures and dependencies
+  </Card>
+</CardGroup>

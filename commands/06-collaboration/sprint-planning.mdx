@@ -1,0 +1,338 @@
+---
+title: "sprint-planning"
+description: "Automate comprehensive sprint planning with intelligent capacity management"
+---
+
+Automates comprehensive sprint planning with intelligent capacity management, goal optimization, and team coordination.
+
+## Usage
+
+```bash
+/sprint-planning [phase] [team] [duration]
+```
+
+## Parameters
+
+- **phase**: preparation, estimation, planning, commitment, retrospective
+- **team**: current-team, cross-team, program-level, custom-team
+- **duration**: 1-week, 2-week, 3-week, 4-week
+
+## Examples
+
+```bash
+/sprint-planning preparation current-team 2-week
+/sprint-planning estimation cross-team 3-week
+/sprint-planning planning program-level 2-week
+/sprint-planning commitment current-team 1-week
+```
+
+## Key Features
+
+### Comprehensive Planning Automation
+
+- Intelligent backlog prioritization and story point estimation
+- Team capacity analysis and velocity-based planning
+- Goal setting and dependency management
+- Risk assessment and mitigation planning
+- Cross-team coordination and resource allocation
+- Automated documentation and communication
+
+## Planning Phases
+
+### Preparation Phase
+
+**Team Context Analysis**
+- Current sprint status and completion percentage
+- Velocity trend (3-sprint average: 18.5 points)
+- Team availability (7/8 members, 1 on vacation)
+- Adjusted capacity calculation (16.2 points after 12% reduction)
+- Technical debt burden assessment
+
+**Business Priority Assessment**
+- Critical (P0): User authentication security
+- High (P1): Mobile app performance improvements
+- Medium (P2): Admin dashboard enhancements
+- Low (P3): Documentation updates
+
+**Backlog Health Check**
+- Ready stories count (23 stories, 38 points)
+- Story clarity percentage (87% have clear acceptance criteria)
+- Dependencies identified (3 external)
+- Technical prerequisites (2 environment tasks)
+- Design assets status (5 stories need review)
+
+**Risk Identification**
+- External API integration dependencies
+- Performance testing environment readiness
+- Team knowledge gaps in new frameworks
+- Potential scope creep from stakeholders
+
+### Estimation Phase
+
+**Planning Poker Sessions**
+- Modified Fibonacci sequence (1, 2, 3, 5, 8, 13, 21)
+- Team participation (development team only)
+- Discussion of complexity factors
+- Consensus-based final estimates
+- Confidence level assessment
+
+**Story Analysis**
+- Complexity breakdown (technical, business, unknown)
+- Estimate range and variance
+- Discussion points captured
+- Final estimate with confidence percentage
+
+**Estimation Summary**
+- Total points estimated across stories
+- Average confidence level
+- High confidence stories (>85%)
+- Low confidence stories (\<70%) needing breakdown
+- Spike work requirements
+
+### Planning Phase
+
+**Sprint Goal Definition**
+Clear, measurable sprint objective that aligns with business priorities.
+
+Example: "Enhance Security and Performance Foundation"
+- Deliver two-factor authentication for enterprise users
+- Improve core application performance by 25%
+
+**Capacity Planning**
+- Team capacity calculation (16.2 points adjusted)
+- Historical velocity (18.5 points 3-sprint average)
+- Confidence buffer (10% = 1.6 points)
+- Planned commitment (15 points)
+- Stretch goals (3 additional points)
+
+**Story Selection**
+- Committed stories by theme
+- Story owners assignment
+- Dependencies identification
+- Acceptance criteria review
+
+**Sprint Backlog Creation**
+- Day-by-day breakdown
+- Task dependencies mapped
+- Integration points identified
+- Testing windows allocated
+
+### Commitment Phase
+
+**Individual Commitments**
+
+For each team member:
+- Specific story commitment
+- Capacity allocation
+- Confidence level
+- Support needs
+- Learning goals
+
+**Team Commitment Summary**
+- Total commitment within capacity
+- Average team confidence
+- Stretch capacity available
+- Support dependencies planned
+- Learning objectives aligned
+
+**Sprint Contract**
+- ✓ Sprint goal unanimously agreed
+- ✓ Stories have clear owners
+- ✓ Capacity is realistic and consensus-based
+- ✓ Risks have mitigation plans
+- ✓ Definition of Done confirmed
+- ✓ Success metrics defined
+
+## Intelligent Planning Features
+
+### Velocity-Based Forecasting
+
+**Historical Analysis**
+- Last 6 sprints velocity data
+- Average velocity calculation
+- Velocity trend analysis (+5% improving)
+- Consistency score (0.78)
+
+**Capacity Factors**
+- Team availability multiplier (0.875)
+- Holiday impact factor (0.95)
+- New member ramp factor (0.90)
+- Technical debt burden (0.95)
+- Adjusted capacity calculation
+
+**Risk Assessment**
+- External dependencies (15% risk)
+- Technology risk (10% risk)
+- Scope creep risk (5% risk)
+- Overall risk factor (25%)
+- Recommended buffer (10%)
+
+### Intelligent Story Prioritization
+
+**Scoring Factors**
+- Revenue impact (40% weight)
+- Customer satisfaction (25% weight)
+- Strategic alignment (20% weight)
+- Risk mitigation (15% weight)
+
+**Technical Factors**
+- Implementation complexity
+- Technical dependencies
+- Knowledge requirements
+- Infrastructure impact
+
+**ROI Calculation**
+- Business value score (0-100)
+- Technical complexity (story points)
+- Dependencies count
+- ROI score (value/effort ratio)
+- Reasoning and justification
+
+### Cross-Team Coordination
+
+**Program-Level Planning**
+
+For multiple teams:
+- Platform Team deliverables
+- Security Team commitments
+- Development Team goals
+- Mobile Team objectives
+
+**Inter-Team Dependencies**
+- Day-by-day dependency timeline
+- Delivery milestones
+- Integration points
+- Escalation paths
+
+**Dependency Risk Mitigation**
+- Daily inter-team standups
+- Shared communication channels
+- Escalation procedures
+- Contingency plans
+
+## Automated Documentation
+
+### Sprint Planning Artifacts
+
+```yaml
+sprint_goal:
+  title: "Enhance Security and Performance Foundation"
+  success_metrics:
+    - "2FA enabled for admin users"
+    - "25% improvement in app startup time"
+    - "Database query response 25% faster"
+
+story_breakdown:
+  committed_stories: 3
+  total_points: 15
+  stretch_goals: 1
+  stretch_points: 3
+
+capacity_planning:
+  team_capacity: 16.2
+  velocity_average: 18.5
+  confidence_buffer: 1.6
+  utilization_target: 93%
+```
+
+### Automated Communication
+
+**Stakeholder Updates**
+- Sprint highlights and goals
+- Key milestones and dates
+- How stakeholders can help
+- Weekly sprint review schedule
+
+**Slack Notifications**
+- Sprint kickoff announcements
+- Goal and commitment summary
+- Next update schedule
+- Team encouragement
+
+**Project Tool Updates**
+- Sprint board configuration
+- Burndown chart initialization
+- Dependency tracking activation
+- Risk register publication
+- Daily standup reminders
+
+## Analytics and Optimization
+
+### Sprint Performance Tracking
+
+**Planning Accuracy**
+- Commitment vs delivery (94% accuracy)
+- Story point estimation variance (±15%)
+- Sprint goal achievement (83% success rate)
+- Scope change rate (8%, target \<10%)
+
+**Velocity Predictability**
+- Velocity variance (12% standard deviation)
+- Capacity utilization (91% average)
+- Team satisfaction (4.3/5.0)
+- Stakeholder satisfaction (4.1/5.0)
+
+**Planning Efficiency**
+- Planning session duration (4.2 hours)
+- Estimation accuracy (78% within ±1 point)
+- Dependency identification (89% of blockers found)
+- Risk prediction (67% of issues anticipated)
+
+### Team Development Metrics
+
+**Skill Progression**
+- Estimation accuracy improvement trend
+- Planning engagement participation
+- Question quality scores
+- Confidence in estimates
+
+**Collaboration Quality**
+- Cross-functional discussion ratings
+- Consensus building effectiveness
+- Conflict resolution capability
+- Knowledge sharing practices
+
+**Process Maturity**
+- Self-organization level
+- Problem identification ability
+- Solution orientation
+- Continuous improvement
+
+## Integration Features
+
+### Agile Tool Integration
+
+**Jira**
+- Auto-create sprints
+- Import backlog items
+- Update story points
+- Track burndown
+
+**Azure DevOps**
+- Sync capacity
+- Update iterations
+- Track velocity
+- Generate reports
+
+**GitHub**
+- Link pull requests
+- Track commit activity
+- Monitor code review
+
+**Slack**
+- Daily standup reminders
+- Sprint milestone updates
+- Blocker escalations
+
+**Confluence**
+- Auto-update documentation
+- Create sprint pages
+- Track decision records
+
+## Related Commands
+
+- `/daily-standup` - Track daily progress
+- `/code-review` - Ensure quality standards
+- `/release-notes` - Release communication
+- `/incident-response` - Handle production issues
+- `/workflow-builder` - Custom sprint processes

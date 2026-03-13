@@ -1,0 +1,709 @@
+---
+title: Structural Validation
+description: Deep dive into ccprompts' structural validation rules and markdown formatting requirements
+---
+
+# Structural Validation
+
+Structural validation ensures all command files follow consistent markdown format, include required sections, and maintain proper document structure.
+
+## Required Sections
+
+Every command file must include these core sections:
+
+### 1. Title (H1 Heading)
+
+First line must be a level-1 heading:
+
+```markdown
+# Command Name
+```
+
+**Validation**:
+
+```javascript
+if (!content.includes('# ')) {
+  this.warnings.push(`${filename}: No main heading found`);
+}
+```
+
+### 2. Description
+
+Can be provided in multiple ways:
+
+**Option A: Description Section**
+
+```markdown
+## Description
+
+This command does X, Y, and Z.
+```
+
+**Option B: Frontmatter**
+
+```markdown
+---
+description: This command does X, Y, and Z
+---
+```
+
+**Option C: First Paragraph**
+
+If no explicit description section, the first substantial paragraph (>50 characters) is used.
+
+**Validation**:
+
+```javascript
+const hasDescription = 
+  content.includes('## Description') ||
+  content.includes('# ') ||
+  content.match(/^description:/m);
+
+if (!hasDescription) {
+  this.errors.push(`${filename}: Command file missing description`);
+}
+```
+
+### 3. Usage Section
+
+Shows how to invoke the command:
+
+```markdown
+## Usage
+
+`/command-name [options]`
+
+### Examples
+
+\`\`\`bash
+/command-name --verbose
+\`\`\`
+```
+
+**Validation** (Optional but recommended):
+
+```javascript
+const hasUsageSection = content.includes('## Usage');
+const hasExamplesSection = content.includes('## Examples');
+
+if (!hasUsageSection && !hasExamplesSection) {
+  this.warnings.push(`${filename}: Consider adding sections: ## Usage, ## Examples`);
+}
+```
+
+### 4. Examples Section
+
+Provides practical usage examples:
+
+```markdown
+## Examples
+
+### Basic Usage
+
+\`\`\`bash
+/command-name
+\`\`\`
+
+### Advanced Usage
+
+\`\`\`bash
+/command-name --option value
+\`\`\`
+```
+
+**Validation**:
+
+```javascript
+if (content.includes('## Usage') && !content.includes('```')) {
+  this.warnings.push(`${filename}: Usage section should include command format example`);
+}
+```
+
+## XML Structure Validation
+
+Commands can optionally use XML tags for structured content:
+
+### Required XML Sections
+
+```xml
+<role>
+You are a specialized assistant for...
+</role>
+
+<activation>
+Activate when the user requests...
+</activation>
+
+<instructions>
+1. Do X
+2. Do Y
+3. Do Z
+</instructions>
+```
+
+**Validation**:
+
+```javascript
+validateXMLStructure(content, filename) {
+  const requiredSections = ['<role>', '<activation>', '<instructions>'];
+  const missingSections = [];
+
+  requiredSections.forEach(section => {
+    if (!content.includes(section)) {
+      missingSections.push(section);
+    }
+  });
+
+  if (missingSections.length > 0) {
+    this.errors.push(
+      ${filename}: Missing XML sections: ${missingSections.join(', ')}
+    );
+    return false;
+  }
+  
+  return true;
+}
+```
+
+### XML Tag Matching
+
+All XML tags must be properly opened and closed:
+
+```javascript
+const tagStack = [];
+const xmlTagRegex = /<\/?([a-zA-Z][a-zA-Z0-9_-]*)(?:\s[^>]*)?>|{/*[\s\S]*?*/}/g;
+let match;
+
+while ((match = xmlTagRegex.exec(contentWithoutCodeBlocks)) !== null) {
+  const fullTag = match[0];
+  const tagName = match[1];
+
+  // Skip comments, self-closing tags, processing instructions
+  if (fullTag.startsWith('{/*') || fullTag.endsWith('/>') || fullTag.startsWith('<?')) {
+    continue;
+  }
+
+  if (fullTag.startsWith('</')) {
+    // Closing tag
+    if (tagStack.length === 0) {
+      this.errors.push(${filename}: Unexpected closing tag: ${fullTag});
+      return false;
+    }
+
+    const expectedTag = tagStack.pop();
+    if (expectedTag !== tagName) {
+      this.errors.push(
+        `${filename}: Mismatched XML tags - expected </${expectedTag}>, found </${tagName}>`
+      );
+      return false;
+    }
+  } else {
+    // Opening tag
+    tagStack.push(tagName);
+  }
+}
+
+// Check for unclosed tags
+if (tagStack.length > 0) {
+  this.errors.push(${filename}: Unclosed XML tags: ${tagStack.join(', ')});
+  return false;
+}
+```
+
+**Examples**:
+
+```xml
+{/* Valid */}
+<section>
+  <item>Content</item>
+</section>
+
+{/* Invalid: Mismatched tags */}
+<section>
+  <item>Content</section>
+</item>
+
+{/* Invalid: Unclosed tag */}
+<section>
+  <item>Content</item>
+{/* Missing </section> */}
+```
+
+## Markdown Formatting
+
+### Line Endings
+
+Files should use LF (Unix) line endings:
+
+```javascript
+if (content.includes('\r\n')) {
+  this.warnings.push(`${filename}: Uses CRLF line endings (should be LF)`);
+}
+```
+
+**Fix**:
+
+```bash
+# Convert CRLF to LF
+sed -i 's/\r$//' file.md
+
+# Or use dos2unix
+dos2unix file.md
+```
+
+### Content Length
+
+Commands should be comprehensive:
+
+```javascript
+if (content.length < 500) {
+  this.warnings.push(`${filename}: Content too short - commands should be comprehensive`);
+}
+```
+
+**Minimum**: 500 characters (excluding whitespace)
+
+### Heading Hierarchy
+
+Headings should follow proper hierarchy:
+
+```markdown
+# Main Title (H1) - Only one per file
+
+## Section (H2)
+
+### Subsection (H3)
+
+#### Sub-subsection (H4)
+```
+
+**Avoid**:
+
+```markdown
+# Title
+
+### Subsection  {/* Missing H2 */}
+```
+
+## Code Block Formatting
+
+### Fenced Code Blocks
+
+Use language identifiers:
+
+```markdown
+\`\`\`bash
+echo "Hello World"
+\`\`\`
+
+\`\`\`javascript
+console.log("Hello World");
+\`\`\`
+
+\`\`\`typescript
+const message: string = "Hello World";
+\`\`\`
+```
+
+**Extraction**:
+
+```javascript
+const codeBlockRegex = /```(?:([\w+-]+))?\n([\s\S]*?)```/g;
+const blocks = [];
+let match;
+
+while ((match = codeBlockRegex.exec(content)) !== null) {
+  blocks.push({
+    language: (match[1] || '').toLowerCase(),
+    content: (match[2] || '').trim()
+  });
+}
+```
+
+### Indented Code Blocks
+
+Supported but fenced blocks preferred:
+
+```markdown
+Normal text.
+
+    indented code
+    more indented code
+
+Normal text again.
+```
+
+**Extraction**:
+
+```javascript
+const indentedCodeRegex = /(?:^|\n)((?:    |\t).*(?:\n(?:    |\t).*)*)/gm;
+const indentedBlocks = content.match(indentedCodeRegex) || [];
+```
+
+## Section Extraction
+
+The validator extracts sections for analysis:
+
+```javascript
+extractMarkdownSection(content, heading) {
+  const headingLevel = heading.match(/^#+/)?.[0].length || 2;
+  const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  let nextHeadingPattern = '';
+  for (let i = 1; i <= headingLevel; i++) {
+    if (i > 1) nextHeadingPattern += '|';
+    nextHeadingPattern += `^#{${i}}\\s`;
+  }
+
+  const regex = new RegExp(
+    `${escapedHeading}\\s*\\n([\\s\\S]*?)(?=(${nextHeadingPattern})|\\s*$)`,
+    'gm'
+  );
+
+  const match = regex.exec(content);
+  return match ? match[1].trim() : null;
+}
+```
+
+**Usage**:
+
+```javascript
+const usageSection = this.extractMarkdownSection(content, '## Usage');
+const examplesSection = this.extractMarkdownSection(content, '## Examples');
+```
+
+## Parameter Extraction
+
+Extracts parameter documentation:
+
+```javascript
+extractParameters(content) {
+  const parametersSection = this.extractMarkdownSection(content, '## Parameters');
+  if (!parametersSection) return [];
+
+  const parameters = [];
+  const paramLines = parametersSection.split('\n').filter(line => line.trim());
+
+  paramLines.forEach(line => {
+    const paramMatch = line.match(/[-*]\s*`?([^`\s:]+)`?\s*:?\s*(.+)/);
+    if (paramMatch) {
+      parameters.push({
+        name: paramMatch[1],
+        type: 'string',
+        required: !line.includes('optional'),
+        description: paramMatch[2].trim()
+      });
+    }
+  });
+
+  return parameters;
+}
+```
+
+**Example Input**:
+
+```markdown
+## Parameters
+
+- `path` : Path to the file (required)
+- `format` : Output format (optional, default: json)
+- `verbose` : Enable verbose output
+```
+
+**Extracted**:
+
+```json
+[
+  {
+    "name": "path",
+    "type": "string",
+    "required": true,
+    "description": "Path to the file (required)"
+  },
+  {
+    "name": "format",
+    "type": "string",
+    "required": false,
+    "description": "Output format (optional, default: json)"
+  },
+  {
+    "name": "verbose",
+    "type": "string",
+    "required": true,
+    "description": "Enable verbose output"
+  }
+]
+```
+
+## Example Extraction
+
+Extracts usage examples from markdown:
+
+```javascript
+extractExamples(content) {
+  const examplesSection = this.extractMarkdownSection(content, '## Examples');
+  if (!examplesSection) return [];
+
+  const examples = [];
+  const codeBlocks = examplesSection.match(/```[\s\S]*?```/g) || [];
+
+  codeBlocks.forEach((block, index) => {
+    const command = block.replace(/```[\w]*\n?|```/g, '').trim();
+    if (command) {
+      examples.push({
+        title: `Example ${index + 1}`,
+        command: command,
+        description: `Usage example ${index + 1}`,
+        expected_outcome: 'Command execution with expected results'
+      });
+    }
+  });
+
+  return examples;
+}
+```
+
+**Example Input**:
+
+```markdown
+## Examples
+
+### Basic Usage
+
+\`\`\`bash
+/analyze-project
+\`\`\`
+
+### With Options
+
+\`\`\`bash
+/analyze-project --detailed --format json
+\`\`\`
+```
+
+**Extracted**:
+
+```json
+[
+  {
+    "title": "Example 1",
+    "command": "/analyze-project",
+    "description": "Usage example 1",
+    "expected_outcome": "Command execution with expected results"
+  },
+  {
+    "title": "Example 2",
+    "command": "/analyze-project --detailed --format json",
+    "description": "Usage example 2",
+    "expected_outcome": "Command execution with expected results"
+  }
+]
+```
+
+## Metadata Extraction
+
+Comprehensive metadata for each command:
+
+```javascript
+extractCommandMetadata(content, filename) {
+  const relativePath = path.relative(process.cwd(), filename);
+  const commandName = path.basename(filename, '.md');
+
+  // Extract title
+  const titleMatch = content.match(/^#\s+(.+)$/m);
+  const title = titleMatch ? titleMatch[1].trim() : commandName;
+
+  // Extract description
+  let description = this.extractMarkdownSection(content, '## Description');
+  if (!description) {
+    const paragraphs = content.split('\n\n');
+    description = paragraphs.find(p => 
+      p.trim() && !p.startsWith('#') && p.length > 50
+    );
+  }
+  if (description) {
+    description = description.substring(0, 200).trim();
+    if (description.length > 200) description += '...';
+  }
+
+  // Extract category and phase from path
+  const category = this.extractCategoryFromPath(relativePath);
+  const phase = this.extractPhaseFromPath(relativePath) ||
+                this.extractPhaseFromCategory(category);
+
+  // Extract usage
+  const usageSection = this.extractMarkdownSection(content, '## Usage');
+  const usageMatch = usageSection ? usageSection.match(/`\/?([^`]+)`/) : null;
+  const usage = usageMatch ? usageMatch[1] : `/${commandName}`;
+
+  return {
+    id: commandName,
+    name: title,
+    category: category,
+    phase: phase,
+    description: description,
+    usage: usage,
+    parameters: this.extractParameters(content),
+    examples: this.extractExamples(content),
+    safety_level: this.determineSafetyLevel(content),
+    file_path: relativePath,
+    last_modified: new Date().toISOString()
+  };
+}
+```
+
+## Common Structural Issues
+
+### Missing Main Heading
+
+**Problem**:
+
+```markdown
+This is a command file without a title.
+
+## Usage
+...
+```
+
+**Fix**:
+
+```markdown
+# Command Name
+
+This is a command file.
+
+## Usage
+...
+```
+
+### Inconsistent Heading Levels
+
+**Problem**:
+
+```markdown
+# Title
+
+### Usage  {/* Skipped H2 */}
+```
+
+**Fix**:
+
+```markdown
+# Title
+
+## Usage
+
+### Basic Usage
+```
+
+### Unclosed XML Tags
+
+**Problem**:
+
+```xml
+<section>
+  <item>Content</item>
+{/* Missing </section> */}
+```
+
+**Fix**:
+
+```xml
+<section>
+  <item>Content</item>
+</section>
+```
+
+### Empty File
+
+**Problem**:
+
+```markdown
+{/* File is empty or only whitespace */}
+```
+
+**Error**:
+
+```bash
+[ERROR] file.md: File is empty
+```
+
+**Fix**: Add content following the structure template.
+
+## Structure Template
+
+Use this template for new commands:
+
+```markdown
+# Command Name
+
+Brief one-line description of what this command does.
+
+## Description
+
+Detailed explanation of the command's purpose, capabilities, and use cases.
+
+## Usage
+
+`/command-name [options]`
+
+### Options
+
+- `--option1` : Description of option 1
+- `--option2` : Description of option 2
+
+## Parameters
+
+- `param1` : Description (required)
+- `param2` : Description (optional)
+
+## Examples
+
+### Basic Usage
+
+\`\`\`bash
+/command-name
+\`\`\`
+
+### Advanced Usage
+
+\`\`\`bash
+/command-name --option1 value --option2
+\`\`\`
+
+## Safety Considerations
+
+- List any safety concerns
+- Prerequisites required
+- Validation steps
+
+## Related Commands
+
+- `/related-command-1` : Brief description
+- `/related-command-2` : Brief description
+```
+
+## Validation Command
+
+Run structural validation:
+
+```bash
+bun run validate
+```
+
+Check specific file:
+
+```bash
+node scripts/validate-commands.js .claude/commands/path/to/file.md
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Security Validation" icon="shield" href="/validation/security">
+    Learn about security pattern detection
+  </Card>
+  <Card title="Quality Validation" icon="star" href="/validation/quality">
+    Understand quality scoring methodology
+  </Card>
+</CardGroup>

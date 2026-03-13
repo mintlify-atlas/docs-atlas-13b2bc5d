@@ -1,0 +1,586 @@
+---
+title: Command File Structure
+description: Detailed anatomy of ccprompts command files and formatting requirements
+---
+
+## Overview
+
+Every command in ccprompts follows a standardized markdown structure with 7 required sections. This consistency enables automated validation, quality scoring, and seamless integration with Claude Code.
+
+## Required Sections
+
+All command files must include these sections in order:
+
+1. **Title** (H1 heading)
+2. **Short Description** (plain text)
+3. **Usage** (H2 section with code examples)
+4. **Description** (H2 section with detailed capabilities)
+5. **Example Scenarios** (H2 section with real-world use cases)
+6. **Safety Considerations** (H2 section with warnings and validation)
+7. **Related Commands** (H2 section with command links)
+
+## Section Details
+
+### 1. Title Section
+
+The H1 heading defines the command name:
+
+```markdown
+# Analyze-Project Command
+```
+
+**Requirements:**
+- Exactly one H1 heading per file
+- Must be the first heading in the file
+- Should match the command's functionality
+- Use Title Case with hyphens
+
+**Examples:**
+```markdown
+# Docker-Optimize Command
+# AI-Debug Command
+# Multi-Repo Command
+```
+
+### 2. Short Description
+
+A concise one-line summary immediately after the title:
+
+```markdown
+This command auto-detects project characteristics and suggests relevant prompts and improvements.
+```
+
+**Requirements:**
+- Single paragraph (1-2 sentences max)
+- Describes what the command does
+- No heading
+- Placed directly after H1 title
+
+**Good examples:**
+✅ "Performs intelligent project analysis and provides personalized recommendations."
+✅ "Optimizes Docker containers for production with size reduction and security hardening."
+
+**Bad examples:**
+❌ "This is a command." (too vague)
+❌ "A really comprehensive and detailed command that does many things..." (too long)
+
+### 3. Usage Section
+
+Shows exact command syntax with examples:
+
+```markdown
+## Usage
+
+```bash
+/analyze-project
+```
+
+Optional parameters:
+
+```bash
+/analyze-project --verbose
+/analyze-project --phase security
+```
+```
+
+**Requirements:**
+- H2 heading: `## Usage`
+- At least one code block showing basic usage
+- Language tag on code blocks (usually `bash`)
+- Include common variations/parameters
+- Show real examples, not placeholders
+
+**Structure:**
+```markdown
+## Usage
+
+```bash
+# Basic usage
+/command-name
+
+# With options
+/command-name --option value
+
+# Advanced usage
+/command-name --option1 value1 --option2 value2
+```
+```
+
+### 4. Description Section
+
+Detailed explanation of all capabilities:
+
+```markdown
+## Description
+
+Performs intelligent project analysis and provides personalized recommendations:
+
+1. Auto-detects project type, technology stack, and architecture patterns
+2. Identifies current development maturity level and gaps
+3. Suggests relevant prompts based on project characteristics
+4. Recommends improvement priorities and workflows
+5. Provides timeline estimates for suggested improvements
+6. Creates a personalized development roadmap
+```
+
+**Requirements:**
+- H2 heading: `## Description`
+- Opening sentence summarizing the command
+- Numbered list of capabilities
+- 3-8 items typically
+- Each item describes a specific capability
+- Use action verbs (detects, identifies, analyzes, generates)
+
+**Formatting:**
+```markdown
+## Description
+
+[Opening summary sentence]:
+
+1. [First capability with specifics]
+2. [Second capability with specifics]
+3. [Third capability with specifics]
+...
+```
+
+### 5. Example Scenarios Section
+
+Real-world use cases with context:
+
+```markdown
+## Example Scenarios
+
+**Scenario 1: Reducing Container Size**
+
+Optimize a Node.js application container from 1.2GB to 200MB:
+- Implement multi-stage build
+- Use Alpine base image
+- Remove dev dependencies
+- Expected result: 85% size reduction
+
+**Scenario 2: Security Hardening**
+
+Secure a production container:
+- Run as non-root user
+- Remove unnecessary packages
+- Scan for vulnerabilities
+- Expected result: Zero critical CVEs
+```
+
+**Requirements:**
+- H2 heading: `## Example Scenarios` or `## Examples`
+- 2-4 scenarios minimum
+- Each scenario has bold title
+- Includes context and expected outcome
+- Shows practical, realistic use cases
+- Can include code snippets
+
+**Structure:**
+```markdown
+## Example Scenarios
+
+**Scenario 1: [Use Case Title]**
+
+[Context description]
+- [Step or detail 1]
+- [Step or detail 2]
+- [Expected outcome]
+
+**Scenario 2: [Use Case Title]**
+
+[Context description]
+- [Step or detail 1]
+- [Step or detail 2]
+- [Expected outcome]
+```
+
+### 6. Safety Considerations Section
+
+Warnings, risks, and validation steps:
+
+```markdown
+## Safety Considerations
+
+- **Build Testing**: Always test optimized images thoroughly before production
+- **Dependency Verification**: Ensure all required dependencies are included
+- **Base Image Selection**: Verify Alpine compatibility with your application
+- **Security Scanning**: Run vulnerability scans after optimization
+
+**Validation Steps:**
+1. Build optimized image locally
+2. Run full test suite against new image
+3. Compare performance metrics
+4. Verify all functionality works as expected
+```
+
+**Requirements:**
+- H2 heading: `## Safety Considerations`
+- List of warnings and considerations
+- Bold keywords for emphasis
+- Validation steps if applicable
+- Container isolation notes if dangerous
+- Rollback procedures if needed
+
+**Common warnings:**
+- Data loss risks
+- Breaking change potential
+- Performance impacts
+- Security implications
+- Dependency requirements
+- Testing recommendations
+
+### 7. Related Commands Section
+
+Links to complementary commands:
+
+```markdown
+## Related Commands
+
+- `/audit-security` - Security audit before optimization
+- `/test` - Comprehensive testing after changes
+- `/deploy` - Deploy optimized containers
+- `/monitor` - Monitor container performance
+```
+
+**Requirements:**
+- H2 heading: `## Related Commands`
+- Unordered list format
+- Each item: `/command-name` - Brief description
+- 3-6 related commands typically
+- Link to commands in typical workflow
+- Include predecessor and successor commands
+
+**Workflow linking:**
+```markdown
+## Related Commands
+
+**Before this command:**
+- `/analyze-project` - Identify optimization opportunities
+- `/audit-security` - Check security before changes
+
+**After this command:**
+- `/test` - Validate optimizations
+- `/deploy` - Deploy to production
+
+**Alternative approaches:**
+- `/modernize` - For legacy code updates
+```
+
+## Optional Sections
+
+These sections enhance command quality but aren't required:
+
+### Auto-Detection Capabilities
+
+```markdown
+## Auto-Detection Capabilities
+
+- **Project Type**: Web app, CLI tool, library, API service
+- **Technology Stack**: Languages, frameworks, databases
+- **Architecture**: MVC, microservices, serverless
+```
+
+### Prerequisites
+
+```markdown
+## Prerequisites
+
+- Docker installed and running
+- Project has Dockerfile
+- At least 4GB free disk space
+```
+
+### Advanced Options
+
+```markdown
+## Advanced Options
+
+- `--parallel` - Run optimizations in parallel
+- `--dry-run` - Preview changes without applying
+- `--target <stage>` - Optimize specific build stage
+```
+
+### Integration
+
+```markdown
+## Integration
+
+**MCP Servers:**
+- `@modelcontextprotocol/server-docker`
+- `@modelcontextprotocol/server-registry`
+
+**CI/CD:**
+Integrates with GitHub Actions, GitLab CI, Jenkins
+```
+
+### Troubleshooting
+
+```markdown
+## Troubleshooting
+
+**Error: Image build fails**
+- Check base image compatibility
+- Verify all dependencies are included
+- Review build logs for specific errors
+
+**Error: Container won't start**
+- Check entry point configuration
+- Verify required files are copied
+- Test locally before deploying
+```
+
+## Formatting Guidelines
+
+### Code Blocks
+
+Always specify language:
+
+```markdown
+{/* Good */}
+```bash
+bun run validate
+```
+
+```javascript
+const result = validate();
+```
+
+{/* Bad */}
+```
+bun run validate
+```
+```
+
+### Lists
+
+Use hyphens for unordered lists:
+
+```markdown
+- First item
+- Second item
+  - Nested item
+- Third item
+```
+
+Use numbers for ordered lists:
+
+```markdown
+1. First step
+2. Second step
+3. Third step
+```
+
+### Emphasis
+
+```markdown
+**Bold** for strong emphasis and keywords
+*Italic* for mild emphasis
+`Code` for commands, files, variables
+```
+
+### Line Length
+
+Maximum 120 characters per line:
+
+```markdown
+{/* Good */}
+This is a line that wraps at 120 characters to maintain readability
+across different editors and displays.
+
+{/* Bad */}
+This is a very long line that exceeds 120 characters and should be wrapped to multiple lines for better readability.
+```
+
+### Headings
+
+Use proper hierarchy:
+
+```markdown
+# Title (H1 - only one)
+
+## Major Section (H2)
+
+### Subsection (H3)
+
+#### Detail (H4)
+```
+
+Don't skip levels:
+
+```markdown
+{/* Bad */}
+# Title
+### Subsection (skips H2)
+
+{/* Good */}
+# Title
+## Section
+### Subsection
+```
+
+## Validation Checks
+
+The validator checks for:
+
+### Structural
+
+✅ Exactly one H1 heading
+✅ All 7 required sections present
+✅ Proper heading hierarchy
+✅ Code blocks have language tags
+✅ Line length under 120 characters
+
+### Content
+
+✅ Short description is concise
+✅ Usage includes examples
+✅ Description has 3+ capabilities
+✅ Examples show real scenarios
+✅ Safety considerations documented
+✅ Related commands linked
+
+### Security
+
+✅ No hardcoded secrets
+✅ Dangerous patterns documented
+✅ Container isolation noted if needed
+✅ Validation steps for risky operations
+
+### Quality
+
+✅ Clear and educational
+✅ Practical examples
+✅ Complete documentation
+✅ Good cross-references
+
+## Complete Example
+
+Here's a minimal but complete command file:
+
+```markdown
+# Docker-Optimize Command
+
+Optimizes Docker containers for production deployment with size reduction and security hardening.
+
+## Usage
+
+```bash
+# Basic optimization
+/docker-optimize
+
+# Optimize specific service
+/docker-optimize --service api
+```
+
+## Description
+
+Performs comprehensive Docker optimization:
+
+1. Analyzes current Dockerfile and container configuration
+2. Identifies size reduction opportunities through multi-stage builds
+3. Implements security best practices with non-root users
+4. Optimizes build cache and dependency installation
+5. Generates production-ready Dockerfile with documentation
+
+## Example Scenarios
+
+**Scenario 1: Node.js Application**
+
+Reduce container from 1.2GB to 200MB:
+- Multi-stage build with Alpine base
+- Remove dev dependencies
+- Expected: 85% size reduction
+
+**Scenario 2: Security Hardening**
+
+Secure production container:
+- Non-root user execution
+- Minimal attack surface
+- Expected: Zero critical CVEs
+
+## Safety Considerations
+
+- **Testing**: Test optimized images before production deployment
+- **Dependencies**: Verify all runtime dependencies are included
+- **Compatibility**: Check Alpine compatibility with your stack
+
+**Validation Steps:**
+1. Build optimized image locally
+2. Run full test suite
+3. Compare performance metrics
+4. Deploy to staging first
+
+## Related Commands
+
+- `/audit-security` - Security audit before optimization
+- `/test` - Test optimized containers
+- `/deploy` - Deploy to production
+- `/monitor` - Monitor performance
+```
+
+## Anti-Patterns
+
+### Missing Sections
+
+❌ **Bad:** Only includes Usage and Description
+
+✅ **Good:** Includes all 7 required sections
+
+### Vague Descriptions
+
+❌ **Bad:** "Optimizes things in the project"
+
+✅ **Good:** "Reduces container size by 85% through multi-stage builds and dependency optimization"
+
+### Placeholder Examples
+
+❌ **Bad:** `/command --option YOUR_VALUE_HERE`
+
+✅ **Good:** `/docker-optimize --service api`
+
+### No Safety Warnings
+
+❌ **Bad:** Shows dangerous commands without warnings
+
+✅ **Good:** Documents risks and provides validation steps
+
+### Poor Related Commands
+
+❌ **Bad:** Lists random unrelated commands
+
+✅ **Good:** Links commands in logical workflow order
+
+## File Naming
+
+Command files use kebab-case:
+
+```
+✅ analyze-project.md
+✅ docker-optimize.md
+✅ ai-debug.md
+
+❌ analyzeProject.md
+❌ DOCKER_OPTIMIZE.md
+❌ ai debug.md
+```
+
+## File Location
+
+Place in appropriate phase directory:
+
+```
+.claude/commands/
+  00-initial-workflow/
+    analyze-project.md
+  02-development/
+    docker-optimize.md
+  10-ai-native-development/
+    ai-debug.md
+```
+
+## Next Steps
+
+- Learn [Adding Commands](/development/adding-commands)
+- Review [Validation System](/development/validation-system)
+- Understand [Code Style](/development/code-style)
+- Explore [Testing Guide](/development/testing)

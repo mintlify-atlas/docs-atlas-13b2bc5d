@@ -1,0 +1,288 @@
+---
+title: Contributing Guide
+description: Learn how to contribute to ccprompts - from setup to submitting pull requests
+---
+
+## Welcome Contributors
+
+Thank you for your interest in contributing to ccprompts! This guide will help you get started with contributing to our collection of 70+ Claude Code slash commands.
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js**: Version 18.0.0 or higher (but below 23.0.0)
+- **Bun**: Version 1.1.34 (pinned for consistency)
+- **Dagger** (Optional): Version 0.18.16 or higher for safety system testing
+- **Git**: For version control
+
+### Environment Setup
+
+#### Install Bun
+
+**macOS/Linux:**
+```bash
+curl -fsSL https://bun.sh/install | bash
+# Add ~/.bun/bin to your PATH
+```
+
+**Windows:**
+Use WSL with the script above or download from [bun.sh](https://bun.sh)
+
+#### Verify Bun Version
+```bash
+bun --version
+# Should output: 1.1.34
+```
+
+#### Install Dagger (Recommended)
+
+**Linux:**
+```bash
+curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=$HOME/.local/bin sh
+```
+
+**macOS:**
+```bash
+brew install dagger/tap/dagger
+```
+
+**Windows:**
+```powershell
+winget install Dagger.Cli
+```
+
+### Clone and Setup
+
+1. Fork the repository on GitHub
+2. Clone your fork locally:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/ccprompts.git
+cd ccprompts
+```
+
+3. Install dependencies:
+
+```bash
+bun install --frozen-lockfile
+```
+
+4. Verify setup:
+
+```bash
+bun run validate
+bun run test
+```
+
+## Contribution Workflow
+
+### 1. Create a Branch
+
+Create a descriptive branch for your work:
+
+```bash
+git checkout -b feat/add-new-command
+# or
+git checkout -b fix/validation-bug
+```
+
+### 2. Make Your Changes
+
+Follow our [code style guidelines](/development/code-style) and ensure:
+
+- Commands follow the standard structure
+- Documentation is clear and complete
+- Examples are practical and tested
+- Safety considerations are documented
+
+### 3. Test Your Changes
+
+Run the full test suite:
+
+```bash
+# Run all tests
+bun run test
+
+# Run validation only
+bun run validate
+
+# Run Jest tests only
+bun run test:jest
+
+# Check markdown formatting
+bun run lint
+
+# Auto-fix markdown issues
+bun run lint:fix
+```
+
+### 4. Commit Your Changes
+
+Use conventional commit messages:
+
+```bash
+git add .
+git commit -m "feat(commands): add docker-optimize command"
+```
+
+**Commit message prefixes:**
+- `feat`: New feature or command
+- `fix`: Bug fix
+- `docs`: Documentation changes
+- `test`: Test additions or modifications
+- `refactor`: Code refactoring
+- `chore`: Maintenance tasks
+
+### 5. Push and Create Pull Request
+
+```bash
+git push origin feat/add-new-command
+```
+
+Then create a pull request on GitHub with:
+- Clear title describing the change
+- Detailed description of what and why
+- Links to related issues (if any)
+- Screenshots or examples (if applicable)
+
+## Quality Gates
+
+Before submitting your pull request, ensure:
+
+- [ ] `bun run validate` passes (70 commands found, no structural errors)
+- [ ] `bun run lint` passes (no markdown style violations)
+- [ ] `bun run check-links` passes (all links valid)
+- [ ] `bun run test` passes (all Jest tests + validation)
+- [ ] `bun run security-scan` shows no new critical issues
+- [ ] Conventional commit message used
+- [ ] If adding/removing commands, `.claude-plugin/plugin.json` updated
+
+## What to Contribute
+
+### New Commands
+
+We welcome new commands that:
+- Solve real development problems
+- Follow the standard command structure
+- Include safety validation steps
+- Provide practical examples
+- Document potential risks
+
+See [Adding Commands](/development/adding-commands) for detailed guidance.
+
+### New Agents
+
+Create specialized agents using:
+- The `agent-template-wizard` for consistent structure
+- Domain-specific expertise and capabilities
+- 7-step methodology
+- Proper color coding and categorization
+
+See [Plugin System](/development/plugin-system) for agent guidelines.
+
+### Bug Fixes
+
+Fix issues like:
+- Validation errors
+- Security vulnerabilities
+- Documentation inaccuracies
+- Test failures
+
+### Documentation
+
+Improve:
+- Command descriptions and examples
+- Usage guides and workflows
+- Architecture documentation
+- API references
+
+### Tests
+
+Add tests for:
+- New validators
+- Command structure validation
+- Security pattern detection
+- Quality scoring
+
+## Code of Conduct
+
+### Be Respectful
+
+- Treat all contributors with respect
+- Welcome newcomers and help them learn
+- Focus on constructive feedback
+- Assume good intentions
+
+### Communication Guidelines
+
+- Use clear, concise language
+- Provide context for your suggestions
+- Be open to feedback
+- Ask questions when unclear
+
+### Report Issues
+
+If you encounter problems:
+
+1. Search existing issues first
+2. Provide clear reproduction steps
+3. Include error messages and logs
+4. Specify your environment details
+
+## Getting Help
+
+### Documentation
+
+- Read the [Development Guide](/development/architecture)
+- Check [Command Reference](/reference/commands)
+- Review [Testing Guide](/development/testing)
+
+### Ask Questions
+
+- Open a discussion on GitHub
+- Check existing issues and PRs
+- Review CLAUDE.md for agent guidance
+
+### Common Issues
+
+#### Validation Fails with Command Count Mismatch
+
+```bash
+# Count actual command files
+find .claude/commands -name "*.md" | wc -l
+
+# Update phase counts in plugin.json if needed
+```
+
+#### Jest Tests Fail on Node 24+
+
+```bash
+# Use Node 22.x LTS
+nvm use 22
+# or
+mise use node@22
+```
+
+#### Markdown Linting Errors
+
+```bash
+# Auto-fix most issues
+bun run lint:fix
+```
+
+## Recognition
+
+Contributors are recognized through:
+- GitHub contributor graph
+- Mentions in release notes
+- Credit in documentation
+
+Thank you for helping make ccprompts better!
+
+## Next Steps
+
+- Learn about [Adding Commands](/development/adding-commands)
+- Understand [Code Style](/development/code-style)
+- Review [Architecture](/development/architecture)
+- Explore [Testing Guide](/development/testing)

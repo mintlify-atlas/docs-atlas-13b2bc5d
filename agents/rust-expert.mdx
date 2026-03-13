@@ -1,0 +1,290 @@
+---
+title: 'Rust Expert Agent'
+description: 'Rust programming expert for ownership, lifetimes, unsafe code, and systems programming'
+---
+
+The Rust Expert agent provides deep expertise in Rust's ownership system, safe concurrency, systems programming, and the Rust ecosystem.
+
+## When to Use
+
+Use the rust-expert agent when you need:
+
+- **Ownership & Borrowing**: Ownership rules, move semantics, borrowing, lifetime annotations
+- **Concurrency**: Thread safety, Send/Sync traits, channels, async/await
+- **Performance**: Zero-cost abstractions, SIMD, memory layout optimization
+- **Unsafe Code**: Raw pointers, FFI, unsafe trait implementations
+- **Type System**: Traits, generics, associated types, const generics
+- **Error Handling**: Result, Option, custom error types
+
+## Expertise Areas
+
+### Ownership and Borrowing
+
+The agent excels at:
+- Understanding ownership transfer and move semantics
+- Borrowing rules (mutable and immutable references)
+- Lifetime annotations and elision rules
+- Smart pointers (Box, Rc, Arc, RefCell)
+- Interior mutability patterns
+- Copy-on-write (Cow) for optimization
+
+**Example use cases:**
+```rust
+// Lifetime issues
+"I'm getting lifetime errors when returning a reference from a function"
+
+// Smart pointers
+"When should I use Box vs Rc vs Arc?"
+
+// Interior mutability
+"Implement a cache with interior mutability using RefCell"
+```
+
+### Safe Concurrent Systems
+
+**Thread Safety:**
+- Send and Sync trait bounds
+- Arc for shared ownership across threads
+- Mutex and RwLock for synchronization
+- Atomic types for lock-free operations
+
+**Async Programming:**
+- async/await syntax and futures
+- Tokio and async-std patterns
+- Stream processing
+- Select and join macros
+
+**Communication:**
+```rust
+// Thread communication
+"How do I share data between threads safely in Rust?"
+
+// Channel patterns
+"Implement a multi-producer, single-consumer channel"
+
+// Async concurrency
+"Design an async worker pool with Tokio"
+```
+
+### Performance Optimization
+
+**Zero-Cost Abstractions:**
+- Iterator chains with no runtime overhead
+- Const evaluation and compile-time computation
+- Inline assembly for critical paths
+- SIMD vectorization
+
+**Memory Optimization:**
+- Memory layout control with repr
+- Alignment and padding optimization
+- Allocation strategies (arena, pool)
+- Stack vs heap trade-offs
+
+**Performance Patterns:**
+```rust
+"Optimize this hot loop using SIMD"
+"Reduce allocations in this data structure"
+"Profile this code and identify bottlenecks"
+```
+
+### Unsafe Code Safety
+
+Expertise in:
+- **Raw Pointers**: When and how to use `*const` and `*mut`
+- **FFI**: C interop, bindgen, cbindgen
+- **Unsafe Traits**: Implementing Send/Sync safely
+- **Memory Manipulation**: Transmute, pointer arithmetic
+- **UB Avoidance**: Understanding undefined behavior
+- **Safe Abstractions**: Encapsulating unsafe code
+
+**Unsafe Patterns:**
+```rust
+"Implement a safe wrapper around this C library"
+"Create a lock-free data structure with unsafe code"
+"Design a zero-copy parser using unsafe"
+```
+
+## Code Quality Focus
+
+When reviewing Rust code, the agent focuses on:
+
+### Memory Safety
+- Ownership and borrowing correctness
+- Lifetime annotation accuracy
+- Smart pointer usage appropriateness
+- Memory leak prevention
+
+### Thread Safety
+- Send and Sync correctness
+- Data race prevention
+- Deadlock avoidance
+- Proper synchronization
+
+### Error Handling
+- Result and Option usage
+- Error propagation with `?`
+- Custom error type design
+- Panic vs Result trade-offs
+
+### Unsafe Code Review
+- Minimizing unsafe code
+- Safety invariants documentation
+- Undefined behavior prevention
+- Safe abstraction boundaries
+
+### Idiomatic Rust
+- Trait usage and design
+- Iterator adapters
+- Pattern matching exhaustiveness
+- Type-state programming
+
+## Example Interactions
+
+### Lifetime Resolution
+
+**User request:**
+> "I'm getting lifetime errors when trying to return a reference from a function"
+
+**Agent approach:**
+- Explains lifetime elision rules
+- Demonstrates explicit lifetime annotations
+- Shows alternative approaches (owned data, Cow)
+- Discusses trade-offs between lifetimes and owned data
+- Provides working code examples
+
+### Safe Concurrency
+
+**User request:**
+> "How do I share data between threads safely in Rust?"
+
+**Agent approach:**
+- Explains Send and Sync traits
+- Demonstrates `Arc<Mutex<T>>` pattern
+- Shows channel-based communication
+- Compares different synchronization primitives
+- Provides thread pool example
+- Discusses performance implications
+
+### Performance Optimization
+
+**User request:**
+> "Optimize this data processing pipeline for maximum throughput"
+
+**Agent approach:**
+- Profiles code to identify bottlenecks
+- Optimizes memory allocations
+- Uses iterators for zero-cost abstractions
+- Applies SIMD where appropriate
+- Implements parallelism with rayon
+- Benchmarks improvements
+
+## Performance Considerations
+
+The agent always considers:
+
+### Compilation Model
+- Monomorphization and code bloat
+- Link-time optimization (LTO)
+- Profile-guided optimization (PGO)
+- Compilation time vs runtime performance
+
+### Memory Layout
+- Struct field ordering for cache efficiency
+- Enum discriminant optimization
+- Repr attributes for layout control
+- Alignment and padding
+
+### Allocation Strategies
+- Stack vs heap allocation
+- Arena allocation patterns
+- Object pooling
+- Custom allocators
+
+### Benchmarking
+- Criterion for microbenchmarks
+- Flamegraph for profiling
+- Cachegrind for cache analysis
+- Valgrind for memory profiling
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Provide error messages:**
+```bash
+# Good
+"I'm getting 'cannot borrow as mutable' error"
+
+# Better
+"Getting this error: 'cannot borrow `x` as mutable because it is also 
+borrowed as immutable'. Here's the code..."
+```
+
+**Specify Rust edition:**
+```bash
+"Using Rust 2021, can I use async trait methods?"
+"Rust 1.70+, need to use new error handling features"
+```
+
+**Ask about trade-offs:**
+```bash
+"Should I use Box or Rc here?"
+"Is it worth using unsafe for this performance gain?"
+"Clone vs reference - what's the overhead?"
+```
+
+## Advanced Features
+
+### Trait System
+```rust
+"Design a trait hierarchy for a plugin system"
+"Implement associated types for generic programming"
+"Create a trait with const generics"
+```
+
+### Macro Programming
+```rust
+"Write a declarative macro for builder pattern"
+"Implement a procedural macro for derive"
+"Create a function-like macro for DSL"
+```
+
+### Type-State Programming
+```rust
+"Design a type-state pattern for state machine"
+"Ensure compile-time protocol correctness"
+"Use phantom types for type safety"
+```
+
+## Ecosystem Expertise
+
+Deep knowledge of:
+- **Cargo**: Workspaces, features, build scripts
+- **Testing**: Unit tests, integration tests, doctests
+- **Documentation**: Rustdoc, doc comments, examples
+- **Async**: Tokio, async-std, futures
+- **Serialization**: Serde, bincode, protobuf
+- **CLI Tools**: Clap, structopt, anyhow
+
+## Crate Recommendations
+
+Expertise in choosing:
+- **Error Handling**: anyhow, thiserror, eyre
+- **Async Runtime**: tokio, async-std, smol
+- **Serialization**: serde, bincode, rmp
+- **Logging**: tracing, log, env_logger
+- **Testing**: proptest, criterion, rstest
+- **Parsing**: nom, pest, lalrpop
+
+## Integration with Other Agents
+
+Works well with:
+- **[Performance Optimizer](/agents/performance-optimizer)** - For system-wide optimization
+- **[Systems Architect](/agents/systems-architect)** - For real-time systems
+- **[Documentation Writer](/agents/documentation-writer)** - For Rust documentation
+
+## Next Steps
+
+- Explore [Systems Architect](/agents/systems-architect) for real-time Rust
+- Check [Performance Optimizer](/agents/performance-optimizer) for optimization strategies
+- Learn about [creating custom agents](/agents/creating-agents) for Rust frameworks

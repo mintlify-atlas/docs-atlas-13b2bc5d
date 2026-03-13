@@ -1,0 +1,267 @@
+---
+title: "Learn Command"
+description: "Personalized learning paths and skill development for developers"
+icon: "graduation-cap"
+---
+
+<Info>
+  Provides personalized learning paths and skill development with hands-on exercises and practical application integration.
+</Info>
+
+## Usage
+
+```bash
+/learn [topic] [level] [format]
+```
+
+## Description
+
+Creates customized learning experiences that adapt to individual skill levels and integrate directly with real project work.
+
+<CardGroup cols={3}>
+  <Card title="Personalized" icon="user">
+    Adapts to your skill level and learning style
+  </Card>
+  <Card title="Hands-On" icon="hand">
+    Practical exercises using your actual projects
+  </Card>
+  <Card title="Progressive" icon="chart-line">
+    Tracks progress and suggests next steps
+  </Card>
+</CardGroup>
+
+## Parameters
+
+<ParamField path="topic" type="string" required>
+  The subject to learn
+  
+  <Expandable title="Available Topics">
+    - **`language`** - Programming languages (python, javascript, typescript, rust, go, etc.)
+    - **`framework`** - Web frameworks (react, vue, django, fastapi, express, etc.)
+    - **`tool`** - Development tools (git, docker, kubernetes, terraform, etc.)
+    - **`concept`** - Programming concepts (algorithms, design-patterns, architecture, etc.)
+    - **`claude-code`** - Claude Code specific features and workflows
+    - **`ai-dev`** - AI-assisted development techniques
+    - **`security`** - Security best practices and implementation
+    - **`testing`** - Testing strategies and frameworks
+    - **`devops`** - DevOps practices and automation
+  </Expandable>
+</ParamField>
+
+<ParamField path="level" type="string" default="beginner">
+  Skill level for the learning content
+  
+  - **`beginner`** - New to the topic, needs fundamentals
+  - **`intermediate`** - Has basics, wants to deepen knowledge
+  - **`advanced`** - Experienced, seeking mastery and edge cases
+  - **`expert`** - Teaching level, architectural decisions
+</ParamField>
+
+<ParamField path="format" type="string" default="tutorial">
+  Learning format and delivery style
+  
+  - **`tutorial`** - Step-by-step guided learning
+  - **`workshop`** - Interactive coding session
+  - **`project`** - Build something practical
+  - **`assessment`** - Test current knowledge
+  - **`reference`** - Quick lookup and cheat sheets
+  - **`mentorship`** - Personalized guidance session
+</ParamField>
+
+## Examples
+
+<CodeGroup>
+```bash Python Basics
+/learn python beginner tutorial
+```
+
+```bash Advanced React
+/learn react advanced project
+```
+
+```bash Docker Workshop
+/learn docker intermediate workshop
+```
+
+```bash Design Patterns Assessment
+/learn design-patterns intermediate assessment
+```
+
+```bash Claude Code Mastery
+/learn claude-code advanced mentorship
+```
+
+```bash Security Reference
+/learn security beginner reference
+```
+</CodeGroup>
+
+## Safety & Verification
+
+<Warning>
+  The Learn command generates only learning prompts and exercises. It does not execute or modify project files without explicit confirmation.
+</Warning>
+
+<Check>
+  **Safety Features**
+  - Auto-detection of missing or invalid parameters
+  - Resource limits and timeout handling
+  - Success criteria checklist for each objective
+  - Progress validation before advancing
+  - Assessment integrity verification
+</Check>
+
+## Learning Session Structure
+
+<Steps>
+  <Step title="Skill Assessment">
+    Quick diagnostic to confirm current level and identify learning objectives
+  </Step>
+  
+  <Step title="Curriculum Creation">
+    Design modular learning progression with exercises tailored to your project
+  </Step>
+  
+  <Step title="Hands-On Practice">
+    Interactive coding exercises using your actual codebase
+  </Step>
+  
+  <Step title="Knowledge Validation">
+    Practical challenges to verify understanding and skill acquisition
+  </Step>
+  
+  <Step title="Progress Tracking">
+    Update skill profile and suggest next learning steps
+  </Step>
+</Steps>
+
+## Learning Paths
+
+<AccordionGroup>
+  <Accordion title="Claude Code Mastery" icon="robot">
+    **Progressive Topics:**
+    1. File Operations Mastery - Read, Write, Edit, LS, Grep tools
+    2. MCP Server Integration - Custom servers and tool chains
+    3. Git Workflow Automation - Advanced repository management
+    4. Multi-File Operations - Codebase-wide transformations
+    5. AI-Assisted Development - Prompt engineering for code tasks
+  </Accordion>
+
+  <Accordion title="Security Learning Path" icon="shield">
+    **Progressive Topics:**
+    1. Security Fundamentals - OWASP Top 10, threat modeling
+    2. Secure Coding Practices - Input validation, authentication, authorization
+    3. Security Testing - SAST, DAST, dependency scanning
+    4. Compliance Implementation - SOC2, GDPR, HIPAA requirements
+    5. Incident Response - Security monitoring and response procedures
+  </Accordion>
+
+  <Accordion title="DevOps Learning Path" icon="server">
+    **Progressive Topics:**
+    1. Infrastructure as Code - Terraform, CloudFormation, Pulumi
+    2. CI/CD Pipelines - GitHub Actions, GitLab CI, Jenkins
+    3. Container Orchestration - Kubernetes, Docker Swarm
+    4. Monitoring & Observability - Prometheus, Grafana, OpenTelemetry
+    5. Cloud Architecture - AWS, Azure, GCP best practices
+  </Accordion>
+
+  <Accordion title="AI-Assisted Development" icon="brain">
+    **Progressive Topics:**
+    1. Prompt Engineering - Effective communication with AI tools
+    2. Code Generation - Template creation and automation
+    3. Documentation Automation - AI-powered docs and comments
+    4. Testing Automation - AI-generated test cases and scenarios
+    5. Refactoring Assistance - AI-guided code improvements
+  </Accordion>
+</AccordionGroup>
+
+## Team Learning Features
+
+<CardGroup cols={2}>
+  <Card title="Study Groups" icon="users">
+    Schedule group learning sessions and coordinate peer programming
+  </Card>
+  <Card title="Knowledge Sharing" icon="share-nodes">
+    Lunch-and-learn presentations and technical blog collaboration
+  </Card>
+  <Card title="Mentorship" icon="user-graduate">
+    Connect with mentors and create teaching opportunities
+  </Card>
+  <Card title="Achievement Tracking" icon="trophy">
+    Track milestones, certifications, and skill progression
+  </Card>
+</CardGroup>
+
+## Integration with Other Commands
+
+The Learn command works seamlessly with other Claude Code commands:
+
+<CardGroup cols={3}>
+  <Card title="bootstrap-project" icon="rocket">
+    Learn while setting up new projects
+  </Card>
+  <Card title="audit-security" icon="shield">
+    Learn security best practices during audits
+  </Card>
+  <Card title="test-generate" icon="vial">
+    Learn testing while creating test suites
+  </Card>
+  <Card title="docs-generate" icon="book">
+    Learn documentation practices
+  </Card>
+  <Card title="refactor-code" icon="arrows-rotate">
+    Learn refactoring patterns
+  </Card>
+  <Card title="deploy-setup" icon="cloud">
+    Learn DevOps during deployment
+  </Card>
+</CardGroup>
+
+## Progress Persistence
+
+Learning progress and achievements are tracked in your project:
+
+<CodeGroup>
+```text Individual Progress
+.claude/learning/progress.json
+```
+
+```text Team Progress
+.claude/learning/team-progress.json
+```
+
+```text Custom Curriculum
+.claude/learning/curriculum/
+```
+
+```text Assessments
+.claude/learning/assessments/
+```
+</CodeGroup>
+
+## Adaptive Learning Features
+
+<CardGroup cols={2}>
+  <Card title="Skill Assessment" icon="clipboard-check">
+    Dynamic evaluation of current capabilities
+  </Card>
+  <Card title="Personalized Pacing" icon="gauge">
+    Adjusts to individual learning speed
+  </Card>
+  <Card title="Context Integration" icon="puzzle-piece">
+    Uses current project for practical exercises
+  </Card>
+  <Card title="Multi-Modal Learning" icon="layer-group">
+    Text, code, visual, and interactive formats
+  </Card>
+  <Card title="Social Learning" icon="users">
+    Team coordination and peer learning
+  </Card>
+  <Card title="Continuous Improvement" icon="chart-line">
+    Analytics-driven curriculum optimization
+  </Card>
+</CardGroup>
+
+<Tip>
+  The Learn command transforms Claude Code into a comprehensive learning platform that combines traditional education with hands-on project work, making skill development immediately practical and applicable.
+</Tip>

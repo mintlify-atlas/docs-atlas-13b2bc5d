@@ -1,122 +1,268 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "ccprompts",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#848c8e",
+    "light": "#11161e",
+    "dark": "#cfd0d2"
   },
-  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "https://media.brand.dev/5ffd6ce4-2434-4b4b-920a-f8cacac8b48b.svg",
+    "dark": "https://media.brand.dev/5ffd6ce4-2434-4b4b-920a-f8cacac8b48b.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/ursisterbtw/ccprompts"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/ursisterbtw/ccprompts"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
+              "introduction",
               "quickstart",
-              "development"
+              "installation"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/commands",
+              "concepts/agents",
+              "concepts/safety-system",
+              "concepts/validation"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Plugin Usage",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "plugin/installation",
+              "plugin/team-setup",
+              "plugin/marketplace"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Commands",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Workflow",
             "pages": [
-              "api-reference/introduction"
+              "commands/00-initial-workflow/analyze-project",
+              "commands/00-initial-workflow/intelligent-chain"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Project Setup",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "commands/01-project-setup/document",
+              "commands/01-project-setup/learn",
+              "commands/01-project-setup/mcp"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "commands/02-development/backup",
+              "commands/02-development/debug-session",
+              "commands/02-development/migrate",
+              "commands/02-development/optimize",
+              "commands/02-development/refactor"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "commands/03-security/audit-security",
+              "commands/03-security/comply",
+              "commands/03-security/harden",
+              "commands/03-security/incident-response"
+            ]
+          },
+          {
+            "group": "Testing",
+            "pages": [
+              "commands/04-testing/test",
+              "commands/04-testing/troubleshoot"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "commands/05-deployment/deploy",
+              "commands/05-deployment/git",
+              "commands/05-deployment/pre-commit",
+              "commands/05-deployment/setup-ci"
+            ]
+          },
+          {
+            "group": "Collaboration",
+            "pages": [
+              "commands/06-collaboration/code-review",
+              "commands/06-collaboration/daily-standup",
+              "commands/06-collaboration/release-notes",
+              "commands/06-collaboration/sprint-planning"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "commands/07-utilities/best-practices",
+              "commands/07-utilities/export-config",
+              "commands/07-utilities/list-prompts",
+              "commands/07-utilities/prompt-stats",
+              "commands/07-utilities/search-prompts",
+              "commands/07-utilities/tech-debt",
+              "commands/07-utilities/workflow-builder"
+            ]
+          },
+          {
+            "group": "Extras",
+            "pages": [
+              "commands/08-extras/health-check",
+              "commands/08-extras/knowledge-base",
+              "commands/08-extras/modernize",
+              "commands/08-extras/quick-fix"
+            ]
+          },
+          {
+            "group": "Agentic Capabilities",
+            "pages": [
+              "commands/09-agentic-capabilities/agent-chain",
+              "commands/09-agentic-capabilities/agent-compose",
+              "commands/09-agentic-capabilities/agent-init",
+              "commands/09-agentic-capabilities/ai-sdk",
+              "commands/09-agentic-capabilities/context-optimize",
+              "commands/09-agentic-capabilities/dashboard",
+              "commands/09-agentic-capabilities/mcp-discover",
+              "commands/09-agentic-capabilities/mcp-registry",
+              "commands/09-agentic-capabilities/parallel-agent",
+              "commands/09-agentic-capabilities/prompt-engineer",
+              "commands/09-agentic-capabilities/tool-discover",
+              "commands/09-agentic-capabilities/workflow-orchestrate"
+            ]
+          },
+          {
+            "group": "AI-Native Development",
+            "pages": [
+              "commands/10-ai-native-development/ai-architect",
+              "commands/10-ai-native-development/ai-pair-program",
+              "commands/10-ai-native-development/code-explain",
+              "commands/10-ai-native-development/context-graph",
+              "commands/10-ai-native-development/llm-optimize",
+              "commands/10-ai-native-development/pattern-detect",
+              "commands/10-ai-native-development/prompt-library",
+              "commands/10-ai-native-development/semantic-search",
+              "commands/10-ai-native-development/smart-refactor",
+              "commands/10-ai-native-development/test-generate"
+            ]
+          },
+          {
+            "group": "Enterprise Scale",
+            "pages": [
+              "commands/11-enterprise-scale/compliance-report",
+              "commands/11-enterprise-scale/dependency-map",
+              "commands/11-enterprise-scale/enterprise-onboard",
+              "commands/11-enterprise-scale/governance",
+              "commands/11-enterprise-scale/impact-analysis",
+              "commands/11-enterprise-scale/monorepo",
+              "commands/11-enterprise-scale/multi-repo-sync",
+              "commands/11-enterprise-scale/policy-enforce"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agents",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "agents/overview",
+              "agents/creating-agents"
+            ]
+          },
+          {
+            "group": "Language Experts",
+            "pages": [
+              "agents/python-pro",
+              "agents/javascript-expert",
+              "agents/golang-pro",
+              "agents/rust-expert"
+            ]
+          },
+          {
+            "group": "Specialized Agents",
+            "pages": [
+              "agents/bash-shell-scripting",
+              "agents/fastapi-optimizer",
+              "agents/performance-optimizer",
+              "agents/systems-architect",
+              "agents/documentation-writer",
+              "agents/agent-template-wizard"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Safety & Validation",
+        "groups": [
+          {
+            "group": "Safety System",
+            "pages": [
+              "safety/overview",
+              "safety/dagger-containers",
+              "safety/dangerous-patterns",
+              "safety/safe-execution"
+            ]
+          },
+          {
+            "group": "Validation",
+            "pages": [
+              "validation/overview",
+              "validation/structural",
+              "validation/security",
+              "validation/quality",
+              "validation/performance"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/contributing",
+              "development/adding-commands",
+              "development/testing",
+              "development/code-style"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "development/architecture",
+              "development/command-structure",
+              "development/validation-system",
+              "development/plugin-system"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

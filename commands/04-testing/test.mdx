@@ -1,0 +1,126 @@
+---
+title: test
+description: Generate comprehensive test suites with coverage analysis and automation
+---
+
+## Usage
+
+```bash
+/test [focus] [type]
+```
+
+Generate comprehensive test suites with coverage analysis and automation. Supports unit, integration, and end-to-end testing across multiple frameworks.
+
+## Parameters
+
+- **focus**: Test target or coverage area (e.g., "missing coverage", "api/users", "user-login-flow")
+- **type**: Test type - `unit`, `integration`, `e2e`, `performance`, `security`
+
+## Examples
+
+```bash
+# Generate missing unit tests
+/test "missing coverage" "unit"
+
+# Create integration tests for API
+/test "api/users" "integration"
+
+# Add end-to-end user journey tests
+/test "user-login-flow" "e2e"
+
+# Performance testing for critical functions
+/test "payment-processor" "performance"
+
+# Security testing for authentication
+/test "auth-system" "security"
+```
+
+## Test Generation Categories
+
+### Unit Tests
+
+- **Function testing**: Individual function behavior validation
+- **Class testing**: Object-oriented component testing
+- **Module testing**: Module interface and behavior testing
+- **Edge case testing**: Boundary conditions and error cases
+
+### Integration Tests
+
+- **Component integration**: Multi-component interaction testing
+- **API testing**: RESTful API endpoint validation
+- **Database integration**: Data layer integration testing
+- **External service mocking**: Third-party service simulation
+
+### End-to-End Tests
+
+- **User journey testing**: Complete user workflow validation
+- **Browser automation**: Web application e2e testing
+- **Mobile testing**: Mobile application flow testing
+- **Cross-platform testing**: Multi-platform compatibility
+
+## Framework Support
+
+### JavaScript/TypeScript
+
+- **Jest**: Unit and integration testing with mocking
+- **Vitest**: Modern, fast unit testing
+- **Cypress**: End-to-end browser testing
+- **Playwright**: Multi-browser automation testing
+
+### Python
+
+- **pytest**: Comprehensive testing framework
+- **unittest**: Standard library testing
+- **pytest-cov**: Coverage reporting
+- **pytest-mock**: Advanced mocking capabilities
+
+### Rust
+
+- **cargo test**: Built-in testing framework
+- **proptest**: Property-based testing
+- **criterion**: Benchmarking and performance testing
+- **mockall**: Mock object generation
+
+## Coverage Analysis
+
+- **Line coverage**: Percentage of code lines executed
+- **Branch coverage**: Conditional branch testing
+- **Function coverage**: Function execution validation
+- **Statement coverage**: Individual statement testing
+
+## Advanced Features
+
+### Property-Based Testing
+
+- **Hypothesis generation**: Automatic test case generation
+- **Edge case discovery**: Find unexpected failure modes
+- **Input validation**: Comprehensive input space testing
+- **Regression prevention**: Ensure fixes don't break
+
+### Mutation Testing
+
+- Integrate mutation frameworks (StrykerJS, Mutmut, PIT) with project build
+- Establish mutation score thresholds (e.g., 80%) to gate CI pipelines
+- Auto-generate baseline test suites targeting uncovered code paths
+- Report surviving mutants with actionable remediation guidance
+
+## Safety
+
+- **Input Validation**: Focus and type parameters validated against project structure
+- **File Access**: Read-write access to test files with backup creation
+- **Safe Operations**: Non-destructive test generation and execution
+- **Resource Limits**: Testing bounded by project size with configurable timeouts
+
+## Verification
+
+- **Test Execution**: All generated tests run successfully
+- **Coverage Validation**: Coverage metrics meet specified thresholds
+- **Integration Testing**: Tests properly integrate with existing test suite
+- **Regression Prevention**: Existing functionality preserved
+
+## Related Commands
+
+- [/refactor](/commands/03-code-quality/refactor) - Refactor code based on test insights
+- [/audit-security](/commands/03-code-quality/audit-security) - Add security tests to test suite
+- [/optimize](/commands/03-code-quality/optimize) - Performance testing for optimizations
+- [/document](/commands/02-docs/document) - Document test coverage and procedures

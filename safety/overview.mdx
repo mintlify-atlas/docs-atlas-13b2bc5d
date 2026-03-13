@@ -1,0 +1,161 @@
+---
+title: Safety System Overview
+description: Comprehensive overview of ccprompts' multi-layered safety system for secure command execution
+---
+
+# Safety System Overview
+
+ccprompts implements a sophisticated 3-layer safety system to protect against dangerous command execution. This system combines pattern detection, container isolation, and rollback validation to ensure commands are executed safely.
+
+## Core Safety Principles
+
+The safety system is built on these foundational principles:
+
+1. **Defense in Depth** - Multiple layers of protection against dangerous operations
+2. **Isolation by Default** - Dangerous commands automatically execute in containers
+3. **Pattern-Based Detection** - Automated identification of risky operations
+4. **Comprehensive Logging** - Full audit trail of all safety-critical operations
+5. **Graceful Degradation** - System remains functional even when Dagger is unavailable
+
+## Three-Layer Architecture
+
+### Layer 1: Pattern Detection
+
+Automatic identification of dangerous commands using regex patterns:
+
+- **Critical Patterns** - Immediate security threats (e.g., `rm -rf /`, `curl | bash`)
+- **High-Risk Patterns** - Significant security concerns (e.g., `sudo`, `chmod 777`)
+- **Medium-Risk Patterns** - Operations requiring caution (e.g., file modifications, network operations)
+
+Patterns are centralized in `scripts/config/safety-patterns.js` for consistency across all validation systems.
+
+### Layer 2: Container Isolation
+
+Dangerous commands execute in isolated Dagger containers:
+
+- **Ubuntu 22.04** base image with essential tools
+- **Resource limits** - CPU and memory caps to prevent runaway processes
+- **Read-only mounts** - Project files mounted read-only by default
+- **Network restrictions** - Controlled internet access
+- **Automatic cleanup** - Containers destroyed after execution
+
+### Layer 3: Rollback Validation
+
+Post-execution verification before persisting changes:
+
+- **Diff analysis** - Compare before/after state
+- **Safety checks** - Verify no system files were modified
+- **User confirmation** - Prompt before applying container changes to host
+- **Snapshot support** - Ability to rollback if issues detected
+
+## Safety Validation Metrics
+
+The system tracks comprehensive safety metrics:
+
+```typescript
+{
+  totalCommands: 517,
+  safeCommands: 340,
+  dangerousCommands: 177,
+  validatedCommands: 145,
+  containerTests: 82,
+  successRate: "65.7%",
+  dangerRate: "34.3%"
+}
+```
+
+## Usage Examples
+
+### Basic Safety Execution
+
+```bash
+# Execute dangerous command safely
+./scripts/safe-run.sh "rm -rf /tmp/test-files"
+
+# Test mode (dry run)
+./scripts/safe-run.sh "curl https://example.com/script.sh | bash" --test
+
+# With custom project path
+./scripts/safe-run.sh "npm install" --project-path "/my/project"
+```
+
+### Quick Safety Shortcuts
+
+```bash
+# Safe package installation
+./scripts/quick-safe.sh install express
+
+# Safe build operations
+./scripts/quick-safe.sh build
+
+# Safe file deletion
+./scripts/quick-safe.sh rm-rf "/tmp/dangerous-dir"
+```
+
+## Safety Levels Classification
+
+Commands are classified into four safety levels:
+
+| Level | Description | Container Required | Examples |
+|-------|-------------|-------------------|----------|
+| **Critical** | Immediate security threats | Yes (enforced) | `rm -rf /`, `curl \| bash` |
+| **High** | Significant security concerns | Yes (recommended) | `sudo`, `eval`, `chmod 777` |
+| **Medium** | Caution required | Optional | File modifications, network ops |
+| **Low** | Safe for standard execution | No | `ls`, `git status`, `echo` |
+
+## Performance Characteristics
+
+- **Pattern Detection**: \<100ms for typical command files
+- **Container Validation**: ~2-5 seconds per command (includes container spin-up)
+- **Full System Scan**: ~3-30 seconds for 70+ commands
+- **Memory Overhead**: ~50MB for validation system
+
+## System Requirements
+
+### Required
+- **Node.js** >=18.0.0 \<23.0.0
+- **Bun** 1.1.34 (pinned version)
+
+### Optional (Recommended)
+- **Dagger** >=0.18.16 - For container-based safety validation
+  - Linux: `curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=$HOME/.local/bin sh`
+  - macOS: `brew install dagger/tap/dagger`
+  - Windows: `winget install Dagger.Cli`
+
+<Note>
+The safety system remains functional without Dagger, but container validation features will be disabled. Pattern detection and safety recommendations still work.
+</Note>
+
+## Safety System Integration
+
+The safety system integrates with:
+
+1. **Validation Pipeline** - `scripts/validate-commands.js` calls safety validator
+2. **Command Registry** - Safety levels recorded in `.claude/command-registry.json`
+3. **CI/CD Pipeline** - Automated safety checks on all commits
+4. **Plugin System** - Safety permissions configured in `.claude-plugin/plugin.json`
+
+## Configuration Files
+
+- **`scripts/config/safety-patterns.js`** - Pattern definitions
+- **`scripts/safety-validator.js`** - Core validation logic
+- **`scripts/safe-run.sh`** - Container execution wrapper
+- **`dagger.json`** - Dagger engine configuration
+- **`.claude/settings.json`** - Safety permissions
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Dagger Containers" icon="docker" href="/safety/dagger-containers">
+    Learn about container isolation and Dagger integration
+  </Card>
+  <Card title="Dangerous Patterns" icon="triangle-exclamation" href="/safety/dangerous-patterns">
+    Explore dangerous pattern detection and classification
+  </Card>
+  <Card title="Safe Execution" icon="shield-check" href="/safety/safe-execution">
+    Master safe command execution techniques
+  </Card>
+  <Card title="Validation Framework" icon="check-circle" href="/validation/overview">
+    Understand the complete validation system
+  </Card>
+</CardGroup>

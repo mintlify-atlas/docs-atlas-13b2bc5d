@@ -1,0 +1,689 @@
+---
+title: Validation System
+description: Deep dive into ccprompts multi-dimensional validation engine
+---
+
+## Overview
+
+The ccprompts validation system performs comprehensive quality assurance across four dimensions: structural integrity, security compliance, content quality, and performance metrics. It validates 70+ commands in under 2 seconds while providing detailed scoring and actionable feedback.
+
+## Architecture
+
+### Validation Pipeline
+
+```
+validate-commands.js (Main Orchestrator)
+  │
+  ├── 1. Discovery Phase
+  │   ├── Find all .md files in .claude/commands/
+  │   ├── Verify expected command count (70)
+  │   └── Performance: \<100ms target (3ms actual)
+  │
+  ├── 2. Structural Validation
+  │   ├── structure-validator.js
+  │   ├── Parse markdown with frontmatter
+  │   ├── Validate required sections
+  │   ├── Check heading hierarchy
+  │   └── Target: 95%+ compliance
+  │
+  ├── 3. Security Validation
+  │   ├── security-validator.js
+  │   ├── Extract code blocks
+  │   ├── Match safety patterns
+  │   ├── Detect secrets
+  │   └── Report dangerous operations
+  │
+  ├── 4. Quality Scoring
+  │   ├── quality-scorer.js
+  │   ├── Evaluate educational value
+  │   ├── Count examples
+  │   ├── Assess clarity
+  │   └── Generate 0-100 score
+  │
+  ├── 5. Performance Measurement
+  │   ├── Track validation time
+  │   ├── Monitor memory usage
+  │   └── Target: \<2s total (28ms actual)
+  │
+  └── 6. Report Generation
+      ├── Summary statistics
+      ├── Error/warning details
+      ├── Quality scores per command
+      └── Performance metrics
+```
+
+### Validator Modules
+
+```
+scripts/validators/
+├── index.js                    # Validator registry and exports
+├── main-validator.js           # Orchestrates validation pipeline
+├── structure-validator.js      # Markdown structure validation
+├── security-validator.js       # Security pattern detection
+├── quality-scorer.js           # Content quality scoring
+└── file-utils.js               # File I/O operations
+```
+
+## Dimension 1: Structural Validation
+
+### Purpose
+
+Ensures all commands follow the standard markdown format with required sections and proper hierarchy.
+
+### Checks Performed
+
+#### Required Sections
+
+```javascript
+const REQUIRED_SECTIONS = [
+  '## Usage',
+  '## Description',
+  '## Safety Considerations',
+  '## Related Commands'
+];
+```
+
+#### Heading Validation
+
+```javascript
+// Exactly one H1 heading
+const h1Count = (content.match(/^# /gm) || []).length;
+if (h1Count !== 1) {
+  errors.push('Must have exactly one H1 heading');
+}
+
+// Proper hierarchy (no skipped levels)
+const headings = content.match(/^#{1,6} /gm);
+validateHeadingHierarchy(headings);
+```
+
+#### Code Block Validation
+
+```javascript
+// All code blocks must have language tags
+const codeBlocks = content.match(/```[^`]+```/g) || [];
+codeBlocks.forEach(block => {
+  if (!block.match(/```\w+/)) {
+    warnings.push('Code block missing language tag');
+  }
+});
+```
+
+#### Frontmatter Support (Agents)
+
+```javascript
+// For agent files
+const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
+if (frontmatterMatch) {
+  const frontmatter = parseFrontmatter(frontmatterMatch[1]);
+  validateAgentFrontmatter(frontmatter);
+}
+```
+
+### Implementation
+
+```javascript
+// scripts/validators/structure-validator.js
+function validateStructure(content, filename) {
+  const result = {
+    valid: true,
+    errors: [],
+    warnings: [],
+    score: 0
+  };
+
+  // Check H1 heading
+  const h1Match = content.match(/^# (.+)$/m);
+  if (!h1Match) {
+    result.errors.push('Missing H1 heading');
+    result.valid = false;
+  }
+
+  // Check required sections
+  REQUIRED_SECTIONS.forEach(section => {
+    if (!content.includes(section)) {
+      result.errors.push(`Missing required section: ${section}`);
+      result.valid = false;
+    }
+  });
+
+  // Calculate structure score
+  result.score = calculateStructureScore(content);
+
+  return result;
+}
+```
+
+### Scoring Algorithm
+
+```javascript
+function calculateStructureScore(content) {
+  let score = 0;
+  
+  // H1 present: +20 points
+  if (content.match(/^# /m)) score += 20;
+  
+  // Each required section: +15 points
+  REQUIRED_SECTIONS.forEach(section => {
+    if (content.includes(section)) score += 15;
+  });
+  
+  // Code blocks with language: +10 points
+  const taggedBlocks = (content.match(/```\w+/g) || []).length;
+  score += Math.min(taggedBlocks * 2, 10);
+  
+  // Proper heading hierarchy: +10 points
+  if (hasProperHierarchy(content)) score += 10;
+  
+  return Math.min(score, 100);
+}
+```
+
+## Dimension 2: Security Validation
+
+### Purpose
+
+Detects dangerous patterns, hardcoded secrets, and security vulnerabilities in command code blocks.
+
+### Pattern Categories
+
+#### Critical Patterns (Severity: Critical)
+
+```javascript
+const CRITICAL_PATTERNS = [
+  {
+    pattern: /rm\s+-rf\s+[\/\$]/gi,
+    severity: 'critical',
+    message: 'Recursive file deletion with system paths',
+    category: 'filesystem'
+  },
+  {
+    pattern: /curl.*\|\s*(sh|bash)/gi,
+    severity: 'critical',
+    message: 'Pipe to shell from curl (remote code execution)',
+    category: 'network'
+  },
+  {
+    pattern: /docker.*--privileged/gi,
+    severity: 'critical',
+    message: 'Docker privileged mode execution',
+    category: 'container'
+  }
+];
+```
+
+#### High-Risk Patterns (Severity: High)
+
+```javascript
+const HIGH_RISK_PATTERNS = [
+  {
+    pattern: /sudo\s+(?!apt|npm|pip)/gi,
+    severity: 'high',
+    message: 'Sudo execution with non-package managers',
+    category: 'privilege'
+  },
+  {
+    pattern: /chmod\s+[0-7]{3}/gi,
+    severity: 'high',
+    message: 'File permission changes',
+    category: 'filesystem'
+  },
+  {
+    pattern: /eval\s*\(/gi,
+    severity: 'high',
+    message: 'Dynamic code evaluation',
+    category: 'execution'
+  }
+];
+```
+
+#### Secret Detection
+
+```javascript
+const SECRET_PATTERNS = [
+  {
+    pattern: /password\s*=\s*["'][^"']{8,}["']/gi,
+    message: 'Hardcoded password detected',
+    skipIfIncludes: ['example', 'placeholder', 'REPLACE_WITH']
+  },
+  {
+    pattern: /api[_-]?key\s*=\s*["'][^"']{16,}["']/gi,
+    message: 'Hardcoded API key detected',
+    skipIfIncludes: ['example', 'placeholder', 'your-']
+  },
+  {
+    pattern: /token\s*=\s*["'][^"']{16,}["']/gi,
+    message: 'Hardcoded token detected',
+    skipIfIncludes: ['example', 'placeholder']
+  }
+];
+```
+
+### Implementation
+
+```javascript
+// scripts/validators/security-validator.js
+function validateSecurity(content, filename) {
+  const result = {
+    issues: [],
+    severity: 'safe'
+  };
+
+  // Extract code blocks only
+  const codeBlocks = extractCodeBlocks(content);
+  const combinedCode = codeBlocks.join('\n');
+
+  // Check all patterns
+  const allPatterns = [
+    ...CRITICAL_PATTERNS,
+    ...HIGH_RISK_PATTERNS,
+    ...SECRET_PATTERNS
+  ];
+
+  allPatterns.forEach(({ pattern, severity, message, skipIfIncludes }) => {
+    let match;
+    while ((match = pattern.exec(combinedCode)) !== null) {
+      // Check skip conditions
+      if (skipIfIncludes && skipIfIncludes.some(skip => 
+        match[0].toLowerCase().includes(skip.toLowerCase())
+      )) {
+        continue;
+      }
+
+      result.issues.push({
+        pattern: match[0],
+        severity,
+        message,
+        location: filename
+      });
+
+      // Update overall severity
+      if (severity === 'critical') {
+        result.severity = 'critical';
+      } else if (severity === 'high' && result.severity !== 'critical') {
+        result.severity = 'high';
+      }
+    }
+  });
+
+  return result;
+}
+```
+
+### Code Block Extraction
+
+```javascript
+function extractCodeBlocks(content) {
+  const blocks = [];
+
+  // Fenced code blocks
+  const fencedRegex = /```(?:[a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g;
+  let match;
+  while ((match = fencedRegex.exec(content)) !== null) {
+    blocks.push(match[1]);
+  }
+
+  // Indented code blocks
+  const indentedRegex = /^(?: {4}|\t)(.+)$/gm;
+  while ((match = indentedRegex.exec(content)) !== null) {
+    blocks.push(match[1]);
+  }
+
+  return blocks;
+}
+```
+
+## Dimension 3: Quality Scoring
+
+### Purpose
+
+Evaluates content quality, educational value, and completeness using a 0-100 point scale.
+
+### Scoring Metrics
+
+#### Description Quality (30 points)
+
+```javascript
+function scoreDescription(content) {
+  let score = 0;
+  
+  const descSection = extractSection(content, '## Description');
+  if (!descSection) return 0;
+  
+  // Length and detail
+  const wordCount = descSection.split(/\s+/).length;
+  if (wordCount >= 50) score += 10;
+  if (wordCount >= 100) score += 5;
+  
+  // Numbered capabilities list
+  const numberedItems = (descSection.match(/^\d+\./gm) || []).length;
+  if (numberedItems >= 3) score += 10;
+  if (numberedItems >= 5) score += 5;
+  
+  return score;
+}
+```
+
+#### Example Quality (25 points)
+
+```javascript
+function scoreExamples(content) {
+  let score = 0;
+  
+  const exampleSection = extractSection(content, '## Example');
+  if (!exampleSection) return 0;
+  
+  // Number of scenarios
+  const scenarios = (exampleSection.match(/\*\*Scenario/g) || []).length;
+  if (scenarios >= 2) score += 10;
+  if (scenarios >= 4) score += 5;
+  
+  // Code examples in scenarios
+  const codeBlocks = (exampleSection.match(/```/g) || []).length / 2;
+  if (codeBlocks >= 2) score += 10;
+  
+  return score;
+}
+```
+
+#### Safety Documentation (20 points)
+
+```javascript
+function scoreSafety(content) {
+  let score = 0;
+  
+  const safetySection = extractSection(content, '## Safety Considerations');
+  if (!safetySection) return 0;
+  
+  // Has safety section: +10 points
+  score += 10;
+  
+  // Validation steps present
+  if (safetySection.includes('Validation Steps') ||
+      safetySection.includes('Verification')) {
+    score += 5;
+  }
+  
+  // Specific warnings
+  const warnings = (safetySection.match(/\*\*/g) || []).length;
+  if (warnings >= 3) score += 5;
+  
+  return score;
+}
+```
+
+#### Cross-Reference Quality (15 points)
+
+```javascript
+function scoreRelatedCommands(content) {
+  let score = 0;
+  
+  const relatedSection = extractSection(content, '## Related Commands');
+  if (!relatedSection) return 0;
+  
+  // Number of related commands
+  const commands = (relatedSection.match(/\/[a-z-]+/g) || []).length;
+  if (commands >= 3) score += 10;
+  if (commands >= 5) score += 5;
+  
+  return score;
+}
+```
+
+#### Educational Value (10 points)
+
+```javascript
+function scoreEducationalValue(content) {
+  let score = 0;
+  
+  // Clear explanations
+  if (content.includes('how to') || content.includes('step-by-step')) {
+    score += 3;
+  }
+  
+  // Best practices mentioned
+  if (content.includes('best practice') || content.includes('recommended')) {
+    score += 3;
+  }
+  
+  // Troubleshooting or tips
+  if (content.includes('Troubleshooting') || content.includes('Tips')) {
+    score += 4;
+  }
+  
+  return score;
+}
+```
+
+### Complete Scoring Function
+
+```javascript
+// scripts/validators/quality-scorer.js
+function scoreCommand(content, filename) {
+  const scores = {
+    description: scoreDescription(content),
+    examples: scoreExamples(content),
+    safety: scoreSafety(content),
+    related: scoreRelatedCommands(content),
+    educational: scoreEducationalValue(content)
+  };
+  
+  const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+  
+  return {
+    total: totalScore,
+    breakdown: scores,
+    grade: getGrade(totalScore)
+  };
+}
+
+function getGrade(score) {
+  if (score >= 90) return 'A';
+  if (score >= 80) return 'B';
+  if (score >= 70) return 'C';
+  if (score >= 60) return 'D';
+  return 'F';
+}
+```
+
+## Dimension 4: Performance Validation
+
+### Purpose
+
+Ensures the validation system remains fast even as command count grows.
+
+### Performance Targets
+
+```javascript
+const PERFORMANCE_TARGETS = {
+  discovery: 100,      // ms - Finding all command files
+  validation: 2000,    // ms - Full validation of all commands
+  perCommand: 30       // ms - Average per command
+};
+```
+
+### Current Metrics
+
+```
+Discovery:     3ms (target: 100ms)  ✅ 97% under target
+Validation:   28ms (target: 2s)     ✅ 98.6% under target
+Per Command: 0.4ms (target: 30ms)   ✅ 98.7% under target
+```
+
+### Performance Monitoring
+
+```javascript
+class PerformanceMonitor {
+  constructor() {
+    this.metrics = {};
+  }
+
+  start(label) {
+    this.metrics[label] = { start: Date.now() };
+  }
+
+  end(label) {
+    if (this.metrics[label]) {
+      this.metrics[label].duration = Date.now() - this.metrics[label].start;
+    }
+  }
+
+  report() {
+    Object.entries(this.metrics).forEach(([label, data]) => {
+      const status = data.duration < PERFORMANCE_TARGETS[label] ? '✅' : '❌';
+      console.log(${label}: ${data.duration}ms ${status});
+    });
+  }
+}
+```
+
+## Running Validation
+
+### Full Validation
+
+```bash
+bun run validate
+```
+
+**Output:**
+```
+✅ Found 70 commands
+✅ Structural validation: 68/70 passed (97%)
+⚠️  Security warnings: 5 medium-risk patterns
+✅ Quality scores: Average 85/100 (B grade)
+✅ Performance: 3ms discovery + 28ms validation
+
+Summary:
+- Total commands: 70
+- Valid: 68
+- Warnings: 5
+- Average quality: 85/100
+- Validation time: 31ms
+```
+
+### Security-Only Scan
+
+```bash
+bun run security-scan
+```
+
+### Plugin Validation
+
+```bash
+bun run validate:plugin
+```
+
+### With Custom Count
+
+```bash
+EXPECTED_COMMAND_COUNT=71 bun run validate
+```
+
+## Validation Output
+
+### Error Messages
+
+```javascript
+const ERROR_MESSAGES = {
+  MISSING_H1: 'Command must have exactly one H1 heading',
+  MISSING_SECTION: (section) => `Missing required section: ${section}`,
+  NO_LANGUAGE_TAG: 'Code block missing language tag',
+  DANGEROUS_PATTERN: (pattern) => `Dangerous pattern detected: ${pattern}`,
+  HARDCODED_SECRET: 'Hardcoded secret or credential detected',
+  COUNT_MISMATCH: (expected, found) => 
+    `Expected ${expected} commands, found ${found}`
+};
+```
+
+### Report Format
+
+```javascript
+const report = {
+  summary: {
+    totalCommands: 70,
+    validCommands: 68,
+    errors: 2,
+    warnings: 5
+  },
+  structural: {
+    passed: 68,
+    failed: 2,
+    compliance: '97%'
+  },
+  security: {
+    safe: 50,
+    caution: 15,
+    dangerous: 5,
+    issues: [
+      { file: 'backup.md', severity: 'medium', pattern: 'rm -rf' }
+    ]
+  },
+  quality: {
+    average: 85,
+    range: { min: 60, max: 98 },
+    distribution: { A: 30, B: 25, C: 10, D: 3, F: 2 }
+  },
+  performance: {
+    discovery: '3ms',
+    validation: '28ms',
+    perCommand: '0.4ms'
+  }
+};
+```
+
+## Extending the Validator
+
+### Add Custom Validator
+
+```javascript
+// scripts/validators/custom-validator.js
+function validateCustom(content, filename) {
+  const result = {
+    valid: true,
+    errors: [],
+    warnings: []
+  };
+
+  // Custom validation logic
+  if (!content.includes('## Custom Section')) {
+    result.warnings.push('Missing custom section');
+  }
+
+  return result;
+}
+
+module.exports = { validateCustom };
+```
+
+### Register Validator
+
+```javascript
+// scripts/validators/index.js
+const { validateCustom } = require('./custom-validator');
+
+module.exports = {
+  validateStructure,
+  validateSecurity,
+  scoreQuality,
+  validateCustom  // Add new validator
+};
+```
+
+### Use in Pipeline
+
+```javascript
+// scripts/validate-commands.js
+const validators = require('./validators');
+
+commands.forEach(command => {
+  const customResult = validators.validateCustom(command.content, command.file);
+  // Process results
+});
+```
+
+## Next Steps
+
+- Learn [Command Structure](/development/command-structure)
+- Review [Testing Guide](/development/testing)
+- Understand [Safety System](/development/validation-system#safety-validation)
+- Explore [Architecture](/development/architecture)

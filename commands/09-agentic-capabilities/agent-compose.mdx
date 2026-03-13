@@ -1,0 +1,269 @@
+---
+title: "agent-compose"
+description: "Compose multiple AI agents to work in parallel on independent tasks"
+---
+
+## Overview
+
+The `agent-compose` command enables parallel execution of specialized AI agents working simultaneously on independent tasks with synchronized results.
+
+## Usage
+
+```bash
+/agent-compose [task-type] [--agents N] [--strategy parallel]
+```
+
+## Core Concepts
+
+### Parallel Agent Execution
+
+Compose agents that work simultaneously:
+- Execute independent tasks in parallel
+- Share common context
+- Synchronize at completion
+- Merge results intelligently
+
+## Command Examples
+
+### Parallel Development
+
+```bash
+/agent-compose fullstack --agents 3 --strategy parallel
+# Runs: Frontend, Backend, Testing agents simultaneously
+```
+
+### Multi-Aspect Analysis
+
+```bash
+/agent-compose analysis --focus=security,performance,quality
+# Parallel: Security scan, Performance profiling, Quality metrics
+```
+
+### Comprehensive Testing
+
+```bash
+/agent-compose testing --frameworks=unit,integration,e2e
+# Parallel: Unit tests, Integration tests, E2E tests
+```
+
+## Features
+
+### Parallel Execution
+
+```yaml
+strategy: parallel
+agents:
+  - frontend_agent: "Implement user interface"
+  - backend_agent: "Develop API endpoints"
+  - testing_agent: "Create test suites"
+coordination:
+  shared_context: true
+  real_time_sync: true
+```
+
+### Context Sharing
+
+**Real-Time Synchronization**
+- Shared project context
+- Live updates between agents
+- Conflict detection
+- Synchronized completion
+
+**Isolated Execution**
+- Independent task spaces
+- No blocking dependencies
+- Parallel resource usage
+- Concurrent processing
+
+### Result Synthesis
+
+**Intelligent Merging**
+- Combine agent outputs
+- Resolve conflicts
+- Validate consistency
+- Generate unified result
+
+**Quality Validation**
+```yaml
+validation:
+  cross_agent_review: true
+  consistency_check: true
+  integration_test: true
+  merge_strategy: intelligent
+```
+
+## Orchestration Strategies
+
+### Pure Parallel
+
+```yaml
+strategy: pure_parallel
+phases:
+  execution:
+    parallel:
+      - frontend_agent
+      - backend_agent
+      - mobile_agent
+  synchronization:
+    wait_for: all
+    timeout: 30m
+```
+
+### Staged Parallel
+
+```yaml
+strategy: staged_parallel
+stages:
+  stage1:
+    parallel: [analysis_agent, planning_agent]
+  stage2:
+    parallel: [implement_agent1, implement_agent2, implement_agent3]
+  stage3:
+    parallel: [test_agent, security_agent]
+```
+
+## Advanced Features
+
+### Dynamic Agent Scaling
+
+**Load-Based Scaling**
+- Add agents based on workload
+- Scale specialized agents as needed
+- Optimize for performance
+- Cost-efficient resource usage
+
+**Performance-Based Allocation**
+- Monitor agent performance
+- Redistribute work dynamically
+- Balance load across agents
+- Maximize throughput
+
+### Synchronization Mechanisms
+
+**Barrier Synchronization**
+- Wait for all agents to complete
+- Synchronized checkpoints
+- Coordinated transitions
+- Group progress tracking
+
+**Partial Synchronization**
+- Progressive result collection
+- Early completion handling
+- Timeout management
+- Partial success scenarios
+
+### Coordination Mechanisms
+
+**Resource Locking**
+- Prevent conflicts in shared resources
+- Coordinate file access
+- Manage database connections
+- Handle concurrent operations
+
+**Message Passing**
+```yaml
+communication:
+  protocol: structured_messaging
+  channels:
+    - broadcast: all_agents
+    - direct: agent_to_agent
+  message_types:
+    - status_update
+    - share_discovery
+    - request_assistance
+```
+
+## Monitoring
+
+### Real-Time Dashboard
+
+- Live agent status
+- Parallel execution progress
+- Resource utilization
+- Performance metrics
+
+### Performance Analytics
+
+```text
+Agent Performance:
+├── Frontend Agent: 5m 23s (completed)
+├── Backend Agent: 7m 15s (completed)
+├── Testing Agent: 6m 42s (completed)
+└── Total Wall Time: 7m 15s (fastest serial: 19m 20s)
+    Speedup: 2.66x
+```
+
+## Best Practices
+
+### Task Independence
+
+1. Ensure tasks are truly independent
+2. Minimize shared resource contention
+3. Design for parallel execution
+4. Plan synchronization points
+
+### Resource Management
+
+1. Monitor resource usage per agent
+2. Prevent resource exhaustion
+3. Balance load appropriately
+4. Optimize for available resources
+
+### Error Handling
+
+**Independent Failures**
+- One agent failure doesn't block others
+- Continue execution where possible
+- Collect partial results
+- Report comprehensive status
+
+**Coordinated Recovery**
+- Rollback coordinated state
+- Retry failed agents
+- Redistribute work
+- Maintain consistency
+
+## Integration
+
+### Hybrid Strategies
+
+Combine with sequential chains:
+```yaml
+strategy: hybrid
+phases:
+  design:
+    parallel: [architect_agent, security_agent]
+  implementation:
+    sequential: [backend_agent, frontend_agent]
+  validation:
+    parallel: [testing_agent, security_agent, performance_agent]
+```
+
+### Workflow Integration
+
+- CI/CD parallel builds
+- Multi-environment deployments
+- Comprehensive test suites
+- Multi-aspect code review
+
+## Performance Optimization
+
+### Parallelization Opportunities
+
+1. Independent feature development
+2. Multi-framework testing
+3. Multi-platform builds
+4. Parallel data processing
+
+### Efficiency Metrics
+
+- **Speedup**: Serial time / Parallel time
+- **Efficiency**: Speedup / Number of agents
+- **Resource Utilization**: Actual / Theoretical maximum
+- **Cost Effectiveness**: Results / Resource cost
+
+## Related Commands
+
+- [agent-chain](/commands/09-agentic-capabilities/agent-chain) - Sequential agent coordination
+- [parallel-agent](/commands/09-agentic-capabilities/parallel-agent) - Advanced parallel execution
+- [agent-orchestrate](/commands/09-agentic-capabilities/agent-orchestrate) - Hybrid orchestration

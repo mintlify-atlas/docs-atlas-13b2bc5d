@@ -1,0 +1,504 @@
+---
+title: "/impact-analysis"
+description: "Analyze the impact of changes across enterprise systems and services"
+icon: "wave-pulse"
+---
+
+## Overview
+
+The `/impact-analysis` command provides comprehensive impact assessment for changes across enterprise systems, analyzing performance implications, dependency effects, and business impact.
+
+<Note>
+Essential for understanding the ripple effects of changes in complex, distributed enterprise environments.
+</Note>
+
+## Command Structure
+
+```bash
+/impact-analysis [change-type] [scope] [analysis-depth] [parameters]
+```
+
+### Parameters
+
+<ParamField path="change-type" type="string" required>
+  Type of change to analyze
+  - `code` - Code and application changes
+  - `architecture` - Architecture modifications
+  - `infrastructure` - Infrastructure changes
+  - `configuration` - Configuration updates
+  - `dependency` - Dependency updates
+  - `policy` - Policy or governance changes
+</ParamField>
+
+<ParamField path="scope" type="string" required>
+  Analysis scope
+  - `service` - Single service impact
+  - `system` - System-wide impact
+  - `platform` - Platform-level impact
+  - `organization` - Organization-wide impact
+  - `ecosystem` - Full ecosystem impact
+</ParamField>
+
+<ParamField path="analysis-depth" type="string" default="comprehensive">
+  Depth of impact analysis
+  - `surface` - Direct impacts only
+  - `moderate` - Direct and one-level transitive
+  - `comprehensive` - Complete impact chain
+  - `predictive` - Include predictive analysis
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash API Breaking Change
+/impact-analysis code system comprehensive --breaking-change --api-version=v2
+```
+
+```bash Infrastructure Migration
+/impact-analysis infrastructure platform comprehensive --cloud-migration
+```
+
+```bash Dependency Update
+/impact-analysis dependency organization comprehensive --security-patch
+```
+
+```bash Architecture Refactor
+/impact-analysis architecture system predictive --microservices-migration
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Blast Radius Analysis" icon="circle-radiation">
+    Calculate the blast radius and scope of impact for proposed changes
+  </Card>
+  <Card title="Dependency Tracking" icon="link">
+    Track and analyze dependencies affected by changes
+  </Card>
+  <Card title="Performance Impact" icon="gauge">
+    Predict performance implications and resource requirements
+  </Card>
+  <Card title="Risk Assessment" icon="triangle-exclamation">
+    Assess risks and potential issues from changes
+  </Card>
+</CardGroup>
+
+## Impact Analysis Process
+
+<Steps>
+  <Step title="Change Identification">
+    Identify and catalog the proposed change
+    
+    ```bash
+    # Change characteristics
+    - Change type and scope
+    - Systems and components affected
+    - Change magnitude and complexity
+    - Timeline and implementation approach
+    ```
+  </Step>
+  
+  <Step title="Dependency Analysis">
+    Analyze all dependencies affected by the change
+    
+    <Accordion title="Dependency Types Analyzed">
+      - **Code Dependencies**: Libraries, packages, modules
+      - **Service Dependencies**: APIs, microservices, integrations
+      - **Data Dependencies**: Databases, schemas, data flows
+      - **Infrastructure Dependencies**: Servers, networks, cloud resources
+      - **Build Dependencies**: Build tools, pipelines, deployments
+    </Accordion>
+  </Step>
+  
+  <Step title="Impact Calculation">
+    Calculate direct and transitive impacts
+    
+    <CardGroup cols={2}>
+      <Card title="Direct Impact" icon="bullseye">
+        Immediate systems and services directly affected
+      </Card>
+      <Card title="Transitive Impact" icon="diagram-project">
+        Downstream effects through dependency chains
+      </Card>
+    </CardGroup>
+  </Step>
+  
+  <Step title="Risk Assessment">
+    Assess risks and potential issues
+    
+    - Performance degradation risks
+    - Breaking change impacts
+    - Data integrity concerns
+    - Security implications
+    - Rollback complexity
+  </Step>
+  
+  <Step title="Recommendations">
+    Generate recommendations and mitigation strategies
+    
+    - Testing requirements
+    - Rollout strategy
+    - Monitoring requirements
+    - Rollback procedures
+  </Step>
+</Steps>
+
+## Impact Categories
+
+<Tabs>
+  <Tab title="Performance Impact">
+    ### Performance and Scalability Impact
+    
+    <AccordionGroup>
+      <Accordion title="Response Time Impact">
+        - Projected response time changes
+        - Latency implications
+        - Throughput effects
+        - User experience impact
+      </Accordion>
+      
+      <Accordion title="Resource Impact">
+        - CPU and memory requirements
+        - Storage implications
+        - Network bandwidth effects
+        - Infrastructure scaling needs
+      </Accordion>
+      
+      <Accordion title="Scalability Impact">
+        - Horizontal scaling implications
+        - Vertical scaling requirements
+        - Load distribution effects
+        - Capacity planning adjustments
+      </Accordion>
+    </AccordionGroup>
+    
+    <Warning>
+    Performance impact should be validated through load testing before production deployment.
+    </Warning>
+  </Tab>
+  
+  <Tab title="Service Impact">
+    ### Service and System Impact
+    
+    ```text
+    Service Impact Analysis:
+    ├── Direct Services: 8 services directly affected
+    ├── Downstream Services: 23 services indirectly affected
+    ├── External APIs: 5 external integrations impacted
+    └── Total Blast Radius: 36 services
+    ```
+    
+    - Service availability impact
+    - API compatibility implications
+    - Integration points affected
+    - Communication protocol changes
+  </Tab>
+  
+  <Tab title="Data Impact">
+    ### Data and Storage Impact
+    
+    - Database schema changes
+    - Data migration requirements
+    - Data integrity implications
+    - Backup and recovery considerations
+    - Data consistency requirements
+    
+    <Info>
+    Data impact analysis is critical for ensuring data integrity during changes.
+    </Info>
+  </Tab>
+  
+  <Tab title="Security Impact">
+    ### Security and Compliance Impact
+    
+    - Security posture changes
+    - Authentication/authorization impacts
+    - Compliance implications
+    - Vulnerability introduction risks
+    - Access control modifications
+  </Tab>
+</Tabs>
+
+## Blast Radius Calculation
+
+```mermaid
+graph TD
+    A[Change Origin] */} B[Direct Dependencies]
+    B */} C[Service A]
+    B */} D[Service B]
+    B */} E[Service C]
+    C */} F[Service D]
+    C */} G[Service E]
+    D */} H[Service F]
+    E */} I[External API]
+    F */} J[Database]
+    G */} J
+    
+    style A fill:#ff6b6b
+    style B fill:#ffd93d
+    style C fill:#6bcf7f
+    style D fill:#6bcf7f
+    style E fill:#6bcf7f
+```
+
+<ResponseField name="Blast Radius Score" type="number">
+  Numerical score (0-100) indicating the scope of impact, with 100 being maximum organizational impact
+</ResponseField>
+
+## Impact Metrics
+
+<CardGroup cols={3}>
+  <Card title="Services Affected" icon="server">
+    Total number of services impacted
+  </Card>
+  <Card title="Users Impacted" icon="users">
+    Estimated number of users affected
+  </Card>
+  <Card title="Deployment Time" icon="clock">
+    Estimated deployment and migration time
+  </Card>
+  <Card title="Risk Level" icon="triangle-exclamation">
+    Overall risk rating: Low, Medium, High, Critical
+  </Card>
+  <Card title="Rollback Complexity" icon="rotate-left">
+    Difficulty of rolling back changes
+  </Card>
+  <Card title="Testing Effort" icon="flask">
+    Required testing effort and coverage
+  </Card>
+</CardGroup>
+
+## Analysis Report Structure
+
+<AccordionGroup>
+  <Accordion title="Executive Summary">
+    - Change overview and objectives
+    - Total impact scope and blast radius
+    - Key risks and mitigation strategies
+    - Go/no-go recommendation
+  </Accordion>
+  
+  <Accordion title="Detailed Impact Analysis">
+    - Service-by-service impact breakdown
+    - Performance impact projections
+    - Data migration requirements
+    - Security and compliance implications
+  </Accordion>
+  
+  <Accordion title="Dependency Map">
+    - Visual dependency graph
+    - Direct and transitive dependencies
+    - Critical path identification
+    - Bottleneck analysis
+  </Accordion>
+  
+  <Accordion title="Testing Requirements">
+    - Unit testing requirements
+    - Integration testing scope
+    - Performance testing scenarios
+    - User acceptance testing needs
+  </Accordion>
+  
+  <Accordion title="Rollout Strategy">
+    - Phased rollout recommendations
+    - Deployment sequence
+    - Monitoring requirements
+    - Rollback procedures
+  </Accordion>
+</AccordionGroup>
+
+## Breaking Change Analysis
+
+<Warning>
+Breaking changes require special attention and comprehensive impact analysis.
+</Warning>
+
+### Breaking Change Checklist
+
+<Check>**API Compatibility** - Analyze all API consumers and versioning strategy</Check>
+<Check>**Data Migration** - Plan data schema migrations and backward compatibility</Check>
+<Check>**Rollback Plan** - Ensure changes can be safely rolled back</Check>
+<Check>**Communication** - Notify all affected teams and stakeholders</Check>
+<Check>**Deprecation Period** - Provide adequate time for consumers to adapt</Check>
+
+## Predictive Impact Analysis
+
+<Tabs>
+  <Tab title="Performance Prediction">
+    ### AI-Powered Performance Prediction
+    
+    - Machine learning models predict performance impacts
+    - Historical data analysis for trend prediction
+    - Load pattern forecasting
+    - Resource requirement predictions
+    
+    ```typescript
+    Predicted Performance Impact:
+    - Response Time: +12ms (+15%)
+    - Throughput: -8% under peak load
+    - CPU Usage: +23% average
+    - Memory: +145MB per instance
+    ```
+  </Tab>
+  
+  <Tab title="Risk Prediction">
+    ### Risk Prediction and Scoring
+    
+    - Historical failure analysis
+    - Similar change outcome analysis
+    - Team capability assessment
+    - Environmental risk factors
+    
+    <ResponseField name="Risk Score" type="number">
+      Predictive risk score (0-100) based on historical data and change characteristics
+    </ResponseField>
+  </Tab>
+  
+  <Tab title="Cost Prediction">
+    ### Cost Impact Prediction
+    
+    - Infrastructure cost changes
+    - Development and testing effort
+    - Operational overhead
+    - Total cost of ownership impact
+  </Tab>
+</Tabs>
+
+## Testing Recommendations
+
+<Steps>
+  <Step title="Unit Testing">
+    Test individual components affected by change
+  </Step>
+  <Step title="Integration Testing">
+    Test service interactions and API contracts
+  </Step>
+  <Step title="Performance Testing">
+    Validate performance implications with load tests
+  </Step>
+  <Step title="Regression Testing">
+    Ensure existing functionality is not broken
+  </Step>
+  <Step title="User Acceptance Testing">
+    Validate business functionality and user experience
+  </Step>
+</Steps>
+
+## Rollout Strategy Recommendations
+
+```yaml
+Recommended Rollout:
+  phase_1:
+    target: Canary deployment (5% traffic)
+    duration: 24 hours
+    monitoring: Enhanced monitoring and alerts
+    
+  phase_2:
+    target: Staged rollout (25% traffic)
+    duration: 48 hours
+    validation: Performance metrics validation
+    
+  phase_3:
+    target: Full deployment (100% traffic)
+    validation: Complete system health check
+    rollback: Automated rollback if errors > threshold
+```
+
+## Monitoring and Observability Requirements
+
+<CardGroup cols={2}>
+  <Card title="Performance Monitoring" icon="gauge">
+    - Response time tracking
+    - Throughput monitoring
+    - Resource utilization metrics
+    - Error rate tracking
+  </Card>
+  
+  <Card title="Business Metrics" icon="chart-line">
+    - User engagement metrics
+    - Conversion rates
+    - Business KPIs
+    - Customer satisfaction
+  </Card>
+  
+  <Card title="Alert Configuration" icon="bell">
+    - Threshold-based alerts
+    - Anomaly detection
+    - Critical error notifications
+    - Escalation procedures
+  </Card>
+  
+  <Card title="Dashboards" icon="desktop">
+    - Real-time health dashboards
+    - Impact tracking views
+    - Comparison with baseline
+    - Rollback decision support
+  </Card>
+</CardGroup>
+
+## Best Practices
+
+<Check>**Early Analysis** - Conduct impact analysis during planning phase</Check>
+<Check>**Complete Dependency Mapping** - Ensure all dependencies are identified</Check>
+<Check>**Involve Stakeholders** - Include all affected teams in analysis</Check>
+<Check>**Test Thoroughly** - Validate predictions with comprehensive testing</Check>
+<Check>**Plan for Rollback** - Always have a rollback plan ready</Check>
+<Check>**Monitor Continuously** - Watch metrics closely during rollout</Check>
+
+## Integration with CI/CD
+
+```yaml
+# Example GitHub Actions workflow
+name: Impact Analysis
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Run Impact Analysis
+        run: |
+          impact-analysis code system comprehensive \
+            --output=impact-report.json
+      
+      - name: Check Risk Level
+        run: |
+          risk_level=$(jq -r '.risk_level' impact-report.json)
+          if [ "$risk_level" = "high" ]; then
+            echo "High risk change - requires additional approvals"
+            exit 1
+          fi
+      
+      - name: Post Report to PR
+        uses: actions/github-script@v5
+        with:
+          script: |
+            const report = require('./impact-report.json');
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## Impact Analysis Results\n${report.summary}`
+            });
+```
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/dependency-map" icon="diagram-project" href="/commands/11-enterprise-scale/dependency-map">
+    Map dependencies across repositories
+  </Card>
+  <Card title="/scale-optimize" icon="gauge" href="/commands/10-performance/scale-optimize">
+    Performance optimization at scale
+  </Card>
+  <Card title="/multi-repo-sync" icon="arrows-rotate" href="/commands/11-enterprise-scale/multi-repo-sync">
+    Synchronize changes across repos
+  </Card>
+</CardGroup>

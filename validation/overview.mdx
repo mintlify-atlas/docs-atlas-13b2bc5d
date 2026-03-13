@@ -1,0 +1,489 @@
+---
+title: Validation Framework Overview
+description: Comprehensive overview of ccprompts' multi-dimensional validation system
+---
+
+# Validation Framework Overview
+
+ccprompts uses a sophisticated multi-dimensional validation system to ensure command quality, security, and performance. This framework validates over 70 commands across four key dimensions.
+
+## Validation Dimensions
+
+The validation system evaluates commands across four independent dimensions:
+
+### 1. Structural Validation
+
+Ensures commands follow proper markdown format and include required sections.
+
+**Checks**:
+- Markdown syntax correctness
+- Required sections present (Title, Description, Usage, Examples)
+- Proper heading hierarchy
+- Code block formatting
+- Frontmatter validity
+
+**Target**: 95%+ structural compliance
+
+### 2. Security Validation
+
+Detects dangerous patterns and potential security vulnerabilities.
+
+**Checks**:
+- Hardcoded secrets (API keys, passwords, tokens)
+- Dangerous command patterns (rm -rf, curl | bash, sudo)
+- XSS vulnerabilities (innerHTML, eval)
+- Template injection risks
+
+**Target**: Zero security issues
+
+### 3. Quality Validation
+
+Assesses educational value and completeness of command documentation.
+
+**Checks**:
+- Minimum content length (500+ characters)
+- Example completeness
+- Clear instructions
+- Security considerations documented
+- Output requirements specified
+- Professional language (no TODO/FIXME)
+
+**Scoring**: 0-100 quality score per command
+
+### 4. Performance Validation
+
+Ensures validation system itself is fast and efficient.
+
+**Metrics**:
+- File discovery time (\<100ms target)
+- Validation time (\<2000ms target for all commands)
+- Memory usage (\<100MB overhead)
+- Average file processing time
+
+**Current**: 3ms discovery + 28ms validation = 31ms total
+
+## Validation Architecture
+
+```mermaid
+graph TD
+    A[Start Validation] */} B[File Discovery]
+    B */} C[Structural Validation]
+    C */} D[Security Validation]
+    D */} E[Quality Validation]
+    E */} F[Safety Validation]
+    F */} G[Performance Metrics]
+    G */} H[Generate Report]
+    H */} I[Command Registry]
+    I */} J{Pass/Fail}
+    J */}|Pass| K[Exit 0]
+    J */}|Fail| L[Exit 1]
+```
+
+## Validation Workflow
+
+### 1. File Discovery
+
+Recursively finds all markdown files in the project:
+
+```javascript
+findMarkdownFiles(directory) {
+  const files = [];
+  const excludePatterns = ['.git', 'node_modules', '.vscode', 'dist'];
+  
+  function traverse(dir) {
+    const items = fs.readdirSync(dir);
+    items.forEach(item => {
+      if (excludePatterns.includes(item)) return;
+      
+      const fullPath = path.join(dir, item);
+      const stat = fs.statSync(fullPath);
+      
+      if (stat.isDirectory()) {
+        traverse(fullPath);
+      } else if (item.endsWith('.md')) {
+        files.push(fullPath);
+      }
+    });
+  }
+  
+  traverse(directory);
+  return files;
+}
+```
+
+**Performance**: ~3ms for typical project structure
+
+### 2. Command Classification
+
+Each file is classified by type:
+
+- **Command files** - Located in `.claude/commands/`
+- **Documentation files** - README, CONTRIBUTING, etc.
+- **GitHub files** - PR templates, issue templates
+- **Test files** - Located in `tests/`
+
+Only command files undergo full validation.
+
+### 3. Validation Execution
+
+For each command file:
+
+```javascript
+async validateFile(filePath) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const filename = path.relative(process.cwd(), filePath);
+  
+  // Structural validation
+  this.validateXMLStructure(content, filename);
+  
+  // Security validation
+  this.validateSecurity(content, filename);
+  
+  // Quality validation
+  const qualityScore = this.validateCommandQuality(content, filename);
+  
+  // Command structure validation
+  this.validateCommandStructure(content, filename);
+  
+  this.stats.validFiles++;
+}
+```
+
+### 4. Safety Validation
+
+Integrates with the Dagger safety system:
+
+```javascript
+async runSafetyValidation(performanceMetrics) {
+  const safetyValidator = new SafetyValidator();
+  const safetyReport = await safetyValidator.validateAllCommands();
+  
+  // Merge results
+  this.errors = this.errors.concat(safetyReport.errors);
+  this.warnings = this.warnings.concat(safetyReport.warnings);
+  
+  // Track metrics
+  performanceMetrics.safety_commands_analyzed = safetyReport.summary.totalCommands;
+  performanceMetrics.safety_dangerous_commands = safetyReport.summary.dangerousCommands;
+  performanceMetrics.dagger_available = safetyReport.daggerAvailable;
+}
+```
+
+### 5. Report Generation
+
+Comprehensive validation report:
+
+```bash
+[STATS] Validation Results
+==================
+[OK] Total files processed: 85
+[OK] Command files: 70
+[OK] Valid files: 85
+Validation completed in 31ms
+
+[SECURITY]  No security issues detected
+
+[METRICS] Quality Metrics:
+   Success rate: 100.0%
+   Error rate: 0.0%
+   Warning rate: 2.4%
+   Security score: 100%
+   Overall quality grade: A (94.5/100)
+
+[PERF] Performance Metrics:
+   File discovery: 3ms
+   Validation time: 28ms
+   Registry generation: 12ms
+   Average file processing: 0.3ms
+   Memory usage: 45.2MB (Δ12.3MB)
+   Safety validation: 340ms
+   Commands analyzed: 70
+   Dangerous patterns: 12
+   Container tests: 8
+   Dagger available: [OK]
+
+[REGISTRY] Command Registry:
+   Commands discovered: 70
+   Categories: 12
+   Registry saved to: .claude/command-registry.json
+```
+
+## Command Registry
+
+Validation generates a comprehensive command registry:
+
+```json
+{
+  "version": "1.0.0",
+  "last_updated": "2026-03-13T20:15:30.123Z",
+  "commands": {
+    "analyze-project": {
+      "id": "analyze-project",
+      "name": "Analyze Project",
+      "category": "analysis",
+      "phase": 0,
+      "description": "Auto-detect project type, stack, and architecture",
+      "usage": "/analyze-project",
+      "parameters": [],
+      "examples": [...],
+      "safety_level": "safe",
+      "file_path": ".claude/commands/00-initial-workflow/analyze-project.md",
+      "last_modified": "2026-03-13T20:15:30.123Z",
+      "_score": 95.5
+    }
+  },
+  "categories": {
+    "analysis": {
+      "id": "analysis",
+      "name": "Analysis",
+      "description": "Code analysis and project understanding",
+      "phase": 0,
+      "command_count": 2
+    }
+  },
+  "phases": [
+    {
+      "id": 0,
+      "name": "Initial Workflow",
+      "description": "Project analysis and workflow setup",
+      "commands": ["analyze-project", "chain-prompts"]
+    }
+  ],
+  "validation_results": {
+    "last_run": "2026-03-13T20:15:30.123Z",
+    "total_files": 85,
+    "valid_files": 85,
+    "errors": [],
+    "warnings": [...],
+    "security_issues": [],
+    "quality_metrics": [...]
+  }
+}
+```
+
+Registry location: `.claude/command-registry.json`
+
+## Quality Scoring
+
+Each command receives a quality score (0-100) based on:
+
+### Default Checks (for all commands)
+
+| Check | Weight | Description |
+|-------|--------|-------------|
+| Minimum content length | 15 | At least 500 characters |
+| Has examples | 20 | Includes usage examples |
+| Clear instructions | 25 | Proper instructions section |
+| Security considerations | 15 | Security/safety notes |
+| Output requirements | 10 | Deliverables specified |
+| Professional language | 10 | No TODO/FIXME markers |
+
+### Command-Specific Checks
+
+| Check | Weight | Description |
+|-------|--------|-------------|
+| Usage section | 25 | Detailed usage instructions |
+| Description section | 20 | Comprehensive description |
+| Parameters section | 20 | Parameter documentation |
+| Examples section | 25 | Multiple examples |
+| Professional formatting | 10 | Consistent style |
+
+**Scoring**:
+- **90-100**: Grade A (Excellent)
+- **80-89**: Grade B (Good)
+- **70-79**: Grade C (Acceptable)
+- **60-69**: Grade D (Needs improvement)
+- **0-59**: Grade F (Major issues)
+
+## Running Validation
+
+### Full Validation Suite
+
+```bash
+bun run validate
+```
+
+Runs all validation dimensions:
+- Structural validation
+- Security validation
+- Quality validation
+- Safety validation (if Dagger available)
+- Performance metrics
+
+**Expected command count**: Exactly 70 commands
+
+### Validation Only (No Safety)
+
+```bash
+bun run test:validate
+```
+
+Skips Dagger safety validation, faster for quick checks.
+
+### Security Scan Only
+
+```bash
+bun run security-scan
+```
+
+Focuses on security patterns and vulnerability detection.
+
+### Safety Validation Only
+
+```bash
+bun run safety-validate
+```
+
+Runs Dagger container safety validation.
+
+## CI/CD Integration
+
+### GitHub Actions
+
+```yaml
+name: Validate Commands
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.1.34
+      
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      
+      - name: Run validation
+        run: bun run validate
+      
+      - name: Run linting
+        run: bun run lint
+      
+      - name: Check links
+        run: bun run check-links
+```
+
+### Pre-commit Hook
+
+```bash
+#!/bin/bash
+# .git/hooks/pre-commit
+
+bun run validate
+if [ $? -ne 0 ]; then
+  echo "Validation failed. Commit aborted."
+  exit 1
+fi
+
+bun run lint
+if [ $? -ne 0 ]; then
+  echo "Linting failed. Commit aborted."
+  exit 1
+fi
+```
+
+## Validation Configuration
+
+### Expected Command Count
+
+Set via environment variable:
+
+```bash
+export EXPECTED_COMMAND_COUNT=70
+bun run validate
+```
+
+Without this, validation warns about count mismatch but doesn't fail.
+
+### Validation Targets
+
+Configurable targets in `scripts/validation-config.json`:
+
+```json
+{
+  "performance": {
+    "discovery_time_ms": 100,
+    "validation_time_ms": 2000,
+    "avg_file_time_ms": 50
+  },
+  "quality": {
+    "min_score": 70,
+    "target_score": 85
+  },
+  "structure": {
+    "required_sections": [
+      "title",
+      "description",
+      "usage",
+      "examples"
+    ]
+  }
+}
+```
+
+## Troubleshooting
+
+### Command Count Mismatch
+
+**Error**:
+
+```bash
+[ERROR] Expected 70 commands, found 68
+```
+
+**Solution**: Verify all command files exist:
+
+```bash
+find .claude/commands -name "*.md" | wc -l
+```
+
+### Validation Performance Slow
+
+**Warning**:
+
+```bash
+[ERROR] Validation target: [ERROR] (\<2000ms)
+```
+
+**Solution**: Check for slow file I/O or large files:
+
+```bash
+# Find large markdown files
+find . -name "*.md" -size +100k
+```
+
+### Security Issues Detected
+
+**Error**:
+
+```bash
+[SECURITY]  Security issues found: 3
+```
+
+**Solution**: Review security errors and fix:
+
+```bash
+bun run security-scan  # See detailed report
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Structural Validation" icon="code" href="/validation/structural">
+    Deep dive into structural validation rules
+  </Card>
+  <Card title="Security Validation" icon="shield" href="/validation/security">
+    Learn about security pattern detection
+  </Card>
+  <Card title="Quality Validation" icon="star" href="/validation/quality">
+    Understand quality scoring methodology
+  </Card>
+  <Card title="Performance Validation" icon="gauge" href="/validation/performance">
+    Optimize validation performance
+  </Card>
+</CardGroup>

@@ -1,0 +1,187 @@
+---
+title: deploy
+description: Comprehensive CI/CD pipeline and Infrastructure as Code automation
+---
+
+## Usage
+
+```bash
+/deploy [environment] [strategy]
+```
+
+Implements sophisticated CI/CD pipelines and infrastructure automation with multi-stage deployment, quality gates, and monitoring integration.
+
+## Parameters
+
+- **environment**: `dev`, `staging`, `prod`, `multi-cloud`, `hybrid`
+- **strategy**: `basic`, `blue-green`, `canary`, `enterprise`, `zero-downtime`
+
+## Examples
+
+```bash
+/deploy prod blue-green
+/deploy multi-cloud enterprise
+/deploy staging basic
+/deploy hybrid zero-downtime
+```
+
+## Deployment Strategies
+
+### Basic Deployment
+
+- Simple, single-environment deployment
+- Direct production updates
+- Quick rollback capabilities
+- Suitable for development and staging
+
+### Blue-Green Deployment
+
+- Zero-downtime production updates
+- Two identical production environments
+- Instant rollback by switching traffic
+- Full validation before cutover
+
+### Canary Deployment
+
+- Gradual rollout to subset of users
+- Risk minimization through phased approach
+- Monitoring and validation at each stage
+- Automatic rollback on anomaly detection
+
+### Enterprise Deployment
+
+- Multi-region, multi-cloud support
+- Advanced security and compliance
+- Comprehensive monitoring and observability
+- Disaster recovery and high availability
+
+### Zero-Downtime Deployment
+
+- Rolling updates with health checks
+- Load balancer integration
+- Connection draining and graceful shutdown
+- Automatic recovery on failure
+
+## Deployment Features
+
+### Multi-Stage Pipeline
+
+- **Build Stage**: Compile, bundle, and optimize code
+- **Test Stage**: Run unit, integration, and e2e tests
+- **Security Stage**: Vulnerability scanning and compliance checks
+- **Deploy Stage**: Environment-specific deployment automation
+
+### Quality Gates
+
+- **Code Coverage**: Minimum coverage thresholds
+- **Security Scan**: No high-severity vulnerabilities
+- **Performance**: No performance regressions
+- **Compliance**: Regulatory requirement validation
+
+### Infrastructure as Code
+
+- **Terraform**: Multi-cloud infrastructure provisioning
+- **Kubernetes**: Container orchestration and deployment
+- **Helm Charts**: Kubernetes package management
+- **Policy-as-Code**: OPA/Conftest compliance validation
+
+## Infrastructure as Code Templates
+
+### Terraform Modules
+
+- VPC and network infrastructure
+- Database and storage provisioning
+- Compute resources (EC2, Lambda, etc.)
+- Load balancers and CDN configuration
+
+### Kubernetes Helm Charts
+
+- Application deployment templates
+- Service and ingress configuration
+- ConfigMap and secret management
+- Autoscaling and resource limits
+
+### Environment Configuration
+
+- Environment-specific variable overrides
+- Secret management best practices
+- Configuration validation and testing
+- Version-controlled infrastructure
+
+## Security and Compliance
+
+### Security Integration
+
+- **Container Scanning**: Docker image vulnerability detection
+- **Secret Management**: Secure credential handling
+- **Access Control**: RBAC and IAM configuration
+- **Network Security**: Firewall and security group rules
+
+### Compliance Automation
+
+- **Policy-as-Code**: Automated compliance checking
+- **Audit Trails**: Deployment history and accountability
+- **Regulatory Standards**: SOC 2, GDPR, HIPAA support
+- **Compliance Reports**: Automated documentation
+
+## Monitoring and Observability
+
+### Deployment Monitoring
+
+- **Health Checks**: Endpoint availability validation
+- **Deployment Status**: Real-time deployment tracking
+- **Rollback Triggers**: Automatic failure detection
+- **Performance Metrics**: Response time and throughput
+
+### Application Monitoring
+
+- **APM Integration**: Application performance monitoring
+- **Log Aggregation**: Centralized logging
+- **Error Tracking**: Exception and error monitoring
+- **Alert Configuration**: Proactive issue notification
+
+## Rollback and Recovery
+
+### Automatic Rollback
+
+- Health check failure detection
+- Performance degradation monitoring
+- Error rate threshold triggers
+- Automatic reversion to previous version
+
+### Manual Rollback
+
+- One-command rollback capability
+- Version history tracking
+- State preservation and recovery
+- Post-rollback validation
+
+## Environment Management
+
+### Development
+
+- Continuous deployment from main branch
+- Rapid feedback and iteration
+- Feature branch deployments
+- Ephemeral test environments
+
+### Staging
+
+- Production-like environment
+- Integration and acceptance testing
+- Performance and load testing
+- Pre-production validation
+
+### Production
+
+- Stable, monitored deployments
+- Comprehensive health checks
+- Disaster recovery procedures
+- High availability configuration
+
+## Related Commands
+
+- [/setup-ci](/commands/05-deployment/setup-ci) - Configure CI/CD pipelines
+- [/git](/commands/05-deployment/git) - Git workflow automation
+- [/pre-commit](/commands/05-deployment/pre-commit) - Pre-deployment quality gates
+- [/test](/commands/04-testing/test) - Automated testing integration

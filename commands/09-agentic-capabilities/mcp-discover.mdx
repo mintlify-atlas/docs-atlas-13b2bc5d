@@ -1,0 +1,518 @@
+---
+title: "mcp-discover"
+description: "Discover and install Model Context Protocol servers to extend capabilities"
+---
+
+## Overview
+
+The `mcp-discover` command discovers, evaluates, and installs Model Context Protocol (MCP) servers from the 1000+ available servers to extend Claude's capabilities.
+
+## Usage
+
+```bash
+/mcp-discover [category] [--install] [--evaluate]
+```
+
+## Command Examples
+
+### Discover Database Servers
+
+```bash
+/mcp-discover database
+# Returns: PostgreSQL, MySQL, MongoDB, Redis servers with ratings
+```
+
+### Install Development Stack
+
+```bash
+/mcp-discover development --install --stack typescript
+# Installs: ESLint, Prettier, TypeScript, Jest, Git servers
+```
+
+### Evaluate and Install
+
+```bash
+/mcp-discover database --install --auto
+# Analyzes project, selects best-fit servers, installs automatically
+```
+
+### Enterprise Setup
+
+```bash
+/mcp-discover --enterprise --compliance sox2
+# Installs: Audit logging, security scanning, compliance reporting
+```
+
+## Discovery Sources
+
+### Official Registries
+
+**Anthropic Official**
+- Core MCP servers from official repository
+- Verified and maintained by Anthropic
+- Production-ready implementations
+
+**Smithery.ai**
+- Curated registry with quality ratings
+- Community reviews and feedback
+- Installation guides and examples
+
+**MCPServers.com**
+- Community-driven directory
+- Comprehensive setup guides
+- Integration examples
+
+**mcp.run**
+- Hosted registry
+- Security validation
+- Automated updates
+
+### Community Sources
+
+**GitHub**
+- Direct discovery from repositories
+- Source code inspection
+- Community contributions
+
+**NPM/PyPI**
+- Package manager integration
+- Version management
+- Dependency handling
+
+**Docker Hub**
+- Containerized MCP servers
+- Easy deployment
+- Isolated execution
+
+**Custom Registries**
+- Enterprise registries
+- Private server collections
+- Organization-specific servers
+
+## Server Categories
+
+### Development & Code
+
+**Language Servers**
+```yaml
+category: development
+servers:
+  - typescript-language-server
+  - python-language-server
+  - rust-analyzer
+  - go-language-server
+capabilities:
+  - Code completion
+  - Type checking
+  - Refactoring support
+  - Documentation lookup
+```
+
+**Version Control**
+```yaml
+category: version_control
+servers:
+  - github-mcp-server
+  - gitlab-mcp-server
+  - git-operations-server
+capabilities:
+  - Repository management
+  - Branch operations
+  - PR/MR handling
+  - Code review integration
+```
+
+**Code Analysis**
+```yaml
+category: code_analysis
+servers:
+  - eslint-mcp-server
+  - sonarqube-server
+  - semgrep-server
+capabilities:
+  - Static analysis
+  - Quality metrics
+  - Security scanning
+  - Technical debt tracking
+```
+
+### Data & APIs
+
+**Database**
+```yaml
+category: database
+servers:
+  - postgres-mcp-server
+  - mysql-mcp-server
+  - mongodb-server
+  - redis-server
+capabilities:
+  - Query execution
+  - Schema management
+  - Data migration
+  - Performance monitoring
+```
+
+**API Integration**
+```yaml
+category: api
+servers:
+  - rest-api-server
+  - graphql-server
+  - grpc-server
+capabilities:
+  - API requests
+  - Authentication
+  - Rate limiting
+  - Response caching
+```
+
+### AI & ML
+
+**Model Integration**
+```yaml
+category: ai_ml
+servers:
+  - huggingface-server
+  - openai-server
+  - anthropic-server
+capabilities:
+  - Model inference
+  - Fine-tuning
+  - Embeddings generation
+  - Model evaluation
+```
+
+**Vector Search**
+```yaml
+category: vector_search
+servers:
+  - pinecone-server
+  - weaviate-server
+  - chromadb-server
+capabilities:
+  - Semantic search
+  - RAG implementation
+  - Vector storage
+  - Similarity search
+```
+
+### Productivity
+
+**Project Management**
+```yaml
+category: productivity
+servers:
+  - jira-server
+  - linear-server
+  - notion-server
+capabilities:
+  - Issue tracking
+  - Task management
+  - Documentation
+  - Team collaboration
+```
+
+## Installation Modes
+
+### Automatic Installation
+
+```bash
+/mcp-discover database --install --auto
+
+Analyzing project requirements...
+- Detected PostgreSQL database
+- Identified connection pooling needs
+- Found migration requirements
+
+Selected servers:
+1. @modelcontextprotocol/server-postgres
+2. pg-migration-server
+3. connection-pool-manager
+
+Installing dependencies...
+Configuring servers...
+Validating installation...
+
+✓ Installation complete
+```
+
+### Interactive Selection
+
+```bash
+/mcp-discover --interactive
+
+Available MCP Servers:
+
+1. @modelcontextprotocol/server-postgres
+   Rating: ★★★★★ (4.8/5.0)
+   Downloads: 25,430
+   Description: PostgreSQL database integration
+   Compatibility: ✓ Compatible with your project
+   
+2. @modelcontextprotocol/server-mysql
+   Rating: ★★★★☆ (4.5/5.0)
+   Downloads: 18,920
+   Description: MySQL database integration
+   Compatibility: ✓ Compatible with your project
+
+Select servers to install (1,2): 1
+
+Configuring @modelcontextprotocol/server-postgres...
+Connection string: ${DATABASE_URL}
+Read-only mode: [Y/n]: y
+Enable logging: [Y/n]: y
+
+Installing...
+✓ Installation complete
+```
+
+### Batch Installation
+
+```yaml
+# servers.yaml
+mcp_servers:
+  database:
+    server: "@modelcontextprotocol/server-postgres"
+    version: "^0.1.0"
+    config:
+      connection_string: "${DATABASE_URL}"
+      read_only: true
+    security:
+      sandbox: true
+      network_access: limited
+  
+  github:
+    server: "@modelcontextprotocol/server-github"
+    version: "^0.1.0"
+    config:
+      token: "${GITHUB_TOKEN}"
+      repository: "org/repo"
+```
+
+```bash
+/mcp-discover --batch-file servers.yaml
+
+Installing servers from configuration...
+[██████████] 100% Complete
+
+✓ Installed 2 servers
+✓ Configured 2 servers
+✓ Validated 2 servers
+```
+
+## Security & Validation
+
+### Security Scanning
+
+```yaml
+security_checks:
+  code_analysis:
+    - Static code analysis
+    - Vulnerability scanning
+    - Malware detection
+  
+  dependency_check:
+    - Known vulnerabilities (CVE database)
+    - Outdated dependencies
+    - License compliance
+  
+  permission_audit:
+    - Required permissions analysis
+    - Least privilege validation
+    - Access scope review
+  
+  network_security:
+    - Network access patterns
+    - External connections
+    - Data transmission security
+```
+
+### Compatibility Testing
+
+```yaml
+compatibility:
+  version_check:
+    claude_version: ">=2.0.0"
+    node_version: ">=18.0.0"
+    python_version: ">=3.9"
+  
+  conflict_detection:
+    check_port_conflicts: true
+    check_dependency_conflicts: true
+    check_resource_conflicts: true
+  
+  performance_impact:
+    memory_usage: "\<500MB"
+    cpu_usage: "\<20%"
+    startup_time: "\<5s"
+```
+
+## Configuration Management
+
+### Server Configuration
+
+```yaml
+mcp_servers:
+  database:
+    server: "@modelcontextprotocol/server-postgres"
+    config:
+      connection_string: "${DATABASE_URL}"
+      pool_size: 10
+      read_only: true
+      query_timeout: 30000
+    security:
+      sandbox: true
+      network_access: limited
+      allowed_operations:
+        - SELECT
+        - INSERT
+        - UPDATE
+      denied_operations:
+        - DROP
+        - DELETE
+        - TRUNCATE
+```
+
+### Environment Management
+
+```yaml
+environments:
+  development:
+    servers:
+      - filesystem: { path: "./dev-data" }
+      - database: { host: "localhost" }
+    logging: verbose
+  
+  staging:
+    servers:
+      - filesystem: { path: "/mnt/staging" }
+      - database: { host: "staging.db" }
+    logging: info
+  
+  production:
+    servers:
+      - filesystem: { path: "/mnt/production", read_only: true }
+      - database: { host: "prod.db", ssl: true }
+    logging: error
+    monitoring: enabled
+```
+
+## Advanced Features
+
+### Server Composition
+
+```yaml
+composed_server:
+  name: "data-pipeline"
+  servers:
+    - input: filesystem
+    - transform: data-processor
+    - validate: schema-validator
+    - output: database
+  
+  flow:
+    - read: { server: filesystem, path: "/input" }
+    - process: { server: data-processor, operation: "transform" }
+    - validate: { server: schema-validator, schema: "output.json" }
+    - write: { server: database, table: "processed_data" }
+  
+  error_handling:
+    on_error: log_and_continue
+    dead_letter_queue: true
+    retry_attempts: 3
+```
+
+### Custom Server Development
+
+```bash
+/mcp-discover --create-custom my-server
+
+Generating custom MCP server template...
+
+✓ Created server structure
+✓ Generated TypeScript types
+✓ Added example tools and resources
+✓ Configured build system
+✓ Added test framework
+
+Next steps:
+1. Implement tools in src/tools/
+2. Add resources in src/resources/
+3. Run: npm test
+4. Build: npm run build
+5. Publish: npm publish
+```
+
+## Monitoring & Maintenance
+
+### Health Monitoring
+
+```yaml
+monitoring:
+  health_checks:
+    interval: 60s
+    timeout: 5s
+    endpoints:
+      - /health
+      - /ready
+  
+  metrics:
+    - request_count
+    - response_time
+    - error_rate
+    - resource_usage
+  
+  alerting:
+    - condition: error_rate > 5%
+      severity: warning
+    - condition: response_time > 5s
+      severity: critical
+```
+
+### Update Management
+
+```bash
+/mcp-discover --update-all
+
+Checking for updates...
+
+Available updates:
+1. server-postgres: 0.1.0 → 0.2.0
+   - Performance improvements
+   - Security patches
+   - New query optimization features
+
+2. server-github: 0.1.5 → 0.1.8
+   - Bug fixes
+   - API rate limit improvements
+
+Update all? [Y/n]: y
+
+Updating servers...
+[██████████] 100% Complete
+
+✓ All servers updated successfully
+```
+
+## Best Practices
+
+### Server Selection
+
+1. **Start Small**: Begin with essential servers only
+2. **Evaluate Impact**: Monitor performance after installation
+3. **Security First**: Prioritize security-validated servers
+4. **Community Feedback**: Consider ratings and reviews
+
+### Configuration Management
+
+1. **Environment Separation**: Different configs for environments
+2. **Secret Management**: Secure handling of credentials
+3. **Version Pinning**: Pin versions for stability
+4. **Backup Configuration**: Maintain config backups
+
+## Related Commands
+
+- [mcp-configure](/commands/09-agentic-capabilities/mcp-configure) - Configure MCP servers
+- [mcp-extend](/commands/09-agentic-capabilities/mcp-extend) - Develop custom servers
+- [mcp-registry](/commands/09-agentic-capabilities/mcp-registry) - Manage server registry

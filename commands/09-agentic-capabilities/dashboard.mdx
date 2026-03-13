@@ -1,0 +1,371 @@
+---
+title: "dashboard"
+description: "Real-time monitoring dashboard for agent performance and workflows"
+---
+
+## Overview
+
+The `dashboard` command provides real-time monitoring, analytics, and visualization for multi-agent systems, workflow execution, and agentic capabilities performance.
+
+## Usage
+
+```bash
+/dashboard [view] [scope] [parameters]
+```
+
+## Command Examples
+
+### Launch Agent Dashboard
+
+```bash
+/dashboard agents --real-time=true
+```
+
+### Workflow Monitoring
+
+```bash
+/dashboard workflows --active=true --history=7d
+```
+
+### Performance Analytics
+
+```bash
+/dashboard performance --metrics=all --compare=baseline
+```
+
+### System Overview
+
+```bash
+/dashboard overview --refresh=30s
+```
+
+## Dashboard Views
+
+### Agent Performance Dashboard
+
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ AGENT PERFORMANCE DASHBOARD                          ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ Active Agents: 8                 Status: ✓ Healthy   ┃
+┃ Total Tasks: 142                 Success Rate: 94.2%   ┃
+┃ Avg Response: 1.2s               Load: Medium          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Agent Status:
+├─ Security Agent     [████████░░] 82% ✓ Active
+├─ Performance Agent [███████░░░] 71% ✓ Active
+├─ Testing Agent     [█████████░] 89% ✓ Active
+├─ DevOps Agent      [█████░░░░░] 54% ✓ Active
+├─ Frontend Agent    [████████░░] 78% ✓ Active
+├─ Backend Agent     [██████████] 95% ✓ Active
+├─ Database Agent    [██████░░░░] 63% ✓ Active
+└─ Analysis Agent    [███████░░░] 70% ✓ Active
+
+Recent Activity:
+15:42:31 - Security Agent completed vulnerability scan
+15:42:28 - Testing Agent: 127 tests passed
+15:42:15 - Backend Agent deployed API v2.1.0
+15:42:03 - Performance Agent: Optimized database queries
+```
+
+### Workflow Execution Dashboard
+
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ WORKFLOW EXECUTION DASHBOARD                          ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ Active Workflows: 3              Total Today: 24        ┃
+┃ Completed: 21                   Failed: 0              ┃
+┃ Avg Duration: 8m 32s            Success Rate: 100%     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Active Workflows:
+
+1. Deployment Pipeline (Stage 3/5)
+   ├─ Init        [✓] 2m 15s
+   ├─ Build       [✓] 3m 42s
+   ├─ Test        [▶] 1m 08s (in progress)
+   ├─ Deploy      [ ] queued
+   └─ Validate    [ ] queued
+   Progress: [██████░░░░] 60%
+
+2. Security Audit (Stage 2/4)
+   ├─ Scan        [✓] 4m 32s
+   ├─ Analyze     [▶] 2m 15s (in progress)
+   ├─ Report      [ ] queued
+   └─ Remediate   [ ] queued
+   Progress: [█████░░░░░] 50%
+
+3. Code Review (Stage 1/3)
+   ├─ Analysis    [▶] 0m 45s (in progress)
+   ├─ Review      [ ] queued
+   └─ Approval    [ ] queued
+   Progress: [███░░░░░░░] 33%
+```
+
+### Performance Metrics Dashboard
+
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ PERFORMANCE METRICS                                   ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+
+Response Time Trends (Last 24h):
+3.0s │                      ┌─┐
+     │                   ┌──┘  └─┐
+2.0s │          ┌──────┘         └───┐
+     │     ┌────┘                     └──┐
+1.0s │┌────┘                             └──┐
+     └──────────────────────────────────────────
+      00:00  06:00  12:00  18:00  24:00
+
+Task Success Rate (Last 7 days):
+100% [█████████░] 94.2%
+
+Resource Utilization:
+CPU:    [███████░░░] 67%
+Memory: [██████░░░░] 58%
+Network:[████░░░░░░] 42%
+Disk:   [███░░░░░░░] 31%
+
+Top Performance Metrics:
+✓ Agent Response Time: 1.2s (target: \<2s)
+✓ Workflow Success Rate: 94.2% (target: >90%)
+✓ Task Completion Rate: 98.5% (target: >95%)
+⚠ Context Window Usage: 73% (target: \<70%)
+```
+
+### System Health Dashboard
+
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ SYSTEM HEALTH                                         ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+
+Overall Health: ✓ Healthy (Score: 92/100)
+
+Component Status:
+✓ Agent Orchestration    Healthy
+✓ Workflow Engine        Healthy
+✓ Context Manager        Healthy
+⚠ MCP Servers            Warning (1 degraded)
+✓ Communication Bus      Healthy
+✓ Storage System         Healthy
+✓ Monitoring System      Healthy
+
+Recent Alerts:
+15:35:12 [WARNING] MCP Server 'database' response slow (3.2s)
+15:22:45 [INFO] Agent 'Security' completed 100 tasks
+15:15:33 [INFO] Workflow 'Deployment' completed successfully
+14:58:21 [INFO] System health check passed
+
+System Uptime: 7d 14h 32m
+Last Restart: 2024-03-06 09:15:00
+```
+
+## Dashboard Features
+
+### Real-Time Updates
+
+```yaml
+real_time:
+  refresh_rate: 5s
+  websocket_connection: true
+  auto_scroll: true
+  highlight_changes: true
+  alert_notifications: true
+```
+
+### Custom Views
+
+```yaml
+custom_views:
+  developer:
+    panels:
+      - agent_status
+      - active_workflows
+      - recent_tasks
+      - error_logs
+  
+  manager:
+    panels:
+      - system_health
+      - performance_metrics
+      - success_rates
+      - cost_analytics
+  
+  operations:
+    panels:
+      - resource_usage
+      - system_alerts
+      - infrastructure_status
+      - capacity_planning
+```
+
+### Interactive Controls
+
+**Dashboard Actions**
+- Pause/Resume workflows
+- Restart agents
+- Clear caches
+- Export reports
+- Configure alerts
+- Filter views
+
+**Drill-Down Capabilities**
+```bash
+# Click on agent to see details
+/dashboard agent security --detail=full
+
+# Click on workflow to see execution trace
+/dashboard workflow deployment-pipeline --trace=true
+
+# Click on metric to see historical data
+/dashboard metric response-time --history=30d
+```
+
+### Alerting and Notifications
+
+```yaml
+alerting:
+  channels:
+    - email
+    - slack
+    - webhook
+  
+  rules:
+    - name: high_error_rate
+      condition: error_rate > 5%
+      severity: critical
+      action: notify_team
+    
+    - name: slow_response
+      condition: response_time > 5s
+      severity: warning
+      action: log_and_notify
+    
+    - name: agent_failure
+      condition: agent_status == failed
+      severity: critical
+      action: auto_restart
+```
+
+## Analytics and Reporting
+
+### Performance Reports
+
+```bash
+# Generate performance report
+/dashboard report performance --period=7d --format=pdf
+
+Generated Report:
+- Agent Performance Summary
+- Workflow Execution Statistics
+- Resource Utilization Trends
+- Success Rate Analysis
+- Bottleneck Identification
+- Optimization Recommendations
+```
+
+### Cost Analytics
+
+```yaml
+cost_analytics:
+  total_cost: $142.50
+  breakdown:
+    api_calls: $85.30
+    compute: $42.10
+    storage: $15.10
+  
+  trends:
+    daily_average: $20.36
+    weekly_total: $142.50
+    monthly_projection: $612.00
+  
+  optimization_opportunities:
+    - Cache frequent API calls (save ~$15/week)
+    - Optimize context size (save ~$8/week)
+    - Use smaller models for simple tasks (save ~$12/week)
+```
+
+### Agent Performance Analytics
+
+```text
+Agent Effectiveness Report
+──────────────────────────
+
+Top Performing Agents:
+1. Backend Agent
+   - Tasks Completed: 245
+   - Success Rate: 98.8%
+   - Avg Response: 0.8s
+   - Quality Score: 96/100
+
+2. Testing Agent
+   - Tasks Completed: 189
+   - Success Rate: 97.4%
+   - Avg Response: 1.1s
+   - Quality Score: 94/100
+
+Agents Needing Attention:
+1. Database Agent
+   - Success Rate: 87.3% (below target)
+   - Recommendation: Review query optimization
+   
+2. Performance Agent
+   - Avg Response: 3.2s (above target)
+   - Recommendation: Increase cache size
+```
+
+## Integration
+
+### Export Data
+
+```bash
+# Export dashboard data
+/dashboard export --format=json --period=7d --output=metrics.json
+
+# Export to monitoring platform
+/dashboard export --format=prometheus --endpoint=http://prometheus:9090
+
+# Export to analytics tool
+/dashboard export --format=csv --metrics=all --output=analytics.csv
+```
+
+### API Access
+
+```typescript
+// Dashboard API
+const dashboard = await getDashboardData({
+  view: 'agent_performance',
+  timeRange: '24h',
+  refresh: true
+});
+
+console.log(dashboard.agents);
+console.log(dashboard.metrics);
+console.log(dashboard.alerts);
+```
+
+## Best Practices
+
+### Monitoring Strategy
+
+1. **Set Appropriate Baselines**: Establish performance baselines
+2. **Configure Meaningful Alerts**: Avoid alert fatigue
+3. **Regular Reviews**: Review metrics regularly
+4. **Act on Insights**: Use data to drive improvements
+
+### Dashboard Optimization
+
+1. **Customize Views**: Tailor dashboard to your role
+2. **Focus on KPIs**: Display most important metrics
+3. **Use Filters**: Filter noise, focus on relevant data
+4. **Archive Historical Data**: Keep dashboard responsive
+
+## Related Commands
+
+- [agent-monitor](/commands/09-agentic-capabilities/agent-monitor) - Detailed agent monitoring
+- [workflow-orchestrate](/commands/09-agentic-capabilities/workflow-orchestrate) - Workflow automation
+- [context-manager](/commands/09-agentic-capabilities/context-manager) - Context management

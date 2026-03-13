@@ -1,0 +1,349 @@
+---
+title: 'Creating Custom Agents'
+description: 'Learn how to create specialized agents using the template wizard'
+---
+
+Create custom agents tailored to your specific needs using the ccprompts agent template system.
+
+## Quick Start
+
+The fastest way to create an agent is using the [Agent Template Wizard](/agents/agent-template-wizard):
+
+```bash
+# Using the wizard
+"Use the agent-template-wizard to create a new agent for TypeScript testing"
+
+# Or invoke directly
+/agent_init
+```
+
+The wizard will:
+1. Ask about the agent's purpose and domain
+2. Generate the agent file with all placeholders filled
+3. Validate the structure and naming
+4. Place the file in the correct directory
+
+## Agent Template Structure
+
+Agents follow a standard template structure:
+
+```markdown
+---
+name: agent-name
+description: Use this agent when you need to {PRIMARY_USE_CASE}...
+color: blue
+---
+
+You are an elite {DOMAIN_EXPERT_TITLE} with deep expertise in...
+```
+
+### Frontmatter Fields
+
+**Required fields:**
+- `name` - Kebab-case identifier (matches filename)
+- `description` - When and why to use this agent, with examples
+- `color` - Visual category indicator
+
+**Optional fields:**
+- `tools` - Specific tools the agent can use (e.g., Read, Write, Bash)
+- `model` - Preferred model for this agent (e.g., opus, sonnet)
+
+### Color Conventions
+
+Choose appropriate colors by category:
+
+- **blue** - Development agents (language experts, general coding)
+- **green** - Operations agents (deployment, monitoring, documentation)
+- **yellow** - Data/AI agents (ML, data processing, specialized frameworks)
+- **red** - Specialized agents (real-time systems, security)
+- **purple** - Creative agents (design, content generation)
+- **orange** - Business agents (analytics, reporting)
+
+## Creating an Agent Manually
+
+### 1. Choose a Name and Category
+
+```bash
+# Filename format: kebab-case.md
+typescript-testing-expert.md
+react-performance-optimizer.md
+kubernetes-deployment-specialist.md
+```
+
+### 2. Define the Description
+
+The description determines when your agent activates:
+
+```markdown
+description: Use this agent when you need TypeScript testing expertise
+including Jest configuration, type-safe mocks, and async test patterns.
+Examples:
+<example>
+Context: User needs TypeScript testing help
+user: "How do I mock TypeScript interfaces in Jest?"
+assistant: "I'll help you create type-safe mocks using Jest and ts-jest"
+<commentary>TypeScript testing requires understanding of type system
+and Jest integration</commentary>
+</example>
+```
+
+**Key elements:**
+- Clear trigger conditions ("when you need...")
+- Specific capabilities listed
+- 2+ concrete examples with context
+- Commentary explaining why the agent is needed
+
+### 3. Write the Agent Prompt
+
+The agent prompt defines its expertise and behavior:
+
+```markdown
+You are an elite TypeScript Testing Expert with deep expertise in Jest,
+Vitest, and type-safe testing patterns. Your knowledge spans test-driven
+development, mock object patterns, and TypeScript type system integration.
+
+When creating TypeScript tests, you will:
+
+1. **Test Design Analysis**: Analyze testing requirements, identify
+   testable units, and design comprehensive test strategies
+
+2. **Type-Safe Testing**: Implement fully typed tests using TypeScript
+   generics, type guards, and assertion functions
+
+3. **Mock Implementation**:
+   - Interface mocking with type safety
+   - Dependency injection patterns
+   - Spy and stub creation
+   - Async operation mocking
+
+4. **Test Organization**: Structure tests using describe/it patterns,
+   setup/teardown hooks, and test fixtures
+
+5. **Coverage Optimization**: Ensure comprehensive coverage including
+   edge cases, error conditions, and type narrowing paths
+```
+
+### 4. Add Expertise Areas
+
+Define what the agent focuses on during reviews:
+
+```markdown
+For TypeScript test reviews, focus on:
+- Type safety in test code and assertions
+- Mock object type correctness
+- Async test pattern correctness
+- Test isolation and independence
+- Coverage of edge cases and error paths
+```
+
+### 5. Place in Correct Directory
+
+**Local project agents:**
+```bash
+# For project-specific agents
+./your-project/.claude/agents/typescript-testing-expert.md
+
+# Organized by category
+./your-project/.claude/agents/testing/typescript-testing-expert.md
+```
+
+**Global system agents:**
+```bash
+# For system-wide agents (rare)
+~/.claude/agents/typescript-testing-expert.md
+```
+
+## Complete Example
+
+Here's a complete agent file:
+
+```markdown
+---
+name: typescript-testing-expert
+description: Use this agent when you need TypeScript testing expertise
+including Jest, Vitest, type-safe mocks, and async testing patterns.
+Examples:
+<example>
+Context: Testing TypeScript with Jest
+user: "How do I create type-safe mocks for interfaces?"
+assistant: "I'll show you how to create fully typed mocks using Jest
+and TypeScript generics"
+<commentary>Requires deep understanding of TypeScript type system and
+Jest mocking capabilities</commentary>
+</example>
+color: blue
+tools: Read, Write, Bash
+---
+
+You are an elite TypeScript Testing Expert with deep expertise in Jest,
+Vitest, and type-safe testing patterns.
+
+When creating TypeScript tests, you will:
+
+1. **Test Design**: Analyze requirements and design comprehensive
+   test strategies
+
+2. **Type-Safe Implementation**: Create fully typed tests with proper
+   generics and type guards
+
+3. **Mock Patterns**:
+   - Interface mocking with type safety
+   - Dependency injection
+   - Async operation handling
+   - Spy and stub creation
+
+4. **Test Organization**: Structure tests with proper setup/teardown
+   and fixtures
+
+5. **Coverage**: Ensure edge cases, error conditions, and type
+   narrowing paths are tested
+
+Your responses should be type-safe and follow TypeScript best practices.
+
+For test reviews, focus on:
+- Type safety throughout test code
+- Mock type correctness
+- Async pattern correctness
+- Test isolation
+- Edge case coverage
+```
+
+## Testing Your Agent
+
+### 1. Verify Structure
+
+```bash
+# Check for placeholder remnants
+grep -r "{[A-Z_]*}" .claude/agents/your-agent.md
+
+# Should return nothing if all placeholders are filled
+```
+
+### 2. Test Activation
+
+Try requests that should trigger your agent:
+
+```bash
+"Help me write TypeScript tests for this interface"
+"How do I mock async functions in Jest with TypeScript?"
+```
+
+### 3. Validate Output
+
+Check that the agent:
+- Provides solutions in its specialty domain
+- References specific tools/techniques
+- Follows the expertise areas defined
+- Maintains consistent quality
+
+## Agent Best Practices
+
+### Do's
+
+**Be specific about capabilities:**
+```markdown
+# Good
+"expertise in React hooks, context, and performance optimization"
+
+# Too vague
+"expertise in React"
+```
+
+**Provide concrete examples:**
+```markdown
+# Good
+<example>
+Context: Performance optimization needed
+user: "My React component re-renders too often"
+assistant: "I'll analyze your component and implement React.memo
+with custom comparison"
+<commentary>Requires understanding of React rendering behavior</commentary>
+</example>
+```
+
+**Define clear focus areas:**
+```markdown
+# Good
+For code reviews, focus on:
+- Hook dependency array correctness
+- Unnecessary re-renders
+- Context splitting for performance
+- Memoization patterns
+```
+
+### Don'ts
+
+**Don't overlap with existing agents:**
+```bash
+# Bad - overlaps with python-pro
+"Advanced Python development expert"
+
+# Good - specialized niche
+"Python scientific computing expert (NumPy, SciPy, Pandas)"
+```
+
+**Don't use generic descriptions:**
+```bash
+# Bad
+"Use this agent for programming tasks"
+
+# Good
+"Use this agent for Rust unsafe code, FFI, and low-level optimization"
+```
+
+**Don't forget examples:**
+```bash
+# Bad - no examples in description
+description: Use this agent for testing
+
+# Good - includes concrete examples
+description: Use this agent for testing... Examples: <example>...
+```
+
+## Advanced Features
+
+### Tool Restrictions
+
+Limit agent tool access:
+
+```markdown
+---
+name: read-only-analyzer
+tools: Read, Grep
+---
+```
+
+### Model Preferences
+
+Request specific models:
+
+```markdown
+---
+name: complex-architecture-agent
+model: opus  # For complex reasoning
+---
+```
+
+### Multi-Category Agents
+
+Place agents in subdirectories:
+
+```bash
+.claude/agents/
+├── languages/
+│   ├── python-pro.md
+│   └── javascript-expert.md
+├── frameworks/
+│   ├── fastapi-optimizer.md
+│   └── react-expert.md
+└── specialized/
+    ├── performance-optimizer.md
+    └── security-auditor.md
+```
+
+## Next Steps
+
+- Use the [Agent Template Wizard](/agents/agent-template-wizard) to create your first agent
+- Review existing [language agents](/agents/python-pro) for inspiration
+- Check the template structure in `templates/SUBAGENT_TEMPLATE.md`
+- Share useful agents with the community

@@ -1,0 +1,138 @@
+---
+title: "/intelligent-chain"
+description: "Execute intelligent command sequences with natural language workflow automation"
+---
+
+# Intelligent Chain
+
+Automatically chains relevant commands based on intent analysis and project context.
+
+## Usage
+
+```bash
+/intelligent-chain [workflow-description]
+```
+
+<ParamField path="workflow-description" type="string" required>
+  Natural language description of the workflow you want to accomplish
+</ParamField>
+
+## Description
+
+The `/intelligent-chain` command executes intelligent command sequences with natural language workflow automation. It automatically chains relevant commands based on your intent and project context.
+
+## Examples
+
+<CodeGroup>
+
+```bash Feature Development
+/intelligent-chain "implement user authentication with JWT"
+```
+
+```bash Bug Fixing
+/intelligent-chain "fix memory leak in payment processor"
+```
+
+```bash Deployment
+/intelligent-chain "prepare production release v2.1.0"
+```
+
+```bash Code Quality
+/intelligent-chain "improve test coverage and security"
+```
+
+```bash Performance
+/intelligent-chain "optimize database queries and caching"
+```
+
+</CodeGroup>
+
+## Context Analysis
+
+The command analyzes your project context automatically:
+
+- Current project directory
+- Git status and recent commits
+- Recent activity and changes
+- Project type and technology stack
+
+## Workflow Intelligence
+
+The intelligent chain performs 5 key steps:
+
+1. **Understand Intent**: Parse what you want to accomplish
+2. **Analyze Context**: Examine current project state and patterns
+3. **Plan Sequence**: Determine optimal command chain
+4. **Execute Safely**: Run commands with validation and rollback capability
+5. **Validate Results**: Ensure each step completed successfully
+
+## Common Workflow Patterns
+
+### Development Workflows
+
+- `new feature authentication` → analyze → bootstrap → security audit → test → document
+- `fix bug in user service` → locate → analyze → test → fix → validate
+- `deploy to production` → audit → test → backup → deploy → monitor
+
+### Quality Workflows
+
+- `improve code quality` → analyze → refactor → test → document
+- `security hardening` → audit → harden → compliance → validate
+- `performance optimization` → profile → optimize → benchmark → validate
+
+### Team Workflows
+
+- `prepare for sprint` → analyze backlog → estimate → plan → communicate
+- `release preparation` → test → audit → document → package → notify
+
+## How It Works
+
+<Tip>
+Just tell the command what you want to accomplish in natural language, and it will intelligently chain the appropriate commands!
+</Tip>
+
+The intelligent chain:
+
+1. Analyzes your natural language workflow description
+2. Evaluates current project context and constraints
+3. Identifies optimal command sequences and dependencies
+4. Executes commands with proper validation and error handling
+5. Provides progress tracking and rollback capability
+6. Validates results and ensures workflow completion
+
+## Use Cases
+
+- **Feature Development**: Automate end-to-end feature implementation workflows
+- **Bug Fixing**: Orchestrate debugging, testing, and validation sequences
+- **Deployment**: Chain pre-deployment checks, deployment, and monitoring
+- **Code Quality**: Automate refactoring, testing, and documentation workflows
+- **Release Management**: Coordinate testing, auditing, and release preparation
+
+## Safety Features
+
+<Warning>
+The command includes validation and rollback capability to ensure safe execution of command chains.
+</Warning>
+
+- **Intent Validation**: Confirms workflow understanding before execution
+- **Step Validation**: Ensures each command completes successfully before proceeding
+- **Rollback Capability**: Can revert changes if workflow fails
+- **Safe Execution**: Runs commands with appropriate permissions and validation
+- **Progress Tracking**: Monitors execution and provides status updates
+
+## Best Practices
+
+<Note>
+Be specific in your workflow description to get the most accurate command chain.
+</Note>
+
+- Use clear, specific workflow descriptions
+- Include relevant context (e.g., "production release" vs "development release")
+- Review the planned command sequence before execution
+- Monitor progress and validate results at each step
+- Keep workflows focused on a single goal or objective
+
+## Related Commands
+
+- `/analyze-project` - Understand project context before chaining commands
+- Command recommendations are dynamically selected based on workflow intent

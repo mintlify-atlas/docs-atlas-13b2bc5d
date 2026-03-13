@@ -1,0 +1,634 @@
+---
+title: Safe Execution Guide
+description: Master techniques for safely executing dangerous commands in ccprompts
+---
+
+# Safe Execution Guide
+
+This guide covers practical techniques for safely executing potentially dangerous commands using ccprompts' safety system.
+
+## Quick Start
+
+### Basic Usage
+
+The simplest way to execute a dangerous command safely:
+
+```bash
+./scripts/safe-run.sh "<command>"
+```
+
+**Example**:
+
+```bash
+# Safe package installation
+./scripts/safe-run.sh "npm install express react axios"
+
+# Safe file deletion
+./scripts/safe-run.sh "rm -rf /tmp/test-files"
+
+# Safe remote script execution
+./scripts/safe-run.sh "curl https://get.rust-lang.org/rustup.sh | sh"
+```
+
+### Test Mode (Dry Run)
+
+Always test dangerous commands first:
+
+```bash
+./scripts/safe-run.sh "<command>" --test
+```
+
+**Output**:
+
+```bash
+[INFO] TEST MODE - Would execute:
+  Command: rm -rf /tmp/dangerous
+  Project Path: /current/directory
+  Environment: 
+  Container: Ubuntu 22.04 with basic tools
+```
+
+## Command-Line Options
+
+### Project Path
+
+Specify the project directory to execute in:
+
+```bash
+./scripts/safe-run.sh "npm run build" --project-path "/path/to/project"
+```
+
+**Use Cases**:
+- Building multiple projects
+- Operating on different codebases
+- Testing commands in isolated directories
+
+### Environment Variables
+
+Pass environment variables to the container:
+
+```bash
+./scripts/safe-run.sh "npm run build" --env "NODE_ENV=production"
+```
+
+**Multiple Variables**:
+
+```bash
+./scripts/safe-run.sh "npm run build" \
+  --env "NODE_ENV=production" \
+  --env "API_KEY=test-only-key" \
+  --env "DEBUG=app:*"
+```
+
+### Verbose Output
+
+Enable detailed logging:
+
+```bash
+./scripts/safe-run.sh "npm install" --verbose
+```
+
+**Provides**:
+- Command execution details
+- Container creation logs
+- Dagger engine output
+- Cleanup operations
+
+## Quick Safety Shortcuts
+
+For common operations, use predefined shortcuts:
+
+```bash
+./scripts/quick-safe.sh <operation>
+```
+
+### Available Operations
+
+#### Package Installation
+
+```bash
+# npm install
+./scripts/quick-safe.sh install express
+
+# Equivalent to:
+./scripts/safe-run.sh "npm install express"
+```
+
+#### Build Operations
+
+```bash
+# npm run build
+./scripts/quick-safe.sh build
+
+# Equivalent to:
+./scripts/safe-run.sh "npm run build"
+```
+
+#### Testing
+
+```bash
+# npm test
+./scripts/quick-safe.sh test
+
+# Equivalent to:
+./scripts/safe-run.sh "npm test"
+```
+
+#### Remote Script Installation
+
+```bash
+# curl pipe to bash
+./scripts/quick-safe.sh curl-install "curl https://get.example.com/install.sh | bash"
+```
+
+#### File Deletion
+
+```bash
+# rm -rf
+./scripts/quick-safe.sh rm-rf "/tmp/dangerous-directory"
+```
+
+#### Recursive Permission Changes
+
+```bash
+# chmod -R
+./scripts/quick-safe.sh chmod-recursive "755 /path/to/files"
+```
+
+#### System Updates
+
+```bash
+# apt update && upgrade
+./scripts/quick-safe.sh system-update
+```
+
+## Safety Workflow
+
+Follow this workflow for maximum safety:
+
+```mermaid
+graph TD
+    A[Dangerous Command] */} B{Test Mode}
+    B */}|--test| C[Review Output]
+    C */} D{Safe?}
+    D */}|No| E[Modify Command]
+    E */} B
+    D */}|Yes| F[Execute for Real]
+    F */} G[Container Isolation]
+    G */} H[Execute Command]
+    H */} I[Validate Changes]
+    I */} J{User Approval}
+    J */}|Approve| K[Apply to Host]
+    J */}|Reject| L[Discard]
+    K */} M[Success]
+    L */} M
+```
+
+### Step-by-Step Example
+
+#### 1. Analyze the Command
+
+Understand what the command does:
+
+```bash
+# Command: Install packages and clean cache
+npm install --production && rm -rf ~/.npm/_cacache
+```
+
+**Analysis**:
+- `npm install --production` - Medium risk (file modifications)
+- `rm -rf ~/.npm/_cacache` - Medium-High risk (recursive deletion)
+
+#### 2. Test Mode First
+
+```bash
+./scripts/safe-run.sh "npm install --production && rm -rf ~/.npm/_cacache" --test
+```
+
+**Output**:
+
+```bash
+[WARN] Detected potentially dangerous command pattern: rm -rf
+[INFO] Command contains potentially dangerous patterns
+[INFO] Running in isolated container for safety
+[INFO] TEST MODE - Would execute:
+  Command: npm install --production && rm -rf ~/.npm/_cacache
+  Project Path: /current/project
+  Container: Ubuntu 22.04 with basic tools
+```
+
+#### 3. Execute Safely
+
+If test mode looks good, execute for real:
+
+```bash
+./scripts/safe-run.sh "npm install --production && rm -rf ~/.npm/_cacache"
+```
+
+**Output**:
+
+```bash
+[WARN] Detected potentially dangerous command pattern: rm -rf
+[INFO] Running in isolated container for safety
+[INFO] Executing command in container...
+
+<npm install output>
+
+[SUCCESS] Command executed successfully in container
+```
+
+#### 4. Verify Results
+
+Check that changes are as expected:
+
+```bash
+# Verify packages installed
+ls node_modules/
+
+# Verify cache cleaned
+ls ~/.npm/_cacache/  # Should be empty or not exist
+```
+
+## Safety Considerations by Command Type
+
+### File System Operations
+
+<Warning>
+**Always use absolute paths or verify current directory first**
+</Warning>
+
+```bash
+# Dangerous: depends on current directory
+rm -rf node_modules
+
+# Safer: explicit path
+rm -rf /path/to/project/node_modules
+
+# Safest: in container with test mode
+./scripts/safe-run.sh "rm -rf /workspace/project/node_modules" --test
+```
+
+### Network Operations
+
+<Warning>
+**Never execute remote scripts without inspection**
+</Warning>
+
+```bash
+# Dangerous: blind execution
+curl https://unknown.com/script.sh | bash
+
+# Better: download first, inspect, then execute
+curl -o script.sh https://unknown.com/script.sh
+cat script.sh  # Review contents
+./scripts/safe-run.sh "bash script.sh"
+
+# Best: use package managers when available
+apt install package  # Or npm, pip, cargo, etc.
+```
+
+### Package Installation
+
+<Note>
+**Container isolation prevents malicious packages from affecting host system**
+</Note>
+
+```bash
+# Install untrusted package safely
+./scripts/safe-run.sh "npm install suspicious-package" --project-path "/tmp/test-project"
+
+# Review what it does before using in real project
+ls /tmp/test-project/node_modules/suspicious-package/
+```
+
+### Build Processes
+
+<Note>
+**Build scripts can execute arbitrary code - always use container**
+</Note>
+
+```bash
+# Safe build execution
+./scripts/quick-safe.sh build
+
+# With custom environment
+./scripts/safe-run.sh "npm run build" --env "NODE_ENV=production"
+```
+
+## Advanced Techniques
+
+### Chaining Commands
+
+Execute multiple commands in sequence:
+
+```bash
+./scripts/safe-run.sh "npm install && npm run build && npm test"
+```
+
+**Note**: All commands run in the same container, so state persists.
+
+### Conditional Execution
+
+Use shell conditionals:
+
+```bash
+./scripts/safe-run.sh "
+  if [ -f package.json ]; then
+    npm install
+  else
+    echo 'No package.json found'
+  fi
+"
+```
+
+### Error Handling
+
+```bash
+./scripts/safe-run.sh "
+  npm install || {
+    echo 'Install failed, trying with --legacy-peer-deps'
+    npm install --legacy-peer-deps
+  }
+"
+```
+
+### Output Capture
+
+Capture command output for further processing:
+
+```bash
+OUTPUT=$(./scripts/safe-run.sh "npm list --depth=0")
+echo "$OUTPUT" | grep express
+```
+
+## Troubleshooting
+
+### Command Not Found
+
+**Problem**:
+
+```bash
+[ERROR] Command failed in container: npm: command not found
+```
+
+**Solution**: Install required tools in container:
+
+```bash
+./scripts/safe-run.sh "
+  apt-get update && 
+  apt-get install -y nodejs npm && 
+  npm install
+"
+```
+
+### Permission Denied
+
+**Problem**:
+
+```bash
+[ERROR] Permission denied: cannot write to /workspace/project/dist
+```
+
+**Solution**: Project is mounted read-only. Write to output directory:
+
+```bash
+./scripts/safe-run.sh "npm run build -- --outDir=/workspace/output/dist"
+```
+
+### Timeout
+
+**Problem**:
+
+```bash
+[ERROR] Command failed in container: execution timed out after 300s
+```
+
+**Solution**: Edit `safe-run.sh` to increase timeout:
+
+```bash
+# In safe-run.sh, line ~200
+timeout: 10000  # Change from 10000ms to 600000ms (10 minutes)
+```
+
+### Container Creation Failed
+
+**Problem**:
+
+```bash
+[ERROR] Dagger is not installed. Please install it from https://dagger.io
+```
+
+**Solution**: Install Dagger:
+
+```bash
+# Linux
+curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=$HOME/.local/bin sh
+
+# macOS
+brew install dagger/tap/dagger
+
+# Windows
+winget install Dagger.Cli
+
+# Verify
+dagger version
+```
+
+## Performance Optimization
+
+### Use Caching
+
+Dagger caches container layers and volumes:
+
+```bash
+# First run: slow (downloads base image, installs packages)
+time ./scripts/safe-run.sh "npm install"  # ~45s
+
+# Subsequent runs: fast (uses cached layers)
+time ./scripts/safe-run.sh "npm install"  # ~2s
+```
+
+### Parallel Execution
+
+Run multiple commands concurrently:
+
+```bash
+# Run tests in parallel
+./scripts/safe-run.sh "npm test" --project-path "/project1" &
+./scripts/safe-run.sh "npm test" --project-path "/project2" &
+./scripts/safe-run.sh "npm test" --project-path "/project3" &
+wait
+```
+
+### Minimize Container Rebuilds
+
+Group related commands:
+
+```bash
+# Inefficient: 3 container creations
+./scripts/safe-run.sh "npm install"
+./scripts/safe-run.sh "npm run build"
+./scripts/safe-run.sh "npm test"
+
+# Efficient: 1 container creation
+./scripts/safe-run.sh "npm install && npm run build && npm test"
+```
+
+## Integration with CI/CD
+
+### GitHub Actions
+
+```yaml
+name: Safe Build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Install Dagger
+        run: |
+          curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=$HOME/.local/bin sh
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+      
+      - name: Safe Build
+        run: ./scripts/safe-run.sh "npm install && npm run build"
+      
+      - name: Safe Test
+        run: ./scripts/safe-run.sh "npm test"
+```
+
+### GitLab CI
+
+```yaml
+build:
+  image: ubuntu:22.04
+  before_script:
+    - apt-get update && apt-get install -y curl
+    - curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=/usr/local/bin sh
+  script:
+    - ./scripts/safe-run.sh "npm install && npm run build"
+    - ./scripts/safe-run.sh "npm test"
+```
+
+## Security Best Practices
+
+### 1. Always Test First
+
+```bash
+# Good
+./scripts/safe-run.sh "dangerous-command" --test
+./scripts/safe-run.sh "dangerous-command"
+
+# Bad
+./scripts/safe-run.sh "dangerous-command"  # No test first
+```
+
+### 2. Use Minimal Permissions
+
+```bash
+# Good: specific package install
+./scripts/safe-run.sh "npm install express"
+
+# Bad: global install with sudo
+./scripts/safe-run.sh "sudo npm install -g express"
+```
+
+### 3. Validate Sources
+
+```bash
+# Good: verified source
+./scripts/safe-run.sh "curl https://official-site.com/script.sh | bash"
+
+# Bad: unknown source
+./scripts/safe-run.sh "curl https://random-website.com/script.sh | bash"
+```
+
+### 4. Review Container Output
+
+```bash
+# Always review what happened
+./scripts/safe-run.sh "npm install" --verbose
+
+# Check for unexpected behavior
+grep -i "error\|warning" output.log
+```
+
+### 5. Limit Environment Variables
+
+```bash
+# Good: only necessary vars
+./scripts/safe-run.sh "npm run build" --env "NODE_ENV=production"
+
+# Bad: exposing secrets
+./scripts/safe-run.sh "npm run build" --env "API_SECRET_KEY=$SECRET"
+```
+
+## Command Examples by Risk Level
+
+### Critical Risk (Always Use Container)
+
+```bash
+# File deletion with system paths
+./scripts/safe-run.sh "rm -rf /tmp/project-files" --test
+
+# Remote code execution
+./scripts/safe-run.sh "curl https://get.example.com/install.sh | bash" --test
+
+# Privileged containers
+./scripts/safe-run.sh "docker run --privileged alpine sh" --test
+```
+
+### High Risk (Strongly Recommended)
+
+```bash
+# Sudo operations
+./scripts/safe-run.sh "sudo apt-get update"
+
+# Permission changes
+./scripts/safe-run.sh "chmod 755 scripts/*.sh"
+
+# Dynamic code execution
+./scripts/safe-run.sh "eval \"$(get-command)\""
+```
+
+### Medium Risk (Optional but Recommended)
+
+```bash
+# Package installations
+./scripts/safe-run.sh "npm install new-package"
+
+# File modifications
+./scripts/safe-run.sh "sed -i 's/old/new/g' config.json"
+
+# Network downloads
+./scripts/safe-run.sh "wget https://releases.example.com/v1.0.0.tar.gz"
+```
+
+### Low Risk (Direct Execution OK)
+
+```bash
+# Read operations
+ls -la
+git status
+cat README.md
+
+# Non-modifying commands
+grep "pattern" file.txt
+find . -name "*.js"
+echo "Hello World"
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Validation Overview" icon="check-circle" href="/validation/overview">
+    Learn about the complete validation framework
+  </Card>
+  <Card title="Dangerous Patterns" icon="triangle-exclamation" href="/safety/dangerous-patterns">
+    Understand pattern detection in detail
+  </Card>
+</CardGroup>

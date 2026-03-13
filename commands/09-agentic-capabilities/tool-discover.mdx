@@ -1,0 +1,595 @@
+---
+title: "tool-discover"
+description: "Discover and integrate development tools for AI agents"
+---
+
+## Overview
+
+The `tool-discover` command discovers, evaluates, and integrates development tools and capabilities that AI agents can use to enhance their functionality.
+
+## Usage
+
+```bash
+/tool-discover [category] [--install] [--integrate]
+```
+
+## Command Examples
+
+### Discover Code Analysis Tools
+
+```bash
+/tool-discover code-analysis --language=typescript
+```
+
+### Install Testing Tools
+
+```bash
+/tool-discover testing --install --frameworks=jest,cypress
+```
+
+### Integrate Database Tools
+
+```bash
+/tool-discover database --integrate --type=postgresql
+```
+
+### Search All Tools
+
+```bash
+/tool-discover --search="performance profiling"
+```
+
+## Tool Categories
+
+### Code Analysis Tools
+
+**Static Analysis**
+```yaml
+category: static_analysis
+tools:
+  - name: ESLint
+    purpose: JavaScript/TypeScript linting
+    capabilities:
+      - code_quality_checking
+      - style_enforcement
+      - auto_fixing
+    integration: direct
+  
+  - name: SonarQube
+    purpose: Comprehensive code quality
+    capabilities:
+      - technical_debt_tracking
+      - security_scanning
+      - code_smells_detection
+    integration: api
+  
+  - name: Semgrep
+    purpose: Semantic code analysis
+    capabilities:
+      - pattern_matching
+      - security_scanning
+      - custom_rules
+    integration: cli
+```
+
+**Type Checking**
+```yaml
+category: type_checking
+tools:
+  - name: TypeScript
+    capabilities:
+      - static_type_checking
+      - type_inference
+      - interface_validation
+  
+  - name: mypy
+    language: Python
+    capabilities:
+      - static_type_checking
+      - gradual_typing
+      - type_inference
+```
+
+### Testing Tools
+
+**Unit Testing**
+```yaml
+category: unit_testing
+tools:
+  - name: Jest
+    language: JavaScript/TypeScript
+    features:
+      - snapshot_testing
+      - coverage_reporting
+      - mocking
+      - parallel_execution
+  
+  - name: pytest
+    language: Python
+    features:
+      - fixtures
+      - parametrization
+      - plugins
+      - coverage
+  
+  - name: JUnit
+    language: Java
+    features:
+      - annotations
+      - assertions
+      - test_suites
+      - integration_testing
+```
+
+**Integration Testing**
+```yaml
+category: integration_testing
+tools:
+  - name: Cypress
+    type: E2E testing
+    features:
+      - real_browser_testing
+      - time_travel_debugging
+      - automatic_waiting
+      - screenshots_videos
+  
+  - name: Playwright
+    type: Cross-browser testing
+    features:
+      - multi_browser_support
+      - auto_wait
+      - network_interception
+      - parallel_execution
+  
+  - name: Selenium
+    type: Browser automation
+    features:
+      - cross_browser
+      - multiple_languages
+      - grid_support
+      - mobile_testing
+```
+
+### Performance Tools
+
+**Profiling**
+```yaml
+category: profiling
+tools:
+  - name: Chrome DevTools
+    purpose: Browser performance profiling
+    capabilities:
+      - cpu_profiling
+      - memory_profiling
+      - network_analysis
+      - rendering_analysis
+  
+  - name: py-spy
+    language: Python
+    capabilities:
+      - sampling_profiler
+      - flame_graphs
+      - low_overhead
+      - production_safe
+  
+  - name: perf
+    platform: Linux
+    capabilities:
+      - cpu_profiling
+      - system_profiling
+      - hardware_counters
+      - flame_graphs
+```
+
+**Load Testing**
+```yaml
+category: load_testing
+tools:
+  - name: k6
+    capabilities:
+      - script_based_testing
+      - cloud_execution
+      - metrics_collection
+      - thresholds
+  
+  - name: Artillery
+    capabilities:
+      - scenario_testing
+      - websocket_support
+      - plugin_system
+      - ci_integration
+  
+  - name: JMeter
+    capabilities:
+      - gui_test_creation
+      - distributed_testing
+      - protocol_support
+      - extensible
+```
+
+### Security Tools
+
+**Vulnerability Scanning**
+```yaml
+category: vulnerability_scanning
+tools:
+  - name: Snyk
+    capabilities:
+      - dependency_scanning
+      - container_scanning
+      - iac_scanning
+      - auto_fix
+  
+  - name: npm audit
+    language: JavaScript
+    capabilities:
+      - dependency_vulnerabilities
+      - severity_ratings
+      - fix_recommendations
+  
+  - name: OWASP ZAP
+    type: DAST
+    capabilities:
+      - dynamic_scanning
+      - api_testing
+      - automation
+      - reporting
+```
+
+**SAST Tools**
+```yaml
+category: sast
+tools:
+  - name: Bandit
+    language: Python
+    capabilities:
+      - security_issue_detection
+      - configuration
+      - ci_integration
+  
+  - name: Brakeman
+    language: Ruby
+    capabilities:
+      - rails_security
+      - static_analysis
+      - confidence_levels
+```
+
+### Database Tools
+
+**Query Analysis**
+```yaml
+category: database_tools
+tools:
+  - name: pg_stat_statements
+    database: PostgreSQL
+    capabilities:
+      - query_performance_tracking
+      - execution_statistics
+      - optimization_hints
+  
+  - name: MySQL Query Analyzer
+    database: MySQL
+    capabilities:
+      - slow_query_analysis
+      - index_recommendations
+      - query_optimization
+```
+
+**Migration Tools**
+```yaml
+category: migrations
+tools:
+  - name: Flyway
+    capabilities:
+      - version_control
+      - migration_execution
+      - rollback_support
+      - multiple_databases
+  
+  - name: Liquibase
+    capabilities:
+      - database_refactoring
+      - change_tracking
+      - rollback
+      - multi_database
+```
+
+## Tool Integration
+
+### Direct Integration
+
+```typescript
+// Tool integration interface
+interface Tool {
+  name: string;
+  version: string;
+  execute: (params: any) => Promise<any>;
+  validate: (params: any) => boolean;
+  describe: () => ToolDescription;
+}
+
+// ESLint integration example
+const eslintTool: Tool = {
+  name: "eslint",
+  version: "8.0.0",
+  
+  async execute({ files, config, fix }) {
+    const eslint = new ESLint({
+      overrideConfigFile: config,
+      fix: fix
+    });
+    
+    const results = await eslint.lintFiles(files);
+    
+    if (fix) {
+      await ESLint.outputFixes(results);
+    }
+    
+    return {
+      results: results,
+      errorCount: results.reduce((sum, r) => sum + r.errorCount, 0),
+      warningCount: results.reduce((sum, r) => sum + r.warningCount, 0)
+    };
+  },
+  
+  validate(params) {
+    return params.files && Array.isArray(params.files);
+  },
+  
+  describe() {
+    return {
+      name: "eslint",
+      description: "JavaScript/TypeScript linting",
+      parameters: {
+        files: { type: "array", required: true },
+        config: { type: "string", required: false },
+        fix: { type: "boolean", default: false }
+      }
+    };
+  }
+};
+```
+
+### API Integration
+
+```typescript
+// API-based tool integration
+class SonarQubeIntegration implements Tool {
+  private client: SonarQubeClient;
+  
+  constructor(config: { url: string; token: string }) {
+    this.client = new SonarQubeClient(config);
+  }
+  
+  async execute({ projectKey, branch }) {
+    // Get project analysis
+    const analysis = await this.client.getAnalysis(projectKey, branch);
+    
+    // Get quality metrics
+    const metrics = await this.client.getMetrics(projectKey, [
+      'bugs',
+      'vulnerabilities',
+      'code_smells',
+      'coverage',
+      'duplicated_lines_density'
+    ]);
+    
+    // Get issues
+    const issues = await this.client.getIssues(projectKey, {
+      severities: ['BLOCKER', 'CRITICAL', 'MAJOR']
+    });
+    
+    return {
+      analysis,
+      metrics,
+      issues,
+      qualityGate: await this.client.getQualityGate(projectKey)
+    };
+  }
+}
+```
+
+### CLI Integration
+
+```typescript
+// CLI tool integration
+class SemgrepIntegration implements Tool {
+  async execute({ paths, rules, output }) {
+    const args = [
+      '--config', rules,
+      '--json',
+      ...paths
+    ];
+    
+    const result = await execCommand('semgrep', args);
+    
+    const findings = JSON.parse(result.stdout);
+    
+    return {
+      findings: findings.results,
+      errors: findings.errors,
+      summary: {
+        total: findings.results.length,
+        bySeverity: this.groupBySeverity(findings.results)
+      }
+    };
+  }
+  
+  private groupBySeverity(findings: any[]) {
+    return findings.reduce((acc, f) => {
+      acc[f.extra.severity] = (acc[f.extra.severity] || 0) + 1;
+      return acc;
+    }, {});
+  }
+}
+```
+
+## Tool Discovery Process
+
+### Automatic Discovery
+
+```bash
+/tool-discover --auto-detect
+
+Analyzing project structure...
+
+Detected Tools:
+✓ Package managers: npm, pip
+✓ Build tools: webpack, tsc
+✓ Testing: jest (configured)
+✓ Linting: eslint (configured)
+✓ Type checking: TypeScript
+✓ Version control: git
+
+Missing Recommended Tools:
+⚠ No E2E testing framework (recommend: Cypress or Playwright)
+⚠ No performance profiling (recommend: Lighthouse)
+⚠ No security scanning (recommend: Snyk or npm audit)
+⚠ No code coverage tracking (recommend: Jest coverage)
+
+Install missing tools? [Y/n]:
+```
+
+### Interactive Discovery
+
+```bash
+/tool-discover --interactive
+
+What would you like to discover?
+1. Code Analysis Tools
+2. Testing Tools
+3. Performance Tools
+4. Security Tools
+5. Database Tools
+6. All Tools
+
+Selection: 2
+
+Testing Tools for your project:
+
+Unit Testing:
+1. Jest (detected, v29.0.0)
+   Status: ✓ Installed and configured
+   Usage: 2,450 tests across 145 files
+
+2. pytest
+   Status: ✗ Not installed
+   Purpose: Python unit testing
+   Recommendation: Install for Python code testing
+   Install: pip install pytest
+
+E2E Testing:
+3. Cypress
+   Status: ✗ Not installed
+   Rating: ★★★★★ (4.8/5.0)
+   Purpose: End-to-end testing
+   Recommendation: Highly recommended
+   Install: npm install cypress --save-dev
+
+4. Playwright
+   Status: ✗ Not installed
+   Rating: ★★★★★ (4.9/5.0)
+   Purpose: Cross-browser E2E testing
+   Recommendation: Excellent alternative to Cypress
+   Install: npm install @playwright/test --save-dev
+
+Select tools to install (3,4): 3
+```
+
+## Tool Configuration
+
+### Configuration Templates
+
+```yaml
+# ESLint configuration template
+eslint:
+  template: typescript-recommended
+  extends:
+    - eslint:recommended
+    - plugin:@typescript-eslint/recommended
+  rules:
+    no-console: warn
+    @typescript-eslint/no-explicit-any: error
+  overrides:
+    - files: ["*.test.ts"]
+      rules:
+        @typescript-eslint/no-explicit-any: off
+
+# Jest configuration template
+jest:
+  template: typescript
+  preset: ts-jest
+  testEnvironment: node
+  coverage:
+    threshold:
+      global:
+        branches: 80
+        functions: 80
+        lines: 80
+        statements: 80
+  collectCoverageFrom:
+    - src/**/*.ts
+    - "!src/**/*.test.ts"
+```
+
+### Tool Chains
+
+```yaml
+tool_chain:
+  name: code_quality_pipeline
+  tools:
+    - step: lint
+      tool: eslint
+      config: .eslintrc.json
+      fail_on: error
+    
+    - step: type_check
+      tool: typescript
+      config: tsconfig.json
+      fail_on: error
+    
+    - step: test
+      tool: jest
+      config: jest.config.js
+      fail_on: test_failure
+    
+    - step: coverage
+      tool: jest
+      config: jest.config.js
+      fail_on: below_threshold
+    
+    - step: security
+      tool: npm_audit
+      fail_on: high_severity
+```
+
+## Best Practices
+
+### Tool Selection
+
+1. **Evaluate Needs**: Choose tools that match project requirements
+2. **Consider Integration**: Prefer tools with good CI/CD integration
+3. **Check Maintenance**: Use actively maintained tools
+4. **Performance Impact**: Consider tool overhead
+5. **Team Familiarity**: Factor in team experience
+
+### Configuration Management
+
+1. **Version Control**: Store tool configs in repository
+2. **Consistency**: Use same configs across environments
+3. **Documentation**: Document tool setup and usage
+4. **Automation**: Automate tool installation and configuration
+
+### Maintenance
+
+1. **Regular Updates**: Keep tools up to date
+2. **Monitor Performance**: Track tool execution times
+3. **Review Configuration**: Periodically review and optimize configs
+4. **Remove Unused**: Remove tools that aren't providing value
+
+## Related Commands
+
+- [mcp-discover](/commands/09-agentic-capabilities/mcp-discover) - Discover MCP servers
+- [agent-init](/commands/09-agentic-capabilities/agent-init) - Initialize AI agents
+- [workflow-orchestrate](/commands/09-agentic-capabilities/workflow-orchestrate) - Orchestrate workflows

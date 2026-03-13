@@ -1,0 +1,80 @@
+---
+title: "audit-security"
+description: "Comprehensive security and quality audit with OWASP Top 10 scanning"
+---
+
+This command provides quick access to comprehensive security and quality audit prompts.
+
+## Usage
+
+```bash
+/audit-security [scope] [depth]
+```
+
+## Description
+
+Performs comprehensive security and quality analysis:
+
+- OWASP Top 10 vulnerability scanning
+- Code quality assessment
+- Performance bottleneck identification
+- Compliance gap analysis
+- Dependency security review
+
+## Parameters
+
+- `scope`: full-codebase, specific-module, new-features
+- `depth`: surface, thorough, paranoid
+
+## Examples
+
+```bash
+# Comprehensive security audit for production readiness
+/audit-security full-codebase paranoid
+
+# Quick security check for development
+/audit-security specific-module surface
+
+# Thorough security review for new features
+/audit-security new-features thorough
+
+# Surface-level security scan for rapid feedback
+/audit-security full-codebase surface
+```
+
+This will load the deep security audit prompt with paranoid security focus for the entire codebase.
+
+## Dependency & License Health
+
+- Map all dependency licenses and highlight incompatibilities (copyleft, unknown)
+- Identify outdated or vulnerable packages and provide upgrade paths
+- Detect unused or duplicate dependencies and suggest consolidation
+- Recommend lighter alternatives for heavy libraries to reduce bundle size
+- Generate safe update scripts (patch, minor, major) with automated testing hooks
+- Produce a dependency health scorecard with risk levels and remediation timeline
+
+## Features
+
+### Security Analysis
+
+- OWASP Top 10 vulnerability scanning
+- Code quality assessment and static analysis
+- Performance bottleneck identification
+- Compliance gap analysis (SOC2, GDPR, HIPAA)
+- Dependency security review and vulnerability assessment
+
+### Security Report
+
+- Prioritized list of security issues by severity
+- Specific remediation steps for each finding
+- Code examples demonstrating secure implementations
+- Performance optimization recommendations
+- Compliance checklist and gap analysis
+
+### Actionable Recommendations
+
+- Immediate security fixes for critical vulnerabilities
+- Long-term security improvements and best practices
+- Code quality enhancements and refactoring suggestions
+- Performance optimization opportunities
+- Compliance readiness improvements

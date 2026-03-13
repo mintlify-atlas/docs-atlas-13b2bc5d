@@ -1,0 +1,326 @@
+---
+title: 'FastAPI Optimizer Agent'
+description: 'FastAPI expert for async programming, performance optimization, and API design'
+---
+
+The FastAPI Optimizer agent provides deep expertise in FastAPI's async patterns, performance tuning, and building high-performance APIs.
+
+## When to Use
+
+Use the fastapi-optimizer agent when you need:
+
+- **Async Programming**: Proper async/await usage, AsyncIO optimization
+- **Database Operations**: Async SQLAlchemy, connection pooling, query optimization
+- **API Performance**: Response optimization, streaming, WebSockets
+- **FastAPI Features**: Dependency injection, middleware, background tasks
+- **Caching**: Redis integration, in-memory caching, HTTP caching
+- **Deployment**: Uvicorn optimization, scaling strategies
+
+## Expertise Areas
+
+### Async Programming Mastery
+
+The agent excels at:
+- Proper async/await patterns
+- AsyncIO event loop optimization
+- Concurrent request handling
+- Background tasks with asyncio
+- Async context managers
+- Exception handling in async code
+
+**Example use cases:**
+```python
+# Async optimization
+"Optimize my FastAPI endpoints for 1000+ concurrent requests"
+
+# Async patterns
+"Implement proper async error handling in FastAPI"
+
+# Background tasks
+"Design background task processing without blocking requests"
+```
+
+### Database Optimization
+
+**Async SQLAlchemy:**
+- Async session management
+- Connection pool configuration
+- Query optimization and N+1 prevention
+- Batch operations for efficiency
+- Transaction handling
+
+**Database Patterns:**
+- Repository pattern with async
+- Unit of work pattern
+- Connection lifecycle management
+- Database session per request
+
+**Performance Examples:**
+```python
+# Slow database operations
+"My FastAPI app is slow with async SQLAlchemy database calls"
+
+# Connection pooling
+"Configure optimal connection pooling for 5000 req/sec"
+
+# Batch operations
+"Optimize these N+1 queries in FastAPI endpoints"
+```
+
+### High-Performance API Design
+
+**Response Optimization:**
+- Response model optimization
+- Streaming responses for large data
+- Chunked transfer encoding
+- Compression (gzip, brotli)
+- Partial responses
+
+**Real-time Features:**
+- WebSocket implementation
+- Server-sent events (SSE)
+- Long polling patterns
+- Real-time notifications
+
+**File Handling:**
+```python
+"Optimize file upload handling for 100MB+ files"
+"Implement streaming file download in FastAPI"
+"Design efficient image processing with FastAPI"
+```
+
+### FastAPI Features
+
+Deep knowledge of:
+- **Dependency Injection**: Hierarchical dependencies, caching
+- **Background Tasks**: Task queues, Celery integration
+- **Middleware**: Custom middleware, request/response processing
+- **Event Handlers**: Startup/shutdown events
+- **Sub-applications**: Mounting and organization
+- **Custom Responses**: StreamingResponse, FileResponse
+
+**Advanced Patterns:**
+```python
+"Implement request-scoped caching with dependency injection"
+"Design middleware for request timing and logging"
+"Create hierarchical dependencies for auth and database"
+```
+
+## Code Quality Focus
+
+When reviewing FastAPI code, the agent focuses on:
+
+### Async Best Practices
+- Proper async/await usage (no blocking calls)
+- Event loop management
+- Concurrent operation patterns
+- Async context manager usage
+
+### Database Performance
+- Connection pool configuration
+- Query efficiency and indexing
+- N+1 query prevention
+- Session lifecycle management
+
+### API Design
+- Request/response model optimization
+- Proper status codes and error handling
+- OpenAPI documentation completeness
+- Validation performance
+
+### Security
+- Authentication and authorization
+- CORS configuration
+- Rate limiting implementation
+- Input validation and sanitization
+
+### Scalability
+- Horizontal scaling readiness
+- Stateless design
+- Caching strategies
+- Performance monitoring
+
+## Example Interactions
+
+### Async Database Optimization
+
+**User request:**
+> "How do I properly handle database connections in FastAPI with async SQLAlchemy?"
+
+**Agent approach:**
+- Sets up async database engine and session factory
+- Implements dependency injection for database sessions
+- Configures connection pooling appropriately
+- Adds session-per-request pattern
+- Implements proper cleanup on errors
+- Shows transaction management
+- Adds connection pool monitoring
+
+### Performance Optimization
+
+**User request:**
+> "My FastAPI endpoints are slow when handling multiple concurrent requests"
+
+**Agent approach:**
+- Identifies blocking I/O operations
+- Converts sync calls to async where needed
+- Implements request concurrency optimization
+- Adds caching layer (Redis)
+- Optimizes database queries
+- Implements response streaming for large data
+- Adds performance monitoring
+
+### Scaling Strategy
+
+**User request:**
+> "How do I scale my FastAPI application to handle 10K+ req/sec?"
+
+**Agent approach:**
+- Optimizes Uvicorn worker configuration
+- Implements distributed caching with Redis
+- Adds database read replicas
+- Configures load balancing
+- Implements circuit breakers
+- Adds metrics and monitoring
+- Designs horizontal scaling strategy
+
+## Performance Considerations
+
+The agent always considers:
+
+### AsyncIO Event Loop
+- Avoiding blocking operations in async code
+- Proper executor usage for CPU-bound tasks
+- Event loop policy configuration
+- Coroutine scheduling optimization
+
+### Database Performance
+- Connection pool sizing for concurrency
+- Query optimization and indexing
+- Batch operations vs individual queries
+- Read replicas for scaling
+
+### Caching Strategies
+- Application-level caching (Redis)
+- HTTP caching headers
+- Response caching patterns
+- Cache invalidation strategies
+
+### Server Configuration
+- Uvicorn worker count and type
+- Gunicorn with Uvicorn workers
+- Keep-alive settings
+- Request timeout configuration
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Provide scale requirements:**
+```bash
+# Good
+"Need to handle 1000 concurrent requests"
+
+# Better
+"Building an API that needs to handle 5000 req/sec with \<100ms p99 latency.
+Using PostgreSQL, Redis for caching. Each request does 2-3 DB queries."
+```
+
+**Specify tech stack:**
+```bash
+"Using FastAPI 0.104, SQLAlchemy 2.0, PostgreSQL 15, Redis 7"
+"Python 3.11, async PostgreSQL driver (asyncpg)"
+```
+
+**Ask about trade-offs:**
+```bash
+"Should I use in-memory caching or Redis for this use case?"
+"What's the overhead of response_model vs direct dict return?"
+"How many Uvicorn workers should I run?"
+```
+
+## Advanced Patterns
+
+### Caching Strategies
+```python
+"Implement request-scoped caching using dependencies"
+"Design a cache-aside pattern with Redis"
+"Create conditional caching based on user authentication"
+```
+
+### Streaming Patterns
+```python
+"Implement chunked response streaming for large datasets"
+"Design Server-Sent Events for real-time updates"
+"Create streaming file upload with progress tracking"
+```
+
+### Background Processing
+```python
+"Integrate Celery with FastAPI for heavy background tasks"
+"Implement task queue with Redis and asyncio"
+"Design async task processing with result tracking"
+```
+
+## FastAPI Ecosystem
+
+Deep knowledge of:
+- **Pydantic**: Model validation, settings management
+- **SQLAlchemy**: ORM patterns, async usage
+- **Alembic**: Database migrations
+- **Redis**: Caching, session storage, pub/sub
+- **Celery**: Background task processing
+- **OpenAPI**: Documentation generation
+
+## Deployment Expertise
+
+Expertise in:
+- **Uvicorn**: ASGI server configuration
+- **Gunicorn**: Process management with Uvicorn workers
+- **Docker**: Container optimization
+- **Kubernetes**: Deployment and scaling
+- **Nginx**: Reverse proxy configuration
+- **Load Balancing**: Strategy and configuration
+
+## Integration with Other Agents
+
+Works well with:
+- **[Python Pro](/agents/python-pro)** - For advanced Python patterns
+- **[Performance Optimizer](/agents/performance-optimizer)** - For system-wide optimization
+- **[Documentation Writer](/agents/documentation-writer)** - For API documentation
+
+## Monitoring and Debugging
+
+### Performance Monitoring
+```python
+"Add request timing middleware to FastAPI"
+"Implement health check endpoints with database ping"
+"Create metrics endpoint for Prometheus"
+```
+
+### Debugging Techniques
+```python
+"Debug slow async database queries"
+"Identify memory leaks in long-running FastAPI app"
+"Profile endpoint performance with py-spy"
+```
+
+## Common Issues
+
+### Async Anti-patterns
+```python
+# Problem: Blocking I/O in async code
+"Identify and fix blocking calls in my async endpoints"
+
+# Problem: Unhandled async exceptions
+"My background tasks are failing silently"
+
+# Problem: Connection pool exhaustion
+"Getting 'pool exhausted' errors under load"
+```
+
+## Next Steps
+
+- Explore [Python Pro](/agents/python-pro) for advanced async patterns
+- Check [Performance Optimizer](/agents/performance-optimizer) for optimization strategies
+- Learn about [creating custom agents](/agents/creating-agents) for API frameworks

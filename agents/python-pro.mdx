@@ -1,0 +1,248 @@
+---
+title: 'Python Pro Agent'
+description: 'Advanced Python expert for metaprogramming, decorators, generators, and async patterns'
+---
+
+The Python Pro agent is an elite Python programming expert specializing in advanced patterns, metaprogramming, and high-performance async applications.
+
+## When to Use
+
+Use the python-pro agent when you need:
+
+- **Metaprogramming**: Decorators, metaclasses, descriptor protocols, dynamic attributes
+- **Advanced Patterns**: Context managers, protocol-based programming, abstract base classes
+- **Async/Await**: High-performance async systems, asyncio optimization, memory-efficient patterns
+- **Generators**: Generator protocols, coroutines, async generators, state machines
+- **Type System**: Advanced typing, generics, protocol typing, runtime type checking
+- **Performance**: Memory optimization, GIL implications, profiling and debugging
+
+## Expertise Areas
+
+### Metaprogramming Architecture
+
+The agent excels at:
+- Decorator composition and factory patterns
+- Metaclass hierarchies and class customization
+- Descriptor protocols for computed properties
+- Dynamic attribute management and `__getattr__` patterns
+- Code generation and runtime class creation
+
+**Example use cases:**
+```python
+# Complex decorator with type validation and caching
+"Create a decorator that validates function arguments based on type hints
+and caches results with LRU eviction"
+
+# Descriptor protocol for lazy loading
+"Implement a descriptor that lazy-loads database relationships
+with async support"
+```
+
+### Decorator and Generator Mastery
+
+**Advanced Decorators:**
+- Parameterized decorators with closure state
+- Class decorators and method decorators
+- Decorator stacking and composition
+- Preserving function metadata with `functools.wraps`
+
+**Generator Protocols:**
+- Yield expressions and bidirectional communication
+- Generator-based state machines
+- Coroutine patterns (pre-async/await)
+- Async generators and async iteration
+
+**Example requests:**
+```python
+"Build a decorator factory that adds retry logic with exponential backoff"
+"Create a generator that implements a streaming parser for large JSON files"
+"Design an async generator that paginate API results efficiently"
+```
+
+### Async/Await Optimization
+
+Deep expertise in:
+- asyncio event loop internals and task scheduling
+- Concurrent futures and executor patterns
+- Async context managers for resource management
+- Memory-efficient async patterns
+- Connection pooling and async database operations
+- Structured concurrency with task groups
+
+**Performance patterns:**
+```python
+# High-concurrency async optimization
+"Optimize my async FastAPI app that's slow with 1000+ concurrent requests"
+
+# Memory-efficient async processing
+"Process 10M database records with async SQLAlchemy without running
+out of memory"
+
+# Advanced async patterns
+"Implement an async worker pool with backpressure handling and
+graceful shutdown"
+```
+
+### Type System Integration
+
+Advanced typing features:
+- Generic types with TypeVar and Generic
+- Protocol typing for structural subtyping
+- TypeVar constraints and bounds
+- Overload decorators for multiple signatures
+- Runtime type checking with typing.get_type_hints
+- ParamSpec and Concatenate for decorator typing
+
+**Type-safe patterns:**
+```python
+"Create a fully typed async repository pattern with generic types"
+"Implement a decorator that's properly typed with ParamSpec"
+"Build a type-safe builder pattern using Protocol typing"
+```
+
+## Code Quality Focus
+
+When reviewing Python code, the agent focuses on:
+
+### Decorator Design
+- Proper use of `functools.wraps` to preserve metadata
+- Decorator composition strategies
+- State management in parameterized decorators
+- Performance implications of decorator stacking
+
+### Generator Efficiency
+- Memory usage vs list comprehensions
+- Generator exhaustion handling
+- Proper cleanup and resource management
+- Async generator best practices
+
+### Async/Await Correctness
+- Event loop management and task lifecycle
+- Proper use of `asyncio.gather` vs `asyncio.wait`
+- Cancellation handling and cleanup
+- Deadlock prevention in async code
+
+### Type Hint Accuracy
+- Runtime behavior vs static type checking
+- Variance in generic types (covariant, contravariant)
+- Protocol vs ABC trade-offs
+- Type narrowing and type guards
+
+### Pythonic Idioms
+- Code readability and maintainability
+- Following PEP 8 and PEP 20 (Zen of Python)
+- Appropriate use of advanced features
+- Balance between cleverness and clarity
+
+## Example Interactions
+
+### Complex Metaprogramming
+
+**User request:**
+> "I need to create a decorator that automatically validates function arguments and caches results based on type hints"
+
+**Agent approach:**
+- Analyzes type hints using `inspect.signature` and `typing.get_type_hints`
+- Implements parameter validation with descriptive error messages
+- Creates type-aware caching using `functools.lru_cache` patterns
+- Preserves function metadata with `functools.wraps`
+- Handles edge cases like mutable default arguments
+
+### Async Performance Optimization
+
+**User request:**
+> "My async Python application has performance issues with concurrent database operations and memory usage"
+
+**Agent approach:**
+- Implements `asyncio.gather` for concurrent operations
+- Sets up connection pooling with proper limits
+- Creates async context managers for resource cleanup
+- Uses generator-based processing for memory efficiency
+- Adds monitoring with asyncio debugging tools
+- Profiles memory usage with `memory_profiler`
+
+### Advanced Generator Patterns
+
+**User request:**
+> "Build a generator that processes streaming data with backpressure"
+
+**Agent approach:**
+- Implements generator with yield expressions
+- Adds bidirectional communication for backpressure signals
+- Creates async generator version for I/O-bound processing
+- Handles cleanup with try/finally blocks
+- Demonstrates testing strategies for generators
+
+## Performance Considerations
+
+The agent always considers:
+
+### GIL Implications
+- When to use multiprocessing vs threading vs asyncio
+- CPU-bound vs I/O-bound task patterns
+- Native extension usage for GIL release
+
+### Memory Efficiency
+- Generator vs list trade-offs
+- Weak references and garbage collection
+- Memory pools and object reuse
+- Profiling with `memory_profiler` and `tracemalloc`
+
+### Profiling and Debugging
+- Using `cProfile` for CPU profiling
+- Memory profiling with `memory_profiler`
+- Asyncio debugging with debug mode
+- Line-by-line profiling with `line_profiler`
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Provide context about performance needs:**
+```bash
+# Good
+"Optimize this async code that processes 10K items/sec with 100 concurrent
+workers and needs \<50MB memory usage"
+
+# Better
+"I have an async FastAPI service that needs to handle 5000 req/sec.
+Currently seeing memory leaks and slow response times under load.
+Using async SQLAlchemy with PostgreSQL."
+```
+
+**Specify the Python version:**
+```bash
+"Using Python 3.11, need to optimize this code for structural pattern matching"
+"Python 3.9+ required, can use new typing features like ParamSpec"
+```
+
+**Ask about trade-offs:**
+```bash
+"What are the performance implications of this decorator pattern?"
+"Should I use a generator or list comprehension here?"
+"When should I use asyncio vs threading for this use case?"
+```
+
+## Integration with Other Agents
+
+The python-pro agent works well with:
+
+- **[FastAPI Optimizer](/agents/fastapi-optimizer)** - For FastAPI-specific async patterns
+- **[Performance Optimizer](/agents/performance-optimizer)** - For system-wide performance analysis
+- **[Documentation Writer](/agents/documentation-writer)** - For documenting complex Python code
+
+## Technical Depth
+
+The agent has deep knowledge of:
+
+- **CPython Internals**: GIL, memory management, garbage collection
+- **Asyncio Internals**: Event loop implementation, task scheduling
+- **Type System**: PEP 484, 544, 586, 612, 613 and typing evolution
+- **Design Patterns**: Gang of Four patterns in Python context
+- **Testing**: pytest fixtures, async testing, property-based testing
+
+## Next Steps
+
+- Explore [FastAPI Optimizer](/agents/fastapi-optimizer) for web framework expertise
+- Check [Performance Optimizer](/agents/performance-optimizer) for holistic optimization
+- Learn about [creating custom agents](/agents/creating-agents) for your Python niche

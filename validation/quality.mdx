@@ -1,0 +1,561 @@
+---
+title: Quality Validation
+description: Understand ccprompts' quality scoring methodology and documentation standards
+---
+
+# Quality Validation
+
+Quality validation assesses the educational value, completeness, and professionalism of command documentation. Each command receives a quality score (0-100) based on multiple criteria.
+
+## Quality Scoring System
+
+Commands are evaluated across multiple dimensions, with each check weighted by importance:
+
+### Default Quality Checks
+
+Applied to all command types:
+
+| Check | Weight | Requirement | Impact |
+|-------|--------|-------------|--------|
+| **Minimum Content Length** | 15 | >500 characters | Ensures comprehensive documentation |
+| **Has Examples** | 20 | Contains "example" | Critical for learning |
+| **Clear Instructions** | 25 | `<instructions>` tags | Core usability |
+| **Security Considerations** | 15 | Mentions security/safety | Prevents unsafe usage |
+| **Output Requirements** | 10 | Specifies deliverables | Sets expectations |
+| **Professional Language** | 10 | No TODO/FIXME | Production-ready |
+| **Total** | **95** | | Maximum possible |
+
+### Command-Specific Checks
+
+For files in `.claude/commands/`:
+
+| Check | Weight | Requirement | Impact |
+|-------|--------|-------------|--------|
+| **Usage Section** | 25 | `## Usage` heading | Shows invocation |
+| **Description Section** | 20 | `## Description` heading | Explains purpose |
+| **Parameters Section** | 20 | `## Parameters` heading | Documents options |
+| **Examples Section** | 25 | `## Examples` heading | Provides samples |
+| **Professional Formatting** | 10 | No TODO/FIXME | Quality marker |
+| **Total** | **100** | | Maximum possible |
+
+## Scoring Implementation
+
+```javascript
+validateCommandQuality(content, filename, commandType = null) {
+  const detectedType = commandType || this.determineCommandType(filename, content);
+  let qualityScore = 100;
+
+  const qualityChecks = {
+    default: [
+      {
+        name: 'Minimum content length',
+        test: c => c.length > 500,
+        weight: 15,
+        message: 'Content too short - commands should be comprehensive'
+      },
+      {
+        name: 'Has examples section',
+        test: c => c.toLowerCase().includes('example'),
+        weight: 20,
+        message: 'Missing examples - commands should include usage examples'
+      },
+      {
+        name: 'Has clear instructions',
+        test: c => c.includes('<instructions>') && c.includes('</instructions>'),
+        weight: 25,
+        message: 'Missing or malformed instructions section'
+      },
+      {
+        name: 'Security considerations',
+        test: c => c.toLowerCase().includes('security') || c.toLowerCase().includes('safety'),
+        weight: 15,
+        message: 'Missing security considerations'
+      },
+      {
+        name: 'Has output requirements',
+        test: c => c.includes('output_requirements') || c.includes('deliverables'),
+        weight: 10,
+        message: 'Missing output requirements'
+      },
+      {
+        name: 'Professional language',
+        test: c => !/(TODO|FIXME|XXX|HACK)/i.test(c),
+        weight: 10,
+        message: 'Contains TODO/FIXME markers'
+      }
+    ],
+    command: [
+      {
+        name: 'Has usage section',
+        test: c => c.includes('## Usage'),
+        weight: 25,
+        message: 'Missing Usage section'
+      },
+      {
+        name: 'Has description section',
+        test: c => c.includes('## Description'),
+        weight: 20,
+        message: 'Missing Description section'
+      },
+      {
+        name: 'Has parameters section',
+        test: c => c.includes('## Parameters'),
+        weight: 20,
+        message: 'Missing Parameters section'
+      },
+      {
+        name: 'Has examples section',
+        test: c => c.includes('## Examples'),
+        weight: 25,
+        message: 'Missing Examples section'
+      },
+      {
+        name: 'Professional formatting',
+        test: c => !/(TODO|FIXME|XXX|HACK)/i.test(c),
+        weight: 10,
+        message: 'Contains TODO/FIXME markers'
+      }
+    ]
+  };
+
+  const checks = qualityChecks[detectedType] || qualityChecks['default'];
+
+  checks.forEach(check => {
+    if (!check.test(content)) {
+      qualityScore -= check.weight;
+      this.warnings.push(`${filename} [${detectedType}]: ${check.message} (-${check.weight} points)`);
+    }
+  });
+
+  this.stats.qualityScores.push(qualityScore);
+  return qualityScore;
+}
+```
+
+## Quality Grades
+
+Scores are converted to letter grades:
+
+```javascript
+let grade = 'F';
+if (overallScore >= 90) grade = 'A';
+else if (overallScore >= 80) grade = 'B';
+else if (overallScore >= 70) grade = 'C';
+else if (overallScore >= 60) grade = 'D';
+```
+
+| Grade | Score Range | Meaning | Action |
+|-------|-------------|---------|--------|
+| **A** | 90-100 | Excellent | Production-ready |
+| **B** | 80-89 | Good | Minor improvements |
+| **C** | 70-79 | Acceptable | Needs enhancement |
+| **D** | 60-69 | Poor | Significant work needed |
+| **F** | 0-59 | Failing | Major rewrite required |
+
+## Quality Check Details
+
+### 1. Minimum Content Length (15 points)
+
+**Requirement**: File must contain at least 500 characters.
+
+**Rationale**: Commands should be comprehensive and educational.
+
+**Example Failure**:
+
+```markdown
+# Command
+
+Does something.
+
+## Usage
+
+`/command`
+
+{/* Total: ~60 characters - FAILS */}
+```
+
+**Example Pass**:
+
+```markdown
+# Command Name
+
+Detailed description of what this command does, why it's useful,
+and when to use it. Includes context about the problem it solves
+and the approach it takes.
+
+## Description
+
+Comprehensive explanation with multiple paragraphs covering:
+- Core functionality
+- Use cases
+- Benefits
+- Limitations
+
+## Usage
+
+`/command-name [options]`
+
+...
+
+{/* Total: 500+ characters - PASSES */}
+```
+
+### 2. Has Examples (20 points)
+
+**Requirement**: Content must include the word "example" (case-insensitive).
+
+**Rationale**: Examples are critical for learning and understanding.
+
+**Example Failure**:
+
+```markdown
+# Command
+
+Description of command.
+
+## Usage
+
+`/command`
+
+{/* No "example" text - FAILS */}
+```
+
+**Example Pass**:
+
+```markdown
+# Command
+
+Description of command.
+
+## Examples
+
+### Basic Example
+
+\`\`\`bash
+/command
+\`\`\`
+
+{/* Contains "example" - PASSES */}
+```
+
+### 3. Clear Instructions (25 points)
+
+**Requirement**: Must include `<instructions>` XML tags.
+
+**Rationale**: Structured instructions ensure consistent command behavior.
+
+**Example Failure**:
+
+```markdown
+# Command
+
+Just do the thing.
+
+{/* No <instructions> tags - FAILS */}
+```
+
+**Example Pass**:
+
+```markdown
+# Command
+
+<instructions>
+1. Analyze the input
+2. Process the data
+3. Generate output
+</instructions>
+
+{/* Proper instructions - PASSES */}
+```
+
+### 4. Security Considerations (15 points)
+
+**Requirement**: Content mentions "security" or "safety".
+
+**Rationale**: Commands should document security implications.
+
+**Example Failure**:
+
+```markdown
+# Command
+
+Does something with files.
+
+## Usage
+
+`/command`
+
+{/* No security mention - FAILS */}
+```
+
+**Example Pass**:
+
+```markdown
+# Command
+
+Does something with files.
+
+## Safety Considerations
+
+- Always backup before running
+- Verify paths before deletion
+- Run in container for dangerous operations
+
+{/* Mentions safety - PASSES */}
+```
+
+### 5. Output Requirements (10 points)
+
+**Requirement**: Mentions "output_requirements" or "deliverables".
+
+**Rationale**: Sets clear expectations for command results.
+
+**Example Failure**:
+
+```markdown
+# Command
+
+Generates a report.
+
+{/* No output specification - FAILS */}
+```
+
+**Example Pass**:
+
+```markdown
+# Command
+
+Generates a report.
+
+## Output Requirements
+
+- JSON file with analysis results
+- Markdown summary report
+- Exit code 0 on success
+
+{/* Specifies deliverables - PASSES */}
+```
+
+### 6. Professional Language (10 points)
+
+**Requirement**: No TODO, FIXME, XXX, or HACK markers.
+
+**Rationale**: Production-ready documentation shouldn't have TODO items.
+
+**Example Failure**:
+
+```markdown
+# Command
+
+Does something.
+
+## Usage
+
+TODO: Document usage
+
+{/* Has TODO - FAILS */}
+```
+
+**Example Pass**:
+
+```markdown
+# Command
+
+Does something.
+
+## Usage
+
+`/command [options]`
+
+{/* No TODO markers - PASSES */}
+```
+
+## Command Type Detection
+
+Quality checks vary based on command type:
+
+```javascript
+determineCommandType(filename, content) {
+  if (filename.includes('commands/')) return 'command';
+  if (filename.includes('bootstrap') || filename.includes('setup')) return 'setup';
+  if (content.toLowerCase().includes('security') || content.toLowerCase().includes('audit')) return 'security';
+  if (content.toLowerCase().includes('test') || content.toLowerCase().includes('testing')) return 'testing';
+  if (content.length < 300) return 'short-answer';
+  return 'default';
+}
+```
+
+**Types**:
+- **command** - Standard slash commands (most strict)
+- **setup** - Project setup/bootstrap commands
+- **security** - Security-focused commands
+- **testing** - Test-related commands
+- **short-answer** - Brief reference commands
+- **default** - Everything else
+
+## Quality Metrics Report
+
+Overall quality is calculated from all command scores:
+
+```javascript
+const avgScore = qualityScores.reduce((sum, score) => sum + score, 0) / qualityScores.length;
+
+// Factor in errors and warnings
+const errorPenalty = Math.min(50, (errors.length / totalFiles) * 100);
+const warningPenalty = Math.min(30, (warnings.length / totalFiles) * 50);
+const overallScore = Math.max(0, 100 - errorPenalty - warningPenalty);
+```
+
+**Output**:
+
+```bash
+[METRICS] Quality Metrics:
+   Success rate: 100.0%
+   Error rate: 0.0%
+   Warning rate: 2.4%
+   Security score: 100%
+   Overall quality grade: A (94.5/100)
+```
+
+## Improving Quality Scores
+
+### Low Score: Missing Examples
+
+**Current Score**: 70/100 (-20 for missing examples)
+
+**Fix**: Add examples section:
+
+```markdown
+## Examples
+
+### Basic Usage
+
+\`\`\`bash
+/command
+\`\`\`
+
+### Advanced Usage
+
+\`\`\`bash
+/command --option value
+\`\`\`
+```
+
+**New Score**: 90/100
+
+### Low Score: Missing Instructions
+
+**Current Score**: 65/100 (-25 for missing instructions)
+
+**Fix**: Add structured instructions:
+
+```markdown
+<instructions>
+1. Analyze the current state
+2. Identify issues
+3. Generate recommendations
+4. Output report
+</instructions>
+```
+
+**New Score**: 90/100
+
+### Low Score: Too Short
+
+**Current Score**: 75/100 (-15 for short content)
+
+**Fix**: Expand documentation:
+
+```markdown
+## Description
+
+Comprehensive multi-paragraph description covering:
+- What the command does
+- Why it's useful
+- When to use it
+- How it works
+
+## Use Cases
+
+1. Use case one with detailed explanation
+2. Use case two with context
+3. Use case three with benefits
+
+## Related Commands
+
+- `/related-1` - Brief description
+- `/related-2` - Brief description
+```
+
+**New Score**: 90/100
+
+## Quality Validation Report
+
+Full report includes per-file warnings:
+
+```bash
+[WARNING]  Warnings (12):
+   analyze.md [command]: Missing Parameters section (-20 points)
+   deploy.md [command]: Content too short - commands should be comprehensive (-15 points)
+   test.md [command]: Missing security considerations (-15 points)
+   ...
+```
+
+Each warning shows:
+- **Filename**
+- **Command type**
+- **Issue description**
+- **Point deduction**
+
+## Running Quality Validation
+
+### As Part of Full Validation
+
+```bash
+bun run validate
+```
+
+Includes quality scoring in full validation report.
+
+### View Quality Scores
+
+Check command registry for per-command scores:
+
+```bash
+cat .claude/command-registry.json | jq '.commands[] | {name: .name, score: ._score}'
+```
+
+**Output**:
+
+```json
+{
+  "name": "Analyze Project",
+  "score": 95.5
+}
+{
+  "name": "Chain Prompts",
+  "score": 88.0
+}
+...
+```
+
+## Quality Targets
+
+ccprompts aims for:
+
+- **Minimum Score**: 70 (Grade C)
+- **Target Score**: 85 (Grade B)
+- **Excellent Score**: 90+ (Grade A)
+
+**Current Average**: ~85 (Grade B)
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Performance Validation" icon="gauge" href="/validation/performance">
+    Optimize validation performance
+  </Card>
+  <Card title="Structural Validation" icon="code" href="/validation/structural">
+    Learn about structural requirements
+  </Card>
+</CardGroup>

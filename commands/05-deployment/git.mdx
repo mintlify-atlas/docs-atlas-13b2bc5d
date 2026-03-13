@@ -1,0 +1,221 @@
+---
+title: git
+description: Advanced Git workflow automation and repository management
+---
+
+## Usage
+
+```bash
+/git [operation] [complexity]
+```
+
+Implements sophisticated Git workflows and repository management with advanced automation, branch strategies, and repository analytics.
+
+## Parameters
+
+- **operation**: `setup-flow`, `cleanup`, `migration`, `automation`, `analytics`
+- **complexity**: `simple`, `advanced`, `enterprise`
+
+## Examples
+
+```bash
+/git setup-flow enterprise
+/git cleanup advanced
+/git migration simple
+/git automation advanced
+/git analytics advanced
+```
+
+## Git Operations
+
+### Setup Flow
+
+Implement comprehensive Git workflow strategies:
+
+- **Git Flow**: Feature branches, develop, release, hotfix branches
+- **GitHub Flow**: Simplified main branch workflow with feature branches
+- **GitLab Flow**: Environment branches with merge requests
+- **Trunk-Based Development**: Continuous integration with short-lived branches
+
+### Cleanup
+
+Repository optimization and maintenance:
+
+- **History cleanup**: Remove sensitive data and large files
+- **Large file removal**: Identify and remove bloat from history
+- **Repository optimization**: Garbage collection and repacking
+- **Git LFS**: Convert large files to Git Large File Storage
+
+### Migration
+
+Version control system migration:
+
+- **History preservation**: Maintain complete commit history
+- **Subtree/submodule migration**: Handle complex repository structures
+- **Cross-platform migration**: SVN, Mercurial, Perforce to Git
+- **Repository splitting**: Extract subdirectories into new repos
+
+### Automation
+
+Git workflow automation:
+
+- **Git hooks**: Pre-commit, pre-push, commit-msg automation
+- **Automated workflows**: Branch management and cleanup
+- **Commit linting**: Conventional commit enforcement
+- **Signed commits**: GPG signature automation
+
+### Analytics
+
+Repository insights and metrics:
+
+- **Commit analysis**: Frequency, patterns, and trends
+- **Code churn metrics**: File change frequency and size
+- **Team insights**: Contribution patterns and collaboration
+- **Repository health**: Identify issues and optimization opportunities
+
+## Git Workflow Strategies
+
+### Git Flow (Enterprise)
+
+**Branch Structure**:
+- `main`: Production-ready code
+- `develop`: Integration branch for features
+- `feature/*`: New feature development
+- `release/*`: Release preparation
+- `hotfix/*`: Production bug fixes
+
+**Workflow**:
+1. Create feature branches from `develop`
+2. Merge features back to `develop`
+3. Create release branches for production deployment
+4. Merge releases to both `main` and `develop`
+5. Create hotfix branches from `main` for urgent fixes
+
+### GitHub Flow (Simple)
+
+**Branch Structure**:
+- `main`: Always deployable
+- `feature/*`: Feature and bug fix branches
+
+**Workflow**:
+1. Create feature branch from `main`
+2. Develop and commit changes
+3. Open pull request for review
+4. Merge to `main` after approval
+5. Deploy from `main`
+
+### Trunk-Based Development (Advanced)
+
+**Branch Structure**:
+- `main`: Single source of truth
+- Short-lived feature branches (< 1 day)
+
+**Workflow**:
+1. Create short-lived feature branches
+2. Frequent integration to `main`
+3. Feature flags for incomplete features
+4. Continuous integration and deployment
+
+## Repository Migration
+
+### History Rewrite Strategies
+
+- **filter-branch**: Legacy history rewriting (deprecated)
+- **git filter-repo**: Modern, fast history rewriting
+- **BFG Repo-Cleaner**: Simple large file and credential removal
+- **Safety snapshots**: Backup before destructive operations
+
+### Large File Management
+
+- **Identify large files**: Find files bloating repository size
+- **Git LFS conversion**: Convert large files to LFS tracking
+- **History cleanup**: Remove large files from history
+- **Prevention**: Set up LFS for future large files
+
+## Git Automation
+
+### Commit Hooks
+
+**Pre-commit hooks**:
+- Code formatting (Prettier, Black)
+- Linting (ESLint, Pylint)
+- Test execution
+- Secret scanning
+
+**Commit-msg hooks**:
+- Conventional commit validation
+- Ticket number enforcement
+- Message format standardization
+
+**Pre-push hooks**:
+- Test suite execution
+- Branch protection validation
+- Remote branch verification
+
+### Cross-Platform Tools
+
+- **Husky**: Git hooks for Node.js projects
+- **pre-commit**: Framework for managing Git hooks
+- **lint-staged**: Run linters on staged files only
+- **commitlint**: Enforce commit message conventions
+
+## Branch Management
+
+### Branch Protection Rules
+
+- **Required reviews**: Minimum reviewer count
+- **Status checks**: CI/CD must pass before merge
+- **Linear history**: Require rebase or squash
+- **Administrator enforcement**: Apply rules to admins
+
+### Merge Strategies
+
+- **Merge commit**: Preserve full history with merge commits
+- **Squash and merge**: Combine commits into single commit
+- **Rebase and merge**: Linear history without merge commits
+- **Fast-forward only**: Require rebase before merge
+
+## Repository Analytics
+
+### Commit Metrics
+
+- **Commit frequency**: Commits per day/week/month
+- **Commit size**: Lines added/removed per commit
+- **Commit patterns**: Peak activity times and trends
+- **Commit authors**: Contributor distribution
+
+### Code Churn Analysis
+
+- **File churn**: Most frequently modified files
+- **Hotspot detection**: High-risk, frequently changed areas
+- **Refactoring opportunities**: Code stability analysis
+- **Technical debt tracking**: Change frequency vs quality
+
+### Team Collaboration
+
+- **Contribution patterns**: Individual and team metrics
+- **Code review statistics**: Review time and quality
+- **Collaboration networks**: Developer interaction patterns
+- **Knowledge distribution**: Code ownership and expertise
+
+## Repository Health
+
+### Health Checks
+
+- **Repository size**: Disk usage and growth trends
+- **Large files**: Identify files over size threshold
+- **Stale branches**: Identify unmaintained branches
+- **Merge conflicts**: Common conflict areas
+
+### Optimization Recommendations
+
+- **Cleanup suggestions**: Remove stale branches and tags
+- **Performance improvements**: Repacking and garbage collection
+- **Structure improvements**: Submodule or monorepo recommendations
+- **Workflow enhancements**: Process optimization suggestions
+
+## Related Commands
+
+- [/pre-commit](/commands/05-deployment/pre-commit) - Pre-commit hook automation
+- [/setup-ci](/commands/05-deployment/setup-ci) - CI/CD integration with Git
+- [/deploy](/commands/05-deployment/deploy) - Deployment from Git branches

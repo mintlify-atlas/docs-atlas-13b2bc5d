@@ -1,0 +1,430 @@
+---
+title: 'Plugin Marketplace'
+description: 'Use the Claude Code plugin marketplace to discover, install, and manage ccprompts'
+icon: 'store'
+---
+
+## Overview
+
+The Claude Code plugin marketplace enables discovery, installation, and management of ccprompts and other plugins. Marketplaces can be GitHub repositories, local directories, or custom sources.
+
+## Marketplace Commands
+
+<Tabs>
+  <Tab title="Add Marketplace">
+    ```bash
+    # Add GitHub marketplace
+    /plugin marketplace add ursisterbtw/ccprompts
+    
+    # Add local marketplace
+    /plugin marketplace add /path/to/local/marketplace
+    
+    # Add multiple marketplaces
+    /plugin marketplace add owner1/repo1
+    /plugin marketplace add owner2/repo2
+    ```
+  </Tab>
+  
+  <Tab title="List Marketplaces">
+    ```bash
+    # View all configured marketplaces
+    /plugin marketplace list
+    ```
+    
+    **Output:**
+    ```
+    Configured Marketplaces:
+    - ursisterbtw/ccprompts (GitHub)
+    - /home/user/plugins (Local)
+    ```
+  </Tab>
+  
+  <Tab title="Remove Marketplace">
+    ```bash
+    # Remove marketplace
+    /plugin marketplace remove ursisterbtw/ccprompts
+    ```
+  </Tab>
+  
+  <Tab title="Search Marketplace">
+    ```bash
+    # Search for plugins (future feature)
+    /plugin marketplace search "development tools"
+    ```
+  </Tab>
+</Tabs>
+
+## Plugin Installation
+
+### From Marketplace
+
+<CodeGroup>
+```bash Install Plugin
+# Install from GitHub marketplace
+/plugin install ccprompts@ursisterbtw
+
+# Install specific version
+/plugin install ccprompts@ursisterbtw#v0.2.0
+
+# Install from local marketplace
+/plugin install ccprompts@ccprompts
+```
+
+```bash Verify Installation
+# List installed plugins
+/plugin list
+
+# Check plugin details
+/plugin info ccprompts
+
+# Test plugin commands
+/help
+/analyze-project
+```
+</CodeGroup>
+
+### Plugin Information
+
+View detailed plugin information:
+
+```bash
+/plugin info ccprompts
+```
+
+**Output:**
+```yaml
+Name: ccprompts
+Version: 0.2.0
+Marketplace: ursisterbtw/ccprompts
+Status: Active
+
+Commands: 70+
+- /analyze-project
+- /intelligent-chain
+- /audit-security
+- ... (67 more)
+
+Agents: 10
+- rust-expert
+- python-expert
+- golang-pro
+- ... (7 more)
+
+Permissions:
+- Bash(git:*)
+- Bash(npm:*)
+- Read, Write, Edit
+```
+
+## Plugin Management
+
+<Tabs>
+  <Tab title="Update Plugin">
+    ```bash
+    # Update to latest version
+    /plugin update ccprompts
+    
+    # Update all plugins
+    /plugin update --all
+    ```
+  </Tab>
+  
+  <Tab title="Reload Plugin">
+    ```bash
+    # Reload after changes (local development)
+    /plugin reload ccprompts
+    
+    # Reload all plugins
+    /plugin reload --all
+    ```
+  </Tab>
+  
+  <Tab title="Disable Plugin">
+    ```bash
+    # Temporarily disable
+    /plugin disable ccprompts
+    
+    # Re-enable
+    /plugin enable ccprompts
+    ```
+  </Tab>
+  
+  <Tab title="Uninstall Plugin">
+    ```bash
+    # Remove plugin
+    /plugin uninstall ccprompts
+    ```
+  </Tab>
+</Tabs>
+
+## Marketplace Structure
+
+ccprompts marketplace follows this structure:
+
+```bash
+ccprompts/
+├── .claude-plugin/
+│   └── plugin.json           # Marketplace manifest
+├── .claude/
+│   ├── commands/             # 70+ commands organized by phase
+│   │   ├── 00-initial-workflow/
+│   │   ├── 01-project-setup/
+│   │   ├── 02-development/
+│   │   ├── ... (12 phases total)
+│   │   └── 11-enterprise-scale/
+│   ├── agents/               # 10 specialized agents
+│   │   ├── rust-expert.md
+│   │   ├── python-expert.md
+│   │   └── ...
+│   └── settings.json         # Default plugin settings
+├── scripts/                  # Validation and safety scripts
+│   ├── validate-commands.js
+│   ├── safety-validator.js
+│   ├── safe-run.sh
+│   └── ...
+└── README.md                 # Marketplace documentation
+```
+
+### Plugin Manifest
+
+The `plugin.json` defines the marketplace:
+
+```json
+{
+  "name": "ccprompts",
+  "version": "0.2.0",
+  "description": "70+ Claude Code commands for comprehensive development workflows",
+  "author": "ursisterbtw",
+  "repository": "https://github.com/ursisterbtw/ccprompts",
+  "license": "MIT",
+  
+  "phases": [
+    { "name": "00-initial-workflow", "count": 2 },
+    { "name": "01-project-setup", "count": 3 },
+    { "name": "02-development", "count": 5 },
+    { "name": "03-security", "count": 4 },
+    { "name": "04-testing", "count": 2 },
+    { "name": "05-deployment", "count": 4 },
+    { "name": "06-collaboration", "count": 4 },
+    { "name": "07-utilities", "count": 7 },
+    { "name": "08-extras", "count": 4 },
+    { "name": "09-agentic-capabilities", "count": 12 },
+    { "name": "10-ai-native-development", "count": 10 },
+    { "name": "11-enterprise-scale", "count": 8 }
+  ],
+  
+  "agents": [
+    "rust-expert",
+    "python-expert",
+    "golang-pro",
+    "javascript-expert",
+    "bash-shell-scripting",
+    "fastapi-optimizer",
+    "documentation-writer",
+    "performance-optimizer",
+    "systems-architect",
+    "agent-template-wizard"
+  ],
+  
+  "permissions": {
+    "allow": ["Bash(git:*)", "Bash(npm:*)", "Read", "Write", "Edit"],
+    "deny": ["Bash(rm -rf:*)", "Bash(sudo:*)"]
+  }
+}
+```
+
+## Creating Custom Marketplaces
+
+<Steps>
+  <Step title="Create Repository Structure">
+    ```bash
+    mkdir my-ccprompts-marketplace
+    cd my-ccprompts-marketplace
+    
+    # Create required directories
+    mkdir -p .claude-plugin .claude/commands .claude/agents
+    ```
+  </Step>
+  
+  <Step title="Create Plugin Manifest">
+    Create `.claude-plugin/plugin.json`:
+    ```json
+    {
+      "name": "my-ccprompts",
+      "version": "1.0.0",
+      "description": "Custom ccprompts marketplace",
+      "phases": [...],
+      "agents": [...],
+      "permissions": {...}
+    }
+    ```
+  </Step>
+  
+  <Step title="Add Commands and Agents">
+    Place command markdown files in `.claude/commands/` and agent files in `.claude/agents/`.
+  </Step>
+  
+  <Step title="Validate Marketplace">
+    ```bash
+    bun run validate:plugin
+    ```
+  </Step>
+  
+  <Step title="Publish to GitHub">
+    ```bash
+    git init
+    git add .
+    git commit -m "feat: initial marketplace setup"
+    git remote add origin https://github.com/yourusername/my-ccprompts
+    git push -u origin main
+    ```
+  </Step>
+</Steps>
+
+<Info>
+  Custom marketplaces can extend ccprompts with organization-specific commands and agents.
+</Info>
+
+## Marketplace Discovery
+
+### Official Marketplace
+
+The official ccprompts marketplace:
+
+<Card title="ursisterbtw/ccprompts" icon="github" href="https://github.com/ursisterbtw/ccprompts">
+  Official ccprompts plugin with 70+ commands and 10 agents
+  
+  **Features:**
+  - Complete command ecosystem
+  - Specialized domain agents
+  - Safety system included
+  - Regular updates
+</Card>
+
+### Community Marketplaces
+
+Discover community-maintained marketplaces:
+
+<CardGroup cols={2}>
+  <Card title="Extension Packs" icon="box">
+    Community extensions for specific languages and frameworks
+  </Card>
+  
+  <Card title="Custom Workflows" icon="diagram-project">
+    Team-specific workflow collections
+  </Card>
+  
+  <Card title="Industry Templates" icon="building">
+    Industry-specific command sets (FinTech, HealthTech, etc.)
+  </Card>
+  
+  <Card title="Educational Resources" icon="graduation-cap">
+    Learning-focused command collections
+  </Card>
+</CardGroup>
+
+## Marketplace Best Practices
+
+<AccordionGroup>
+  <Accordion title="Version Management">
+    - Use semantic versioning (vX.Y.Z)
+    - Tag releases in Git
+    - Maintain CHANGELOG.md
+    - Test updates before publishing
+  </Accordion>
+  
+  <Accordion title="Quality Standards">
+    - Run `bun run validate` before publishing
+    - Maintain >85/100 quality scores
+    - Include comprehensive examples
+    - Document all permissions
+  </Accordion>
+  
+  <Accordion title="Security">
+    - No hardcoded secrets in commands
+    - Use safety system for dangerous operations
+    - Regular security audits
+    - Clear permission documentation
+  </Accordion>
+  
+  <Accordion title="Documentation">
+    - Comprehensive README.md
+    - Per-command documentation
+    - Usage examples
+    - Troubleshooting guides
+  </Accordion>
+</AccordionGroup>
+
+## Marketplace Validation
+
+Validate marketplace structure:
+
+```bash
+# Validate plugin manifest and structure
+bun run validate:plugin
+
+# Full validation including commands
+bun run validate
+
+# Security scan
+bun run security-scan
+```
+
+**Validation Checks:**
+- ✓ plugin.json structure and completeness
+- ✓ Phase counts match actual command files
+- ✓ Agent files exist and follow format
+- ✓ Permissions properly configured
+- ✓ All commands pass validation
+- ✓ No security issues detected
+
+## Troubleshooting
+
+<Tabs>
+  <Tab title="Marketplace Not Found">
+    **Problem:** Can't add GitHub marketplace
+    
+    **Solutions:**
+    1. Verify repository URL: `ursisterbtw/ccprompts`
+    2. Check network connectivity
+    3. Ensure repository is public or you have access
+    4. Try with full URL: `https://github.com/ursisterbtw/ccprompts`
+  </Tab>
+  
+  <Tab title="Plugin Install Fails">
+    **Problem:** Installation fails with errors
+    
+    **Solutions:**
+    1. Check plugin.json is valid JSON
+    2. Verify all required files exist
+    3. Run `bun run validate:plugin` in marketplace
+    4. Check Claude Code logs for details
+  </Tab>
+  
+  <Tab title="Commands Not Available">
+    **Problem:** Plugin installed but commands missing
+    
+    **Solutions:**
+    1. Restart Claude Code
+    2. Verify plugin is enabled: `/plugin list`
+    3. Check permissions allow command execution
+    4. Reload plugin: `/plugin reload ccprompts`
+  </Tab>
+</Tabs>
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/plugin/installation">
+    Learn about plugin installation methods
+  </Card>
+  <Card title="Team Setup" icon="users" href="/plugin/team-setup">
+    Configure for team-wide deployment
+  </Card>
+  <Card title="Validation" icon="check-circle" href="/concepts/validation">
+    Understand marketplace validation
+  </Card>
+  <Card title="Contributing" icon="code-pull-request" href="/development/contributing">
+    Contribute to ccprompts marketplace
+  </Card>
+</CardGroup>

@@ -1,0 +1,423 @@
+---
+title: "context-optimize"
+description: "Optimize context usage for efficient AI interactions"
+---
+
+## Overview
+
+The `context-optimize` command optimizes context window usage, manages semantic relationships, and improves AI interaction efficiency through intelligent context management.
+
+## Usage
+
+```bash
+/context-optimize [scope] [strategy] [parameters]
+```
+
+## Command Examples
+
+### Optimize Conversation Context
+
+```bash
+/context-optimize conversation --strategy=intelligent-truncation
+```
+
+### Compress Project Context
+
+```bash
+/context-optimize project --compression=aggressive --preserve=critical
+```
+
+### Clean Up Global Context
+
+```bash
+/context-optimize global --cleanup-threshold=30d --archive=true
+```
+
+### Semantic Relationship Optimization
+
+```bash
+/context-optimize semantic --rebuild-graph=true --prune-weak=0.3
+```
+
+## Core Concepts
+
+### Context Scopes
+
+**Conversation Context**
+- Current session messages
+- Recent interactions
+- Active topics
+- User preferences
+
+**Project Context**
+- Codebase knowledge
+- Architecture decisions
+- Technical patterns
+- Project-specific learning
+
+**Semantic Context**
+- Entity relationships
+- Knowledge graphs
+- Conceptual connections
+- Domain understanding
+
+**Global Context**
+- Cross-project knowledge
+- General patterns
+- Historical learning
+- Shared understanding
+
+## Optimization Strategies
+
+### Intelligent Truncation
+
+```yaml
+strategy: intelligent_truncation
+prioritization:
+  - recent_messages: weight=1.0
+  - critical_information: weight=0.9
+  - user_queries: weight=0.8
+  - code_context: weight=0.7
+  - historical_context: weight=0.5
+target_size: 50000_tokens
+preserve:
+  - system_prompts
+  - active_tasks
+  - critical_decisions
+```
+
+### Semantic Compression
+
+```yaml
+strategy: semantic_compression
+compression:
+  method: summarization
+  model: claude-3-haiku
+  compression_ratio: 0.3
+  preserve_semantics: true
+quality:
+  min_relevance_score: 0.7
+  validate_compression: true
+  maintain_relationships: true
+```
+
+### Hierarchical Organization
+
+```yaml
+strategy: hierarchical_organization
+structure:
+  level_1: high_priority_context
+    max_tokens: 20000
+    always_included: true
+  level_2: active_context
+    max_tokens: 30000
+    included_when: relevant
+  level_3: background_context
+    max_tokens: 50000
+    included_when: needed
+```
+
+### Incremental Loading
+
+```yaml
+strategy: incremental_loading
+loading:
+  initial: essential_context
+  on_demand: additional_context
+  lazy_load: historical_context
+caching:
+  enabled: true
+  cache_strategy: lru
+  max_cache_size: 100MB
+```
+
+## Context Analysis
+
+### Analyze Current Context
+
+```bash
+# Context analysis output
+Context Analysis Report
+──────────────────────
+
+Total Context Size: 87,543 tokens
+Usable Context Window: 200,000 tokens
+Utilization: 43.8%
+
+Context Breakdown:
+├── Conversation: 12,430 tokens (14.2%)
+├── Project Code: 45,220 tokens (51.7%)
+├── Documentation: 18,893 tokens (21.6%)
+└── Historical: 11,000 tokens (12.6%)
+
+Optimization Opportunities:
+- Compress historical context (potential savings: 8,000 tokens)
+- Archive old conversations (potential savings: 5,000 tokens)
+- Summarize documentation (potential savings: 10,000 tokens)
+
+Recommendation: Implement semantic compression
+```
+
+### Context Quality Metrics
+
+```yaml
+quality_metrics:
+  relevance_score: 0.85
+  freshness_score: 0.92
+  completeness_score: 0.78
+  consistency_score: 0.88
+  
+recommendations:
+  - Update stale documentation context
+  - Fill identified knowledge gaps
+  - Resolve minor inconsistencies in code context
+```
+
+## Advanced Features
+
+### Semantic Entity Extraction
+
+```typescript
+interface SemanticEntity {
+  type: 'class' | 'function' | 'module' | 'concept';
+  name: string;
+  relationships: {
+    entity: string;
+    type: 'depends_on' | 'implements' | 'uses' | 'extends';
+    strength: number;
+  }[];
+  importance: number;
+  lastAccessed: Date;
+}
+
+const entities = await extractEntities(context, {
+  includeCode: true,
+  includeDocumentation: true,
+  minImportance: 0.5
+});
+```
+
+### Knowledge Graph Construction
+
+```typescript
+interface KnowledgeGraph {
+  nodes: {
+    id: string;
+    type: string;
+    properties: Record<string, any>;
+    embedding: number[];
+  }[];
+  edges: {
+    from: string;
+    to: string;
+    type: string;
+    weight: number;
+  }[];
+}
+
+const graph = await buildKnowledgeGraph(context, {
+  maxNodes: 1000,
+  minEdgeWeight: 0.3,
+  clustering: true
+});
+```
+
+### Context Pruning
+
+```yaml
+pruning_rules:
+  remove_duplicates: true
+  remove_obsolete:
+    threshold: 30_days
+    preserve_referenced: true
+  remove_low_relevance:
+    threshold: 0.3
+    preserve_count: 100
+  compress_repetitive:
+    similarity_threshold: 0.9
+    keep_most_recent: true
+```
+
+### Context Visualization
+
+```text
+Context Relationship Diagram
+┌────────────────────────────────┐
+│   UserService                    │
+│   ├─ depends_on: Database        │
+│   ├─ implements: AuthInterface  │
+│   └─ uses: CacheService         │
+└────────────────────────────────┘
+        │                  │
+        v                  v
+┌─────────────┐    ┌───────────────┐
+│  Database   │    │  CacheService  │
+└─────────────┘    └───────────────┘
+```
+
+## Performance Optimization
+
+### Context Caching
+
+```yaml
+caching:
+  strategy: multi_level
+  levels:
+    l1_memory:
+      size: 50MB
+      ttl: 300s
+      eviction: lru
+    l2_disk:
+      size: 500MB
+      ttl: 3600s
+      compression: true
+  cache_warming:
+    enabled: true
+    preload: frequently_accessed
+```
+
+### Lazy Loading
+
+```typescript
+const contextLoader = {
+  strategy: 'lazy',
+  loadOnDemand: {
+    threshold: 0.7, // Load when relevance > 0.7
+    batchSize: 10,
+    prefetch: true
+  },
+  priorities: [
+    'current_file',
+    'related_modules',
+    'documentation',
+    'historical_context'
+  ]
+};
+```
+
+### Compression Techniques
+
+```yaml
+compression:
+  techniques:
+    - name: summarization
+      method: extractive
+      ratio: 0.3
+      use_when: context_size > 100k
+    
+    - name: deduplication
+      method: semantic_similarity
+      threshold: 0.95
+      always_enabled: true
+    
+    - name: pruning
+      method: relevance_based
+      min_relevance: 0.4
+      preserve_count: 50
+```
+
+## Context Persistence
+
+### Save Optimized Context
+
+```bash
+/context-optimize project --save=optimized-context.json
+
+# Output
+Optimized context saved:
+- Original size: 87,543 tokens
+- Optimized size: 45,220 tokens
+- Compression ratio: 48.3%
+- Preserved semantics: 94.2%
+- File: .context/optimized-context.json
+```
+
+### Load and Merge
+
+```bash
+/context-optimize project --load=optimized-context.json --merge=true
+
+# Merge strategy options
+--merge-strategy=intelligent  # Smart merging with conflict resolution
+--merge-strategy=replace      # Replace existing context
+--merge-strategy=append       # Append to existing context
+```
+
+## Context Analytics
+
+### Usage Patterns
+
+```yaml
+analytics:
+  most_accessed:
+    - UserService.ts (45 accesses)
+    - database.config.ts (32 accesses)
+    - auth.middleware.ts (28 accesses)
+  
+  least_accessed:
+    - legacy-module.ts (2 accesses, 90 days old)
+    - deprecated-utils.ts (1 access, 120 days old)
+  
+  optimization_impact:
+    before: 87,543 tokens
+    after: 45,220 tokens
+    improvement: 48.3%
+    query_performance: +32%
+```
+
+### Context Evolution
+
+```text
+Context Size Over Time
+100k │
+     │     ┌──┐
+ 80k │    ┌┘  └─────┐
+     │   ┌┘           └──┐
+ 60k │  ┌┘                 └─── Optimization applied
+     │ ┌┘                      └───┐
+ 40k │┌┘                            └──┐
+     └─────────────────────────────────────
+      Week 1    Week 2    Week 3    Week 4
+```
+
+## Best Practices
+
+### Regular Optimization
+
+1. **Schedule Regular Cleanups**: Daily or weekly optimization
+2. **Monitor Context Growth**: Track context size trends
+3. **Automated Archival**: Archive old context automatically
+4. **Quality Validation**: Verify optimization doesn't lose critical info
+
+### Context Preservation
+
+1. **Preserve Critical Information**: Always keep essential context
+2. **Maintain Relationships**: Keep semantic connections intact
+3. **Version Control**: Track context changes
+4. **Backup Before Optimization**: Save original context
+
+### Performance Tuning
+
+```yaml
+performance_tuning:
+  optimization_frequency:
+    conversation: every_10_messages
+    project: daily
+    global: weekly
+  
+  compression_aggressiveness:
+    low_usage: aggressive
+    active_development: conservative
+    critical_sections: minimal
+  
+  monitoring:
+    track_performance: true
+    alert_on_degradation: true
+    auto_rollback: true
+```
+
+## Related Commands
+
+- [context-manager](/commands/09-agentic-capabilities/context-manager) - Advanced context management
+- [context-persist](/commands/09-agentic-capabilities/context-persist) - Context persistence
+- [dashboard](/commands/09-agentic-capabilities/dashboard) - Context monitoring dashboard

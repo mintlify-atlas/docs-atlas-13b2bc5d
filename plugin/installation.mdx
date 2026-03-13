@@ -1,0 +1,377 @@
+---
+title: 'Plugin Installation'
+description: 'Install ccprompts plugin in Claude Code via GitHub or local development'
+icon: 'download'
+---
+
+## Quick Start
+
+Install ccprompts directly from GitHub in Claude Code:
+
+<Steps>
+  <Step title="Add Marketplace">
+    ```bash
+    /plugin marketplace add ursisterbtw/ccprompts
+    ```
+  </Step>
+  
+  <Step title="Install Plugin">
+    ```bash
+    /plugin install ccprompts@ursisterbtw
+    ```
+  </Step>
+  
+  <Step title="Restart Claude Code">
+    Restart to activate all 70+ commands and 10 agents.
+  </Step>
+  
+  <Step title="Verify Installation">
+    ```bash
+    /help
+    /analyze-project
+    ```
+  </Step>
+</Steps>
+
+<Info>
+  After installation, all commands and agents are immediately available. No additional configuration required.
+</Info>
+
+## Installation Methods
+
+<Tabs>
+  <Tab title="GitHub (Recommended)">
+    **Best for:** Regular users, production environments
+    
+    Install directly from the official repository:
+    
+    ```bash
+    # Add marketplace
+    /plugin marketplace add ursisterbtw/ccprompts
+    
+    # Install latest version
+    /plugin install ccprompts@ursisterbtw
+    ```
+    
+    **Advantages:**
+    - Always up-to-date
+    - Automatic version management
+    - No local setup required
+    - Easy updates via `/plugin update`
+  </Tab>
+  
+  <Tab title="Local Development">
+    **Best for:** Contributors, plugin developers, custom modifications
+    
+    Clone and install from local directory:
+    
+    ```bash
+    # Clone repository
+    git clone https://github.com/ursisterbtw/ccprompts.git
+    cd ccprompts
+    
+    # Install dependencies
+    bun install
+    
+    # Add as local marketplace
+    /plugin marketplace add /path/to/ccprompts
+    
+    # Install local plugin
+    /plugin install ccprompts@ccprompts
+    ```
+    
+    **Advantages:**
+    - Modify commands and agents
+    - Test changes immediately
+    - Contribute to development
+    - Custom validation rules
+  </Tab>
+  
+  <Tab title="Team Repository">
+    **Best for:** Team-wide deployment, consistent tooling
+    
+    Add to project `.claude/settings.json` for automatic team installation:
+    
+    ```json
+    {
+      "pluginMarketplaces": [
+        "ursisterbtw/ccprompts"
+      ],
+      "plugins": [
+        "ccprompts@ursisterbtw"
+      ]
+    }
+    ```
+    
+    Team members who trust the repository will automatically get the plugin installed.
+    
+    **Advantages:**
+    - Consistent team tooling
+    - No manual installation
+    - Centralized updates
+    - Version control for settings
+  </Tab>
+</Tabs>
+
+## Verification
+
+Verify successful installation:
+
+<CodeGroup>
+```bash Check Commands
+# View all available commands
+/help
+
+# Try intelligent project analyzer
+/analyze-project
+
+# Check command availability
+/intelligent-chain "list available commands"
+```
+
+```bash Check Agents
+# View available agents
+/agents
+
+# Test agent interaction
+@rust-expert "What are Rust ownership rules?"
+```
+
+```bash Check Plugin Status
+# List installed plugins
+/plugin list
+
+# Check plugin details
+/plugin info ccprompts
+```
+</CodeGroup>
+
+## What Gets Installed
+
+<CardGroup cols={2}>
+  <Card title="70+ Commands" icon="terminal">
+    All 70+ commands across 12 phases:
+    - Initial Workflow (2)
+    - Project Setup (3)
+    - Development (5)
+    - Security (4)
+    - Testing (2)
+    - Deployment (4)
+    - Collaboration (4)
+    - Utilities (7)
+    - Extras (4)
+    - Agentic (12)
+    - AI-Native (10)
+    - Enterprise (8)
+  </Card>
+  
+  <Card title="10 Specialized Agents" icon="robot">
+    Domain-expert agents:
+    - rust-expert
+    - python-expert
+    - golang-pro
+    - javascript-expert
+    - bash-shell-scripting
+    - fastapi-optimizer
+    - documentation-writer
+    - performance-optimizer
+    - systems-architect
+    - agent-template-wizard
+  </Card>
+  
+  <Card title="Safety System" icon="shield">
+    Dagger-based container isolation:
+    - Pattern detection
+    - Container isolation
+    - Rollback validation
+    - Audit logging
+  </Card>
+  
+  <Card title="Permissions" icon="key">
+    Pre-configured permissions:
+    - Git operations
+    - Package managers (npm, pip, cargo)
+    - File operations (read, write, edit)
+    - Search tools (glob, grep)
+  </Card>
+</CardGroup>
+
+## Configuration
+
+### Default Permissions
+
+The plugin includes pre-configured permissions:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(pip:*)",
+      "Bash(cargo:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)"
+    ]
+  }
+}
+```
+
+<Warning>
+  Dangerous commands like `rm -rf` and `sudo` are denied by default. Use the safety system (`./scripts/safe-run.sh`) for isolated execution.
+</Warning>
+
+### Environment Variables
+
+Optional environment configuration:
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_PROJECT_TYPE": "command-ecosystem",
+    "CLAUDE_CODE_ENABLE_MCP": "1"
+  }
+}
+```
+
+### Custom Settings
+
+Override settings in your project's `.claude/settings.json`:
+
+```json
+{
+  "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+  "plugins": ["ccprompts@ursisterbtw"],
+  "permissions": {
+    "allow": [
+      // Add project-specific permissions
+      "Bash(docker:*)"
+    ]
+  }
+}
+```
+
+## Updating
+
+Keep ccprompts up-to-date:
+
+<Tabs>
+  <Tab title="GitHub Installation">
+    ```bash
+    # Update to latest version
+    /plugin update ccprompts
+    
+    # Or reinstall
+    /plugin uninstall ccprompts
+    /plugin install ccprompts@ursisterbtw
+    ```
+  </Tab>
+  
+  <Tab title="Local Development">
+    ```bash
+    # Pull latest changes
+    cd /path/to/ccprompts
+    git pull origin main
+    
+    # Update dependencies
+    bun install
+    
+    # Reload in Claude Code
+    /plugin reload ccprompts
+    ```
+  </Tab>
+</Tabs>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Commands Not Available After Installation">
+    **Solution:**
+    1. Restart Claude Code completely
+    2. Verify installation: `/plugin list`
+    3. Check marketplace was added: `/plugin marketplace list`
+    4. Reinstall if needed: `/plugin uninstall ccprompts` then `/plugin install ccprompts@ursisterbtw`
+  </Accordion>
+  
+  <Accordion title="Permission Errors">
+    **Solution:**
+    1. Check `.claude/settings.json` permissions
+    2. Trust the repository folder (for team setup)
+    3. Review command's required permissions in documentation
+    4. Add missing permissions to your settings
+  </Accordion>
+  
+  <Accordion title="Marketplace Not Found">
+    **Solution:**
+    1. Verify GitHub repository URL: `ursisterbtw/ccprompts`
+    2. Check network connectivity
+    3. Try removing and re-adding marketplace:
+       ```bash
+       /plugin marketplace remove ursisterbtw/ccprompts
+       /plugin marketplace add ursisterbtw/ccprompts
+       ```
+  </Accordion>
+  
+  <Accordion title="Symlink Issues (Local Development)">
+    **Windows Users:**
+    
+    Use directory junctions instead of symlinks:
+    ```bash
+    mklink /J commands .claude\commands
+    mklink /J agents .claude\agents
+    ```
+    
+    **Alternative:** Copy directories (not recommended for active development):
+    ```bash
+    cp -r .claude/commands commands
+    cp -r .claude/agents agents
+    ```
+  </Accordion>
+  
+  <Accordion title="Version Conflicts">
+    **Solution:**
+    1. Check installed version: `/plugin info ccprompts`
+    2. Uninstall and reinstall specific version:
+       ```bash
+       /plugin uninstall ccprompts
+       /plugin install ccprompts@ursisterbtw
+       ```
+    3. Clear plugin cache if persistent issues
+  </Accordion>
+</AccordionGroup>
+
+## Uninstallation
+
+Remove ccprompts if needed:
+
+```bash
+# Uninstall plugin
+/plugin uninstall ccprompts
+
+# Remove marketplace (optional)
+/plugin marketplace remove ursisterbtw/ccprompts
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Team Setup" icon="users" href="/plugin/team-setup">
+    Configure ccprompts for your entire team
+  </Card>
+  <Card title="Marketplace Usage" icon="store" href="/plugin/marketplace">
+    Learn about plugin marketplace features
+  </Card>
+  <Card title="Command System" icon="terminal" href="/concepts/commands">
+    Explore the 70+ command ecosystem
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get started with essential commands
+  </Card>
+</CardGroup>

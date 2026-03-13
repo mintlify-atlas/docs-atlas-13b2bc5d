@@ -1,0 +1,433 @@
+---
+title: "parallel-agent"
+description: "Execute multiple AI agents in parallel for maximum efficiency"
+---
+
+## Overview
+
+The `parallel-agent` command enables advanced parallel execution of AI agents with sophisticated coordination, load balancing, and result synchronization.
+
+## Usage
+
+```bash
+/parallel-agent [task-type] [--agents N] [--strategy parallel] [--sync-mode]
+```
+
+## Command Examples
+
+### Maximum Parallelization
+
+```bash
+/parallel-agent analyze --agents=10 --max-parallel=10
+# Runs 10 analysis agents simultaneously
+```
+
+### Controlled Parallelism
+
+```bash
+/parallel-agent test --agents=5 --max-parallel=3
+# Runs 5 agents with max 3 concurrent
+```
+
+### Load-Balanced Execution
+
+```bash
+/parallel-agent development --agents=8 --load-balance=dynamic
+# Dynamically balances load across 8 agents
+```
+
+### Batch Processing
+
+```bash
+/parallel-agent migrate --batch-size=100 --agents=5
+# Process 100 items per agent across 5 parallel agents
+```
+
+## Core Concepts
+
+### True Parallelism
+
+**Concurrent Execution**
+```yaml
+parallelism:
+  mode: true_parallel
+  max_concurrent: 10
+  resource_limits:
+    cpu: 80%
+    memory: 16GB
+    network: 1Gbps
+  scheduling: fair_share
+```
+
+**No Blocking**
+- Each agent operates independently
+- No waiting for other agents
+- Maximum resource utilization
+- Optimal throughput
+
+### Load Balancing
+
+**Dynamic Load Balancing**
+```yaml
+load_balancing:
+  strategy: dynamic
+  metrics:
+    - agent_performance
+    - current_load
+    - task_complexity
+    - resource_availability
+  rebalancing:
+    enabled: true
+    interval: 30s
+    threshold: 20%
+```
+
+**Static Load Balancing**
+```yaml
+load_balancing:
+  strategy: static
+  distribution: round_robin
+  weights:
+    agent_1: 1.0
+    agent_2: 1.5
+    agent_3: 2.0
+```
+
+### Synchronization Modes
+
+**Barrier Synchronization**
+```yaml
+synchronization:
+  mode: barrier
+  policy: wait_for_all
+  timeout: 600s
+  on_timeout: partial_results
+```
+
+**Progressive Synchronization**
+```yaml
+synchronization:
+  mode: progressive
+  policy: collect_as_complete
+  partial_results: enabled
+  early_termination: true
+```
+
+**No Synchronization**
+```yaml
+synchronization:
+  mode: none
+  policy: fire_and_forget
+  result_collection: async
+```
+
+## Advanced Features
+
+### Work Stealing
+
+```yaml
+work_stealing:
+  enabled: true
+  threshold: 0.5  # Steal when idle > 50% of average
+  strategy: most_loaded_first
+  steal_amount: 0.5  # Steal 50% of victim's queue
+```
+
+**How It Works**
+```text
+Agent 1: [Task A, Task B, Task C, Task D] (busy)
+Agent 2: [Task E] (less busy)
+Agent 3: [] (idle)
+
+Work Stealing:
+Agent 3 steals from Agent 1:
+Agent 1: [Task A, Task B]
+Agent 2: [Task E]
+Agent 3: [Task C, Task D]
+```
+
+### Task Partitioning
+
+**Automatic Partitioning**
+```typescript
+interface TaskPartitioner {
+  strategy: 'equal' | 'weighted' | 'dynamic';
+  partitionSize?: number;
+  minTasksPerAgent: number;
+  maxTasksPerAgent: number;
+}
+
+const partitioner = {
+  strategy: 'dynamic',
+  minTasksPerAgent: 1,
+  maxTasksPerAgent: 100,
+  rebalance: true
+};
+```
+
+**Manual Partitioning**
+```yaml
+partitions:
+  agent_1:
+    tasks: [1-25]
+    priority: high
+  agent_2:
+    tasks: [26-50]
+    priority: medium
+  agent_3:
+    tasks: [51-75]
+    priority: medium
+  agent_4:
+    tasks: [76-100]
+    priority: low
+```
+
+### Resource Management
+
+**Resource Allocation**
+```yaml
+resource_allocation:
+  per_agent:
+    cpu_cores: 2
+    memory: 2GB
+    gpu_memory: 4GB
+  total_limits:
+    cpu_cores: 16
+    memory: 16GB
+    gpu_memory: 24GB
+  priority:
+    critical_agents: [agent_1, agent_2]
+    normal_agents: [agent_3, agent_4, agent_5]
+```
+
+**Resource Quotas**
+```yaml
+quotas:
+  api_calls:
+    per_agent: 1000/hour
+    total: 5000/hour
+  token_usage:
+    per_agent: 100000/hour
+    total: 500000/hour
+  storage:
+    per_agent: 1GB
+    total: 10GB
+```
+
+## Execution Patterns
+
+### Map-Reduce Pattern
+
+```typescript
+// Map phase - parallel execution
+const mapResults = await parallelMap(
+  items,
+  async (item, agent) => agent.process(item),
+  { agents: 5, maxParallel: 5 }
+);
+
+// Reduce phase - aggregate results
+const finalResult = reduce(mapResults, (acc, result) => {
+  return merge(acc, result);
+});
+```
+
+### Fork-Join Pattern
+
+```yaml
+fork_join:
+  fork:
+    agents: [agent_1, agent_2, agent_3]
+    tasks:
+      agent_1: analyze_security
+      agent_2: analyze_performance
+      agent_3: analyze_quality
+  
+  join:
+    wait_for: all
+    merge_strategy: intelligent
+    conflict_resolution: highest_confidence
+```
+
+### Pipeline Parallel Pattern
+
+```yaml
+pipeline:
+  stage_1:
+    parallel: [reader_1, reader_2, reader_3]
+    output: queue_1
+  stage_2:
+    parallel: [processor_1, processor_2]
+    input: queue_1
+    output: queue_2
+  stage_3:
+    parallel: [writer_1]
+    input: queue_2
+```
+
+## Performance Optimization
+
+### Batch Processing
+
+```typescript
+const batchConfig = {
+  batchSize: 100,
+  maxBatches: 10,
+  parallelBatches: 3,
+  processingStrategy: 'pipeline'
+};
+
+const results = await processBatches(items, agents, batchConfig);
+```
+
+### Caching Strategy
+
+```yaml
+caching:
+  shared_cache:
+    enabled: true
+    size: 1GB
+    eviction: lru
+    ttl: 3600s
+  per_agent_cache:
+    enabled: true
+    size: 256MB
+    local_only: true
+  cache_coordination:
+    synchronize: true
+    interval: 60s
+```
+
+### Connection Pooling
+
+```yaml
+connection_pooling:
+  database:
+    pool_size: 20
+    per_agent: 4
+    max_idle: 300s
+  api:
+    pool_size: 50
+    per_agent: 10
+    keep_alive: true
+```
+
+## Monitoring and Metrics
+
+### Real-Time Dashboard
+
+```text
+Parallel Agent Execution Dashboard
+───────────────────────────────────
+
+Active Agents: 8/8
+Total Tasks: 1000
+Completed: 734 (73.4%)
+In Progress: 266
+
+Agent Status:
+Agent 1: [████████░░] 87/100 ▶ Working
+Agent 2: [█████████░] 92/100 ▶ Working
+Agent 3: [███████░░░] 71/100 ▶ Working
+Agent 4: [████████░░] 83/100 ▶ Working
+Agent 5: [██████████] 100/100 ✓ Complete
+Agent 6: [██████████] 100/100 ✓ Complete
+Agent 7: [█████████░] 95/100 ▶ Working
+Agent 8: [██████░░░░] 64/100 ▶ Working
+
+Throughput: 45.2 tasks/minute
+Avg Response Time: 1.3s
+Success Rate: 98.7%
+ETA: 5m 42s
+```
+
+### Performance Metrics
+
+```yaml
+performance:
+  parallelization_efficiency:
+    theoretical_speedup: 8.0x
+    actual_speedup: 7.2x
+    efficiency: 90%
+  
+  resource_utilization:
+    cpu: 85%
+    memory: 72%
+    network: 45%
+  
+  bottlenecks:
+    - type: network_latency
+      impact: 5%
+      recommendation: increase_buffer_size
+```
+
+## Error Handling
+
+### Fault Tolerance
+
+```yaml
+fault_tolerance:
+  agent_failure:
+    action: redistribute_tasks
+    max_retries: 3
+    backoff: exponential
+  
+  task_failure:
+    action: retry_with_different_agent
+    max_retries: 3
+    fallback: manual_review
+  
+  partial_failure:
+    action: continue_with_partial
+    min_success_rate: 80%
+    report: detailed
+```
+
+### Recovery Strategies
+
+```yaml
+recovery:
+  checkpoint:
+    enabled: true
+    interval: 300s
+    storage: persistent
+  
+  restart:
+    strategy: from_last_checkpoint
+    preserve_state: true
+    cleanup_failed: true
+  
+  graceful_shutdown:
+    timeout: 60s
+    save_state: true
+    notify: true
+```
+
+## Best Practices
+
+### Optimal Parallelism
+
+1. **Measure Overhead**: Profile parallel vs sequential
+2. **Scale Appropriately**: Don't over-parallelize
+3. **Consider Resources**: Match agents to available resources
+4. **Monitor Efficiency**: Track parallelization efficiency
+
+### Task Distribution
+
+1. **Balance Load**: Distribute work evenly
+2. **Group Similar Tasks**: Improve cache efficiency
+3. **Minimize Dependencies**: Reduce synchronization
+4. **Optimize Partitioning**: Use appropriate partition sizes
+
+### Resource Management
+
+1. **Set Limits**: Prevent resource exhaustion
+2. **Monitor Usage**: Track per-agent resource usage
+3. **Implement Quotas**: Enforce fair resource sharing
+4. **Plan Capacity**: Ensure sufficient resources
+
+## Related Commands
+
+- [agent-compose](/commands/09-agentic-capabilities/agent-compose) - Parallel agent composition
+- [agent-chain](/commands/09-agentic-capabilities/agent-chain) - Sequential agent chains
+- [workflow-orchestrate](/commands/09-agentic-capabilities/workflow-orchestrate) - Hybrid workflows

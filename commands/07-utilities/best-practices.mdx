@@ -1,0 +1,245 @@
+---
+title: "best-practices"
+description: "Comprehensive best practices analysis and enforcement for development workflows"
+---
+
+Provides comprehensive best practices analysis, recommendations, and enforcement across multiple domains with automated detection and remediation.
+
+## Usage
+
+```bash
+/best-practices [domain] [technology] [scope]
+```
+
+## Parameters
+
+- **domain**: security, performance, testing, architecture, documentation, git, accessibility, maintainability
+- **technology**: javascript, typescript, python, react, vue, angular, node, django, flask, fastapi, go, rust, java, kotlin, swift, csharp, php, ruby
+- **scope**: project, team, organization, industry
+
+## Key Features
+
+### Multi-Domain Expertise
+
+Comprehensive best practices across all major development domains:
+
+**Security Domain**
+- Defense in depth implementation
+- Principle of least privilege
+- Secure by default configuration
+- Input validation and sanitization
+- Authentication and authorization patterns
+- Cryptography and secrets management
+
+**Performance Domain**
+- Frontend optimization (Core Web Vitals)
+- Backend efficiency (response time, throughput)
+- Infrastructure performance (resource utilization)
+- Database query optimization
+- Caching strategies
+- Bundle and asset optimization
+
+**Testing Domain**
+- Test pyramid implementation (70% unit, 20% integration, 10% E2E)
+- Test-driven development practices
+- Code coverage strategies
+- Mutation testing for test quality
+- Integration testing patterns
+- End-to-end testing automation
+
+**Architecture Domain**
+- Clean architecture principles
+- Separation of concerns
+- Dependency inversion
+- Single responsibility principle
+- Design pattern implementation
+- API design consistency
+
+### Technology-Specific Patterns
+
+Provides language and framework-specific best practices:
+
+**JavaScript/TypeScript**
+- Input validation with Zod
+- Secure API client configuration
+- React performance optimization (useMemo, useCallback, lazy loading)
+- Type safety and null checking
+- Modern async/await patterns
+
+**Python**
+- Input validation with Pydantic/dataclasses
+- Secure database operations with SQLAlchemy
+- Async performance patterns (asyncio, aiohttp)
+- Type hints and mypy validation
+- Context managers and resource handling
+
+**Go**
+- Error handling patterns
+- Goroutine and channel best practices
+- Interface design principles
+- Context usage for cancellation
+- Standard library utilization
+
+**React**
+- Component optimization (memo, useMemo, useCallback)
+- Code splitting and lazy loading
+- Virtualization for large lists
+- State management patterns
+- Performance profiling
+
+## Automated Detection
+
+### Static Analysis Configuration
+
+**ESLint Rules** (JavaScript/TypeScript)
+- Security rules (detect-object-injection, detect-unsafe-regex)
+- Performance rules (react-hooks/exhaustive-deps)
+- Maintainability rules (max-complexity, explicit-return-types)
+- Testing rules (expect-expect, no-disabled-tests)
+
+**Pre-commit Hooks**
+- Merge conflict detection
+- YAML/JSON validation
+- Code formatting (Black, Prettier)
+- Linting (flake8, ESLint)
+- Import sorting (isort)
+
+### Quality Gates
+
+**SonarQube Integration**
+- Security rating (no critical vulnerabilities)
+- Reliability rating (code smell detection)
+- Maintainability rating (technical debt)
+- Test coverage (minimum 80%)
+- Code duplication (maximum 3%)
+
+**CI/CD Gates**
+- Build success requirement
+- Test pass requirement
+- Coverage threshold enforcement
+- Security scan requirement
+- Performance regression check
+
+## Team Adoption Strategy
+
+### Educational Framework
+
+**Documentation Templates**
+- Overview and importance
+- Business and technical benefits
+- Implementation guide (quick start and advanced)
+- Common pitfalls to avoid
+- Verification and validation steps
+
+**Training Programs**
+- Monthly tech talks (30 minutes)
+- Quarterly workshops (full day)
+- Code review guidelines
+- Pair programming sessions
+
+### Gradual Adoption
+
+**Foundation Phase** (2 weeks)
+- Basic tooling setup (linters, formatters)
+- Code review guidelines establishment
+- Team standards documentation
+
+**Core Practices Phase** (4 weeks)
+- Security scanning in CI/CD
+- Testing standards and coverage
+- Automated quality gates
+
+**Advanced Practices Phase** (6 weeks)
+- Performance monitoring and budgets
+- Advanced architectural patterns
+- Cross-team consistency standards
+
+## Measurement and Improvement
+
+### Engineering Excellence Metrics
+
+**Quality Metrics**
+- Bug escape rate (production vs total)
+- Code review coverage percentage
+- Test coverage percentage
+- Technical debt ratio
+
+**Security Metrics**
+- Vulnerability detection time
+- Vulnerability resolution time
+- Security scan compliance rate
+
+**Performance Metrics**
+- Deployment frequency
+- Lead time for changes
+- Mean time to recovery
+- Change failure rate
+
+**Team Metrics**
+- Code review turnaround time
+- Knowledge sharing score
+- Team satisfaction rating
+
+### Continuous Improvement Process
+
+**Monthly Review**
+- Metrics analysis and trends
+- Team feedback collection
+- Practice effectiveness assessment
+- Industry trend analysis
+- Practice updates and refinements
+
+**Quarterly Deep Dive**
+- Cross-team consistency review
+- Tool chain optimization
+- Training needs assessment
+
+**Annual Strategy Review**
+- Industry benchmark comparison
+- Compliance and risk assessment
+- Technology strategy alignment
+
+## Compliance Integration
+
+### Industry Standards
+
+**ISO 27001** (Security)
+- Security in development processes
+- System change control procedures
+- Technical review of applications
+
+**NIST Cybersecurity Framework**
+- Identify: Asset management, risk assessment
+- Protect: Access control, data security
+- Detect: Continuous monitoring
+- Respond: Incident response
+- Recover: Recovery planning
+
+**OWASP ASVS** (Application Security)
+- Level 1: Basic security verification
+- Level 2: Standard security verification
+- Level 3: Advanced security verification
+
+## Implementation Support
+
+### Current State Assessment
+
+1. Codebase analysis (quality, architecture, testing)
+2. Process evaluation (workflow, documentation, collaboration)
+3. Compliance assessment (standards, regulations, policies)
+
+### Action Plan Generation
+
+1. Executive summary with key findings
+2. Detailed action plan by domain and priority
+3. Implementation roadmap with milestones
+4. Monitoring and governance framework
+5. Technology-specific playbooks
+
+## Related Commands
+
+- `/code-review` - Apply best practices in reviews
+- `/audit-security` - Security best practices
+- `/optimize` - Performance best practices
+- `/test` - Testing best practices
+- `/document` - Documentation standards

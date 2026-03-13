@@ -1,0 +1,274 @@
+---
+title: "/compliance-report"
+description: "Generate comprehensive compliance reports for regulatory frameworks"
+icon: "shield-check"
+---
+
+## Overview
+
+The `/compliance-report` command automates enterprise compliance reporting and auditing for regulatory frameworks like SOC2, GDPR, HIPAA, and PCI-DSS.
+
+<Note>
+This command provides fully-automated compliance monitoring and reporting capabilities for enterprise-scale regulatory compliance.
+</Note>
+
+## Command Structure
+
+```bash
+/compliance-report [compliance-type] [framework] [automation-level] [parameters]
+```
+
+### Parameters
+
+<ParamField path="compliance-type" type="string" required>
+  Type of compliance reporting
+  - `regulatory` - Regulatory compliance frameworks
+  - `internal` - Internal compliance policies
+  - `industry` - Industry-specific standards
+  - `security` - Security compliance
+  - `privacy` - Privacy and data protection
+  - `financial` - Financial compliance
+</ParamField>
+
+<ParamField path="framework" type="string" required>
+  Target compliance framework
+  - `soc2` - SOC 2 Type I/II
+  - `gdpr` - General Data Protection Regulation
+  - `hipaa` - Health Insurance Portability and Accountability Act
+  - `pci-dss` - Payment Card Industry Data Security Standard
+  - `iso27001` - ISO/IEC 27001
+  - `sox` - Sarbanes-Oxley Act
+  - `custom` - Custom compliance framework
+</ParamField>
+
+<ParamField path="automation-level" type="string" default="semi-automated">
+  Level of compliance automation
+  - `manual` - Manual compliance processes
+  - `semi-automated` - Partially automated
+  - `fully-automated` - Fully automated compliance
+  - `ai-enhanced` - AI-powered compliance automation
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash SOC 2 Compliance
+/compliance-report regulatory soc2 fully-automated --continuous-monitoring
+```
+
+```bash GDPR Privacy
+/compliance-report privacy gdpr ai-enhanced --data-mapping
+```
+
+```bash ISO 27001 Security
+/compliance-report security iso27001 semi-automated --risk-assessment
+```
+
+```bash SOX Financial
+/compliance-report financial sox fully-automated --controls-testing
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Automated Monitoring" icon="radar">
+    Continuous compliance monitoring with real-time violation detection and automated alerts
+  </Card>
+  <Card title="Evidence Collection" icon="folder-open">
+    Automated evidence collection, organization, and audit trail management
+  </Card>
+  <Card title="Control Testing" icon="flask">
+    Automated control effectiveness testing and validation with report generation
+  </Card>
+  <Card title="Audit Management" icon="clipboard-check">
+    Complete audit planning, coordination, and documentation management
+  </Card>
+</CardGroup>
+
+## Compliance Framework Implementation
+
+### Requirements Analysis
+
+<Steps>
+  <Step title="Identify Regulatory Frameworks">
+    Map relevant regulatory requirements to organizational processes and systems
+  </Step>
+  <Step title="Assess Compliance Obligations">
+    Analyze compliance deadlines, obligations, and regulatory changes
+  </Step>
+  <Step title="Gap Analysis">
+    Identify compliance gaps, deficiencies, and prioritize remediation efforts
+  </Step>
+  <Step title="Design Architecture">
+    Create comprehensive compliance architecture and governance structure
+  </Step>
+</Steps>
+
+### Automated Compliance Monitoring
+
+```typescript
+// Monitor compliance controls continuously
+- Real-time compliance violation detection
+- Automated compliance status reporting
+- Compliance alerts and notifications
+- Control effectiveness testing
+```
+
+<Accordion title="Evidence Collection and Management">
+  - Automated evidence collection from systems
+  - Evidence organization and cataloging
+  - Retention and archival policies
+  - Evidence integrity and authenticity verification
+</Accordion>
+
+## Regulatory Framework Support
+
+<Tabs>
+  <Tab title="SOC 2">
+    ### SOC 2 Compliance Automation
+    
+    - Security, availability, and confidentiality controls
+    - Processing integrity and privacy monitoring
+    - SOC 2 report generation and attestations
+    - Audit preparation and execution management
+    
+    <Warning>
+    SOC 2 audits require comprehensive evidence collection over a 3-12 month period.
+    </Warning>
+  </Tab>
+  
+  <Tab title="GDPR">
+    ### GDPR Privacy Compliance
+    
+    - Automated data mapping and inventory
+    - Consent management and tracking
+    - Data subject rights fulfillment
+    - Data processing and transfer compliance
+    
+    <Info>
+    GDPR requires documented legal basis for all personal data processing activities.
+    </Info>
+  </Tab>
+  
+  <Tab title="HIPAA">
+    ### HIPAA Healthcare Compliance
+    
+    - PHI protection and access controls
+    - Administrative, physical, and technical safeguards
+    - Breach detection and notification
+    - Business associate compliance management
+  </Tab>
+  
+  <Tab title="PCI DSS">
+    ### PCI DSS Payment Security
+    
+    - Cardholder data protection monitoring
+    - Secure payment processing controls
+    - Vulnerability scanning and testing
+    - Assessment and validation management
+  </Tab>
+</Tabs>
+
+## AI-Enhanced Compliance Features
+
+<CardGroup cols={2}>
+  <Card title="Predictive Analytics" icon="chart-line">
+    AI-powered compliance risk prediction and forecasting
+  </Card>
+  <Card title="Anomaly Detection" icon="magnifying-glass">
+    Machine learning for automated compliance anomaly identification
+  </Card>
+  <Card title="Intelligent Recommendations" icon="lightbulb">
+    AI-generated compliance improvement suggestions and remediation plans
+  </Card>
+  <Card title="NLP Document Analysis" icon="file-magnifying-glass">
+    Natural language processing for automated document and policy analysis
+  </Card>
+</CardGroup>
+
+## Report Output
+
+The compliance report includes:
+
+<AccordionGroup>
+  <Accordion title="Compliance Status Overview">
+    - Overall compliance posture and rating
+    - Fully compliant, partially compliant, and non-compliant requirements
+    - Compliance framework coverage and maturity
+    - Active frameworks and requirements tracked
+  </Accordion>
+  
+  <Accordion title="Control Effectiveness">
+    - Control coverage percentage
+    - Controls tested and validated
+    - Control effectiveness ratings
+    - Remediation rates and timelines
+  </Accordion>
+  
+  <Accordion title="Audit and Assessment">
+    - Audit readiness status
+    - Internal and external audits completed
+    - Audit findings by severity
+    - Evidence collection and documentation coverage
+  </Accordion>
+  
+  <Accordion title="Risk Management">
+    - Identified compliance risks
+    - Risk mitigation status
+    - Third-party vendor risks
+    - Compliance incidents managed
+  </Accordion>
+</AccordionGroup>
+
+## Best Practices
+
+<Check>**Continuous Monitoring** - Implement continuous compliance monitoring rather than point-in-time assessments</Check>
+<Check>**Automated Evidence** - Automate evidence collection to ensure completeness and reduce manual effort</Check>
+<Check>**Regular Testing** - Conduct regular control testing and validation throughout the year</Check>
+<Check>**Proactive Remediation** - Address compliance gaps and findings promptly with documented action plans</Check>
+
+## Integration Capabilities
+
+```mermaid
+graph LR
+    A[Compliance Report] */} B[GRC Platforms]
+    A */} C[Audit Tools]
+    A */} D[Security Systems]
+    A */} E[Documentation]
+    B */} F[Risk Management]
+    C */} G[Evidence Repository]
+    D */} H[SIEM/Monitoring]
+    E */} I[Knowledge Base]
+```
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/governance" icon="gavel" href="/commands/11-enterprise-scale/governance">
+    Enterprise governance and policy enforcement
+  </Card>
+  <Card title="/policy-enforce" icon="shield" href="/commands/11-enterprise-scale/policy-enforce">
+    Automated policy enforcement and validation
+  </Card>
+</CardGroup>
+
+## Performance Metrics
+
+<ResponseField name="Compliance Score" type="percentage">
+  Overall compliance rating across all frameworks
+</ResponseField>
+
+<ResponseField name="Time to Remediation" type="days">
+  Average time to fix compliance issues
+</ResponseField>
+
+<ResponseField name="Automation Rate" type="percentage">
+  Percentage of compliance processes automated
+</ResponseField>
+
+<ResponseField name="Audit Readiness" type="rating">
+  Audit preparation status: excellent, good, fair, or poor
+</ResponseField>

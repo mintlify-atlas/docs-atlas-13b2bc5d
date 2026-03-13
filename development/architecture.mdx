@@ -1,0 +1,634 @@
+---
+title: Project Architecture
+description: Deep dive into ccprompts architecture, organization, and design patterns
+---
+
+## Overview
+
+ccprompts is architected as a comprehensive Claude Code plugin ecosystem featuring 70+ slash commands, 10 specialized agents, a multi-dimensional validation system, and Dagger-based safety infrastructure.
+
+## High-Level Architecture
+
+```
+ccprompts/
+├── .claude/                      # Claude Code integration
+│   ├── commands/                # 70+ slash commands (12 phases)
+│   ├── agents/                  # 10 specialized AI agents
+│   ├── settings.json            # Permissions and environment
+│   └── README.md                # Plugin documentation
+├── .claude-plugin/              # Plugin marketplace
+│   └── plugin.json              # Manifest and metadata
+├── scripts/                     # Validation and safety
+│   ├── validate-commands.js     # Main validator
+│   ├── safety-validator.js      # Dagger safety system
+│   ├── validate-plugin.js       # Plugin validation
+│   ├── config/                  # Configuration
+│   └── validators/              # Modular validators
+├── tests/                       # Jest test suite
+├── templates/                   # Agent templates
+└── src/                         # Dagger modules (TypeScript)
+```
+
+## Command Organization
+
+### 12-Phase Structure
+
+Commands are organized into development lifecycle phases:
+
+#### Phase 00: Initial Workflow (2 commands)
+
+**Purpose:** Project analysis and intelligent workflow chaining
+
+**Commands:**
+- `/analyze-project` - Auto-detect project type, stack, and suggest workflows
+- `/intelligent-chain` - Chain multiple commands intelligently based on context
+
+**Key features:**
+- Auto-detection of project characteristics
+- Technology stack identification
+- Maturity assessment
+- Personalized recommendations
+
+#### Phase 01: Project Setup (3 commands)
+
+**Purpose:** Documentation, learning, and MCP integration
+
+**Commands:**
+- `/document` - Generate comprehensive project documentation
+- `/learn` - Learn codebase patterns and architecture
+- `/mcp` - Configure Model Context Protocol servers
+
+**Key features:**
+- API documentation generation
+- Architecture diagram creation
+- MCP server discovery and setup
+
+#### Phase 02: Development (5 commands)
+
+**Purpose:** Core development workflows
+
+**Commands:**
+- `/backup` - Create incremental backups
+- `/debug-session` - Interactive debugging workflows
+- `/migrate` - Database and framework migrations
+- `/optimize` - Performance optimization
+- `/refactor` - Code refactoring with safety
+
+**Key features:**
+- Safe file operations
+- Performance profiling
+- Code quality improvements
+- Automated testing after changes
+
+#### Phase 03: Security (4 commands)
+
+**Purpose:** Security auditing and compliance
+
+**Commands:**
+- `/audit-security` - Comprehensive security audit
+- `/comply` - Compliance checking (GDPR, SOC2, etc.)
+- `/harden` - Security hardening
+- `/incident-response` - Security incident handling
+
+**Key features:**
+- Vulnerability scanning
+- Secret detection
+- Compliance validation
+- Incident response playbooks
+
+#### Phase 04: Testing (2 commands)
+
+**Purpose:** Testing and troubleshooting
+
+**Commands:**
+- `/test` - Comprehensive testing workflows
+- `/troubleshoot` - Systematic troubleshooting
+
+**Key features:**
+- Unit, integration, E2E testing
+- Coverage reporting
+- Performance benchmarking
+- Root cause analysis
+
+#### Phase 05: Deployment (4 commands)
+
+**Purpose:** CI/CD and deployment automation
+
+**Commands:**
+- `/setup-ci` - Configure CI/CD pipelines
+- `/pre-commit` - Pre-commit hook setup
+- `/git` - Advanced Git workflows
+- `/deploy` - Production deployment
+
+**Key features:**
+- GitHub Actions, GitLab CI, Jenkins support
+- Automated testing in pipelines
+- Blue-green deployments
+- Rollback mechanisms
+
+#### Phase 06: Collaboration (4 commands)
+
+**Purpose:** Team workflows and code review
+
+**Commands:**
+- `/code-review` - Automated code review
+- `/daily-standup` - Generate standup summaries
+- `/monitor` - System monitoring setup
+- `/tech-debt` - Technical debt tracking
+
+**Key features:**
+- Pull request analysis
+- Team metrics
+- Monitoring dashboards
+- Debt prioritization
+
+#### Phase 07: Utilities (7 commands)
+
+**Purpose:** Development utilities and best practices
+
+**Commands:**
+- `/best-practices` - Language-specific best practices
+- `/knowledge-base` - Build project knowledge base
+- `/quick-fix` - Common issue quick fixes
+- `/release-notes` - Generate release notes
+- `/smart-suggest` - Context-aware suggestions
+- `/sprint-planning` - Sprint planning assistance
+- `/validate-environment` - Environment validation
+
+**Key features:**
+- Automated release notes from commits
+- Environment dependency checking
+- Best practice recommendations
+
+#### Phase 08: Extras (4 commands)
+
+**Purpose:** Health checks and modernization
+
+**Commands:**
+- `/health-check` - System health monitoring
+- `/modernize` - Modernize legacy code
+- `/new-feature` - Feature development workflow
+- `/workflow-builder` - Custom workflow creation
+
+**Key features:**
+- Legacy code modernization
+- Feature flag integration
+- Custom workflow templates
+
+#### Phase 09: Agentic Capabilities (12 commands)
+
+**Purpose:** MCP integration and agent orchestration
+
+**Commands:**
+- `/agent-communicate` - Inter-agent communication
+- `/agent-learn` - Agent learning from feedback
+- `/agent-monitor` - Agent performance monitoring
+- `/agent-orchestrate` - Multi-agent workflows
+- `/agent-specialize` - Create specialized agents
+- `/context-manager` - Manage conversation context
+- `/context-persist` - Persist context across sessions
+- `/mcp-configure` - MCP server configuration
+- `/mcp-discover` - Discover available MCP servers
+- `/mcp-extend` - Extend MCP capabilities
+- `/workflow-automate` - Automate complex workflows
+- `/workflow-visual` - Visualize workflows
+
+**Key features:**
+- Multi-agent orchestration
+- MCP server marketplace
+- Workflow automation
+- Context persistence
+
+#### Phase 10: AI-Native Development (10 commands)
+
+**Purpose:** AI-powered development tools
+
+**Commands:**
+- `/ai-debug` - AI-assisted debugging
+- `/ai-mentor` - AI coding mentor
+- `/ai-pair-program` - AI pair programming
+- `/code-explain` - Code explanation
+- `/code-generate` - Code generation
+- `/pattern-detect` - Design pattern detection
+- `/predictive-dev` - Predictive development assistance
+- `/refactor-semantic` - Semantic refactoring
+- `/semantic-understand` - Deep code understanding
+- `/test-intelligent` - Intelligent test generation
+
+**Key features:**
+- AI-powered code analysis
+- Predictive suggestions
+- Semantic understanding
+- Intelligent test creation
+
+#### Phase 11: Enterprise Scale (8 commands)
+
+**Purpose:** Enterprise governance and multi-repo management
+
+**Commands:**
+- `/analytics-advanced` - Advanced analytics
+- `/compliance-enterprise` - Enterprise compliance
+- `/governance` - Governance policies
+- `/knowledge-org` - Organization knowledge management
+- `/multi-repo` - Multi-repository operations
+- `/resource-manage` - Resource allocation
+- `/scale-optimize` - Scalability optimization
+- `/team-coordinate` - Team coordination
+
+**Key features:**
+- Cross-repo operations
+- Enterprise governance
+- Resource optimization
+- Team coordination tools
+
+## Specialized Agents
+
+### Agent System Architecture
+
+Agents are domain-specific subagents with specialized capabilities:
+
+```
+.claude/agents/
+├── rust-expert.md              # Rust programming expert
+├── python-pro.md               # Python development expert
+├── golang-pro.md               # Go programming expert
+├── javascript-expert.md        # JavaScript/TypeScript expert
+├── bash-shell-scripting.md     # Shell scripting expert
+├── fastapi-optimizer.md        # FastAPI optimization expert
+├── documentation-writer.md     # Technical writing expert
+├── performance-optimizer.md    # Performance analysis expert
+├── systems-architect.md        # Architecture design expert
+└── agent-template-wizard.md    # Agent creation wizard
+```
+
+### Agent Structure
+
+Each agent follows a 7-step methodology:
+
+1. **Analysis** - Understand context and requirements
+2. **Identification** - Identify patterns and issues
+3. **Action** - Apply domain-specific techniques
+4. **Implementation** - Implement solutions
+5. **Consideration** - Evaluate trade-offs
+6. **Validation** - Verify correctness
+7. **Measurement** - Measure impact
+
+### Agent Color Coding
+
+- **Blue** - Development agents (Rust, Python, Go, JavaScript)
+- **Green** - Operations agents (Bash, Performance)
+- **Yellow** - Data/AI agents
+- **Purple** - Creative agents (Documentation)
+- **Orange** - Business agents
+- **Red** - Specialized agents (Systems Architecture)
+
+## Validation System
+
+### Multi-Dimensional Validation
+
+The validation system evaluates commands across four dimensions:
+
+```
+validate-commands.js
+├── Structural Validation (95%+ target)
+│   ├── Markdown format
+│   ├── Required sections
+│   ├── Heading hierarchy
+│   └── Code block formatting
+├── Security Validation
+│   ├── Secret detection
+│   ├── Dangerous patterns
+│   ├── Vulnerability scanning
+│   └── Safety compliance
+├── Quality Validation (0-100 score)
+│   ├── Educational value
+│   ├── Example completeness
+│   ├── Clarity scoring
+│   └── Cross-reference quality
+└── Performance Validation
+    ├── Discovery speed (\<100ms)
+    └── Validation speed (\<2s)
+```
+
+### Validator Modules
+
+```
+scripts/validators/
+├── index.js                    # Validator registry
+├── main-validator.js           # Orchestration
+├── structure-validator.js      # Markdown structure
+├── security-validator.js       # Security patterns
+├── quality-scorer.js           # Quality metrics
+└── file-utils.js               # File operations
+```
+
+### Validation Flow
+
+```
+1. Discovery Phase
+   └── Find all .md files in .claude/commands/
+   └── Verify expected count (70 commands)
+
+2. Structural Validation
+   └── Parse markdown with frontmatter support
+   └── Validate required sections
+   └── Check heading hierarchy
+
+3. Security Validation
+   └── Extract code blocks
+   └── Match against safety patterns
+   └── Report dangerous operations
+
+4. Quality Scoring
+   └── Evaluate description completeness
+   └── Count examples
+   └── Assess educational value
+   └── Calculate 0-100 score
+
+5. Performance Measurement
+   └── Track discovery time
+   └── Track validation time
+   └── Report metrics
+
+6. Report Generation
+   └── Summary statistics
+   └── Error/warning details
+   └── Quality scores
+```
+
+## Safety System
+
+### 3-Layer Safety Architecture
+
+#### Layer 1: Pattern Detection
+
+```javascript
+// scripts/config/safety-patterns.js
+module.exports = {
+  CRITICAL_PATTERNS: [
+    { pattern: /rm\s+-rf\s+[\/\$]/gi, severity: 'critical' }
+  ],
+  HIGH_RISK_PATTERNS: [
+    { pattern: /sudo\s+/gi, severity: 'high' }
+  ],
+  MEDIUM_RISK_PATTERNS: [
+    { pattern: /chmod\s+/gi, severity: 'medium' }
+  ]
+};
+```
+
+#### Layer 2: Container Isolation
+
+```typescript
+// Dagger-based isolation
+container
+  .from('ubuntu:22.04')
+  .withMountedDirectory('/project', source, { readonly: true })
+  .withCPU(2)
+  .withMemory(4096)
+  .withNetworkRestrictions()
+  .withExec(['command'])
+  .stdout();
+```
+
+#### Layer 3: Rollback Validation
+
+```bash
+# scripts/safe-run.sh
+1. Capture initial state
+2. Execute in container
+3. Verify safety
+4. Apply changes or rollback
+5. Cleanup
+```
+
+### Safety Validator Flow
+
+```
+safety-validator.js
+├── 1. Check Dagger availability
+├── 2. Extract code blocks from commands
+├── 3. Analyze dangerous patterns
+├── 4. Classify safety level (safe/caution/dangerous)
+├── 5. Execute dangerous commands in containers
+├── 6. Validate execution safety
+└── 7. Generate audit logs
+```
+
+### Safety Metrics
+
+- **517+ test cases** across safety patterns
+- **65.7% pass rate** for safety validation
+- **Automatic detection** of dangerous operations
+- **Container isolation** for 100% of dangerous commands
+
+## Plugin System
+
+### Plugin Manifest Architecture
+
+```json
+{
+  "name": "ccprompts",
+  "version": "0.2.0",
+  "description": "70+ commands with safety system",
+  "author": {
+    "name": "Claude Code Community",
+    "url": "https://github.com/ursisterbtw/ccprompts"
+  },
+  "agents": [
+    "./.claude/agents/rust-expert.md",
+    "./.claude/agents/python-pro.md"
+  ]
+}
+```
+
+### Installation Flow
+
+```
+1. User adds to settings.json:
+   {
+     "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+     "plugins": ["ccprompts@ursisterbtw"]
+   }
+
+2. Claude Code discovers plugin
+3. Validates plugin.json
+4. Loads commands from .claude/commands/
+5. Loads agents from .claude/agents/
+6. Applies permissions from settings.json
+7. Makes commands available via /command-name
+```
+
+### Permissions Model
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "git", "npm", "pip", "cargo",
+      "file:read", "file:write",
+      "network:fetch"
+    ],
+    "deny": [
+      "rm -rf /",
+      "sudo rm",
+      "curl | bash"
+    ]
+  }
+}
+```
+
+## Technology Stack
+
+### Core Technologies
+
+- **Node.js 18-22** - JavaScript runtime
+- **Bun 1.1.34** - Package manager and test runner
+- **TypeScript** - Type-safe Dagger modules
+- **Jest 29.7.0** - Testing framework
+- **Dagger 0.18.16+** - Container orchestration
+
+### Development Tools
+
+- **markdownlint** - Markdown linting
+- **markdown-link-check** - Link validation
+- **EditorConfig** - Consistent formatting
+- **GitHub Actions** - CI/CD
+
+### Dependencies
+
+```json
+{
+  "dependencies": {
+    "@dagger.io/dagger": "^0.18.16"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "markdownlint": "0.38.0",
+    "markdownlint-cli": "0.45.0",
+    "markdown-link-check": "3.13.7"
+  }
+}
+```
+
+## File Structure Details
+
+### Command Files
+
+```markdown
+# .claude/commands/02-development/optimize.md
+
+# Optimize Command
+
+Short description.
+
+## Usage
+...
+
+## Description
+...
+
+## Safety Considerations
+...
+
+## Related Commands
+...
+```
+
+### Agent Files
+
+```markdown
+# .claude/agents/rust-expert.md
+
+---
+name: rust-expert
+description: Rust programming expert
+color: blue
+---
+
+You are an elite Rust expert...
+
+1. **Analysis**: ...
+2. **Identification**: ...
+...
+```
+
+### Configuration Files
+
+- **package.json** - Dependencies and scripts
+- **tsconfig.json** - TypeScript configuration
+- **.editorconfig** - Editor settings
+- **.markdownlint.json** - Markdown rules
+- **jest.config.js** - Jest configuration
+
+## Design Patterns
+
+### Command Pattern
+
+Each command encapsulates a complete workflow:
+- Self-contained functionality
+- Clear input/output
+- Safety validation
+- Related command links
+
+### Template Pattern
+
+Agents use standardized templates:
+- Consistent structure
+- 7-step methodology
+- Placeholder replacement
+- Color-coded categorization
+
+### Strategy Pattern
+
+Validators use pluggable strategies:
+- Modular validation components
+- Dimension-specific validators
+- Composable validation pipeline
+
+### Observer Pattern
+
+Validation reports events:
+- Progress updates
+- Error notifications
+- Quality scores
+- Performance metrics
+
+## Performance Characteristics
+
+### Current Metrics
+
+- **Discovery**: 3ms (target: \<100ms)
+- **Validation**: 28ms (target: \<2s)
+- **Full test suite**: ~10s
+- **Command count**: 70 (validated)
+
+### Optimization Strategies
+
+1. **Lazy loading** - Load validators on demand
+2. **Caching** - Cache parsed markdown
+3. **Parallel processing** - Validate commands in parallel
+4. **Early exit** - Skip validation on first critical error
+
+## Scalability
+
+### Current Capacity
+
+- **Commands**: 70 (tested up to 100)
+- **Agents**: 10 (no practical limit)
+- **Validators**: 6 modular validators
+- **Safety patterns**: 50+ patterns
+
+### Growth Paths
+
+1. **More commands** - Add to existing phases
+2. **New phases** - Create phase 12, 13, etc.
+3. **More agents** - Use template wizard
+4. **Extended validation** - Add custom validators
+
+## Next Steps
+
+- Explore [Command Structure](/development/command-structure)
+- Learn [Validation System](/development/validation-system)
+- Review [Plugin System](/development/plugin-system)
+- Understand [Testing Guide](/development/testing)

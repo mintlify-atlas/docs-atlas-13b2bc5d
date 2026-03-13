@@ -1,0 +1,528 @@
+---
+title: "/policy-enforce"
+description: "Automated policy enforcement and validation system"
+icon: "shield"
+---
+
+## Overview
+
+The `/policy-enforce` command implements automated policy enforcement, validation, and compliance checking across enterprise systems and codebases.
+
+<Note>
+Provides real-time policy enforcement with automated violation detection and remediation workflows.
+</Note>
+
+## Command Structure
+
+```bash
+/policy-enforce [policy-type] [enforcement-level] [scope] [parameters]
+```
+
+### Parameters
+
+<ParamField path="policy-type" type="string" required>
+  Type of policy to enforce
+  - `security` - Security policies and standards
+  - `compliance` - Regulatory compliance policies
+  - `quality` - Code quality policies
+  - `operational` - Operational policies
+  - `governance` - Governance policies
+  - `custom` - Custom policy definitions
+</ParamField>
+
+<ParamField path="enforcement-level" type="string" required>
+  Policy enforcement strictness
+  - `advisory` - Report violations only
+  - `warning` - Warn but allow
+  - `blocking` - Block on violations
+  - `auto-remediate` - Automatically fix violations
+</ParamField>
+
+<ParamField path="scope" type="string" required>
+  Enforcement scope
+  - `repository` - Repository-level enforcement
+  - `organization` - Organization-wide enforcement
+  - `team` - Team-level policies
+  - `project` - Project-specific policies
+  - `global` - Global enterprise policies
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash Security Policy Enforcement
+/policy-enforce security blocking organization --auto-scan
+```
+
+```bash Code Quality Standards
+/policy-enforce quality warning team --style-guide --linting
+```
+
+```bash Compliance Policies
+/policy-enforce compliance blocking organization --soc2 --gdpr
+```
+
+```bash Auto-Remediation
+/policy-enforce security auto-remediate repository --dependency-updates
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Real-Time Enforcement" icon="bolt">
+    Real-time policy validation and enforcement at commit and PR time
+  </Card>
+  <Card title="Auto-Remediation" icon="wand-magic-sparkles">
+    Automatically fix policy violations when possible
+  </Card>
+  <Card title="Violation Detection" icon="magnifying-glass">
+    Comprehensive violation detection across code, config, and infrastructure
+  </Card>
+  <Card title="Audit Trails" icon="clock-rotate-left">
+    Complete audit trails of policy enforcement and exceptions
+  </Card>
+</CardGroup>
+
+## Policy Types and Enforcement
+
+<Tabs>
+  <Tab title="Security Policies">
+    ### Security Policy Enforcement
+    
+    <AccordionGroup>
+      <Accordion title="Code Security">
+        - No hardcoded secrets or credentials
+        - Secure coding practices
+        - Dependency vulnerability scanning
+        - SAST (Static Application Security Testing)
+        - Secret scanning and detection
+      </Accordion>
+      
+      <Accordion title="Authentication & Authorization">
+        - MFA enforcement
+        - Strong password requirements
+        - Role-based access control (RBAC)
+        - Least privilege principle
+        - Session management policies
+      </Accordion>
+      
+      <Accordion title="Infrastructure Security">
+        - Network security policies
+        - Encryption requirements
+        - Firewall rules and security groups
+        - Container security policies
+        - Cloud security configurations
+      </Accordion>
+    </AccordionGroup>
+    
+    <Warning>
+    Security policies should be enforced at blocking level to prevent vulnerabilities.
+    </Warning>
+  </Tab>
+  
+  <Tab title="Compliance Policies">
+    ### Compliance Policy Enforcement
+    
+    ```yaml
+    compliance_policies:
+      data_protection:
+        - PII handling requirements
+        - Data encryption standards
+        - Data retention policies
+        - Data access controls
+      
+      regulatory:
+        - SOC 2 controls
+        - GDPR requirements
+        - HIPAA safeguards
+        - PCI DSS standards
+      
+      audit:
+        - Change logging requirements
+        - Access audit trails
+        - Compliance documentation
+        - Evidence collection
+    ```
+    
+    <Info>
+    Compliance policies often require comprehensive documentation and audit trails.
+    </Info>
+  </Tab>
+  
+  <Tab title="Quality Policies">
+    ### Code Quality Policies
+    
+    - Code style and formatting standards
+    - Test coverage requirements
+    - Documentation requirements
+    - Code review requirements
+    - Complexity and maintainability thresholds
+    - Naming conventions
+    
+    <Check>Quality policies improve long-term maintainability and reduce technical debt</Check>
+  </Tab>
+  
+  <Tab title="Operational Policies">
+    ### Operational Policy Enforcement
+    
+    - Deployment approval requirements
+    - Change management procedures
+    - Incident response protocols
+    - Resource usage limits
+    - Cost control policies
+    - Performance requirements
+  </Tab>
+</Tabs>
+
+## Enforcement Levels
+
+<Steps>
+  <Step title="Advisory">
+    Report policy violations without blocking
+    
+    ```typescript
+    Enforcement: Advisory
+    - Detect and report violations
+    - Generate reports and metrics
+    - No blocking or prevention
+    - Use for: New policies, pilot programs
+    ```
+  </Step>
+  
+  <Step title="Warning">
+    Warn about violations but allow to proceed
+    
+    - Display warnings to developers
+    - Require acknowledgment
+    - Track violation trends
+    - Use for: Transitional policies, soft requirements
+  </Step>
+  
+  <Step title="Blocking">
+    Block operations that violate policies
+    
+    <Warning>
+    Blocking enforcement prevents policy violations but may slow development if too strict.
+    </Warning>
+    
+    - Block commits, PRs, or deployments
+    - Require fixes before proceeding
+    - Mandatory for critical policies
+    - Use for: Security, compliance, critical quality
+  </Step>
+  
+  <Step title="Auto-Remediate">
+    Automatically fix violations when possible
+    
+    <CardGroup cols={2}>
+      <Card title="Automatic Fixes" icon="wrench">
+        - Format code automatically
+        - Update dependencies
+        - Fix linting issues
+        - Apply security patches
+      </Card>
+      <Card title="PR Generation" icon="code-pull-request">
+        - Create automated fix PRs
+        - Include fix descriptions
+        - Request human review
+        - Track auto-remediation
+      </Card>
+    </CardGroup>
+  </Step>
+</Steps>
+
+## Policy Definition
+
+### Policy-as-Code
+
+```yaml
+# policy-definitions.yml
+policies:
+  - id: no-hardcoded-secrets
+    name: "No Hardcoded Secrets"
+    type: security
+    level: blocking
+    description: "Prevent hardcoded secrets in code"
+    detection:
+      patterns:
+        - 'password\s*=\s*["\'].+["\']'
+        - 'api_key\s*=\s*["\'].+["\']'
+        - 'secret\s*=\s*["\'].+["\']'
+    remediation:
+      message: "Use environment variables or secret management"
+      auto_fix: false
+  
+  - id: test-coverage-minimum
+    name: "Minimum Test Coverage"
+    type: quality
+    level: warning
+    description: "Require minimum 80% test coverage"
+    check:
+      coverage_threshold: 80
+    remediation:
+      message: "Add tests to reach 80% coverage"
+      auto_fix: false
+  
+  - id: dependency-vulnerabilities
+    name: "No Critical Vulnerabilities"
+    type: security
+    level: blocking
+    description: "Block on critical dependency vulnerabilities"
+    check:
+      max_severity: high
+    remediation:
+      message: "Update vulnerable dependencies"
+      auto_fix: true
+      auto_fix_action: "update_dependencies"
+```
+
+## Policy Enforcement Points
+
+```mermaid
+graph LR
+    A[Developer] */} B[Git Commit]
+    B */} C{Pre-commit Hook}
+    C */}|Violation| D[Block Commit]
+    C */}|Pass| E[Push to Remote]
+    E */} F{PR Creation}
+    F */} G{CI Policy Checks}
+    G */}|Violation| H[Block Merge]
+    G */}|Pass| I[Code Review]
+    I */} J{Manual Review}
+    J */} K[Merge]
+    K */} L{Pre-Deploy Checks}
+    L */}|Violation| M[Block Deploy]
+    L */}|Pass| N[Deploy]
+```
+
+<CardGroup cols={3}>
+  <Card title="Pre-Commit" icon="file-code">
+    Client-side validation before commit
+  </Card>
+  <Card title="CI/CD Pipeline" icon="rotate">
+    Automated checks in CI pipeline
+  </Card>
+  <Card title="PR Review" icon="code-pull-request">
+    Policy validation at PR time
+  </Card>
+  <Card title="Pre-Deploy" icon="rocket">
+    Final checks before deployment
+  </Card>
+  <Card title="Runtime" icon="server">
+    Runtime policy enforcement
+  </Card>
+  <Card title="Scheduled" icon="clock">
+    Periodic compliance scans
+  </Card>
+</CardGroup>
+
+## Violation Detection and Reporting
+
+<Tabs>
+  <Tab title="Real-Time Detection">
+    ### Real-Time Violation Detection
+    
+    - Detect violations at commit/PR time
+    - Provide immediate feedback to developers
+    - Show violation details and remediation steps
+    - Track violation trends
+    
+    ```typescript
+    Violation Detected:
+    × Security Policy Violation
+    
+    File: src/config.ts
+    Line: 23
+    Policy: no-hardcoded-secrets
+    Severity: CRITICAL
+    
+    Found hardcoded API key:
+    const apiKey = "sk-1234567890abcdef"
+    
+    Remediation:
+    Use environment variables:
+    const apiKey = process.env.API_KEY
+    ```
+  </Tab>
+  
+  <Tab title="Violation Reports">
+    ### Violation Reporting and Analytics
+    
+    <AccordionGroup>
+      <Accordion title="Violation Dashboards">
+        - Total violations by type and severity
+        - Violation trends over time
+        - Team/repository violation rates
+        - Policy compliance scores
+      </Accordion>
+      
+      <Accordion title="Compliance Reports">
+        - Policy compliance status
+        - Exception tracking
+        - Remediation progress
+        - Audit trail reports
+      </Accordion>
+      
+      <Accordion title="Metrics and KPIs">
+        - Time to remediation
+        - Auto-remediation success rate
+        - Policy effectiveness
+        - False positive rates
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Alerting">
+    ### Violation Alerting
+    
+    - Real-time violation alerts
+    - Slack/email notifications
+    - Escalation for critical violations
+    - Alert aggregation and prioritization
+    
+    <Warning>
+    Configure alert thresholds carefully to avoid alert fatigue.
+    </Warning>
+  </Tab>
+</Tabs>
+
+## Policy Exceptions and Waivers
+
+<AccordionGroup>
+  <Accordion title="Exception Requests">
+    ### Policy Exception Management
+    
+    - Request policy exceptions with justification
+    - Approval workflow for exceptions
+    - Time-limited exceptions
+    - Exception audit trail
+    
+    ```yaml
+    exception:
+      policy_id: test-coverage-minimum
+      repository: legacy-service
+      justification: "Legacy code undergoing refactoring"
+      approver: engineering-lead
+      expiration: 2024-12-31
+      conditions:
+        - No new code without tests
+        - Gradual coverage improvement required
+    ```
+  </Accordion>
+  
+  <Accordion title="Temporary Waivers">
+    - Emergency waivers for critical fixes
+    - Automatic expiration
+    - Required follow-up remediation
+    - Escalation and notification
+  </Accordion>
+  
+  <Accordion title="Exception Tracking">
+    - Track all active exceptions
+    - Monitor exception usage
+    - Alert on expiring exceptions
+    - Report exception trends
+  </Accordion>
+</AccordionGroup>
+
+## Integration with Development Workflow
+
+### Git Hooks Integration
+
+```bash
+#!/bin/bash
+# .git/hooks/pre-commit
+
+echo "Running policy enforcement checks..."
+
+# Run policy checks
+policy-enforce security blocking repository --pre-commit
+
+if [ $? -ne 0 ]; then
+  echo "Policy violations detected. Commit blocked."
+  echo "Run 'policy-enforce --explain' for details."
+  exit 1
+fi
+
+echo "All policy checks passed."
+```
+
+### CI/CD Pipeline Integration
+
+```yaml
+# .github/workflows/policy-enforcement.yml
+name: Policy Enforcement
+on: [pull_request]
+
+jobs:
+  enforce-policies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Security Policy Checks
+        run: policy-enforce security blocking --ci
+      
+      - name: Quality Policy Checks
+        run: policy-enforce quality warning --ci
+      
+      - name: Compliance Policy Checks
+        run: policy-enforce compliance blocking --ci
+      
+      - name: Generate Policy Report
+        run: policy-enforce --report --output=policy-report.json
+      
+      - name: Upload Report
+        uses: actions/upload-artifact@v2
+        with:
+          name: policy-report
+          path: policy-report.json
+```
+
+## Best Practices
+
+<Check>**Start Advisory** - Begin with advisory level, graduate to blocking</Check>
+<Check>**Clear Messaging** - Provide clear violation messages and remediation steps</Check>
+<Check>**Auto-Remediation** - Implement auto-fix for common violations</Check>
+<Check>**Exception Process** - Have clear process for policy exceptions</Check>
+<Check>**Regular Reviews** - Regularly review and update policies</Check>
+<Check>**Developer Training** - Train developers on policies and tools</Check>
+
+## Performance Metrics
+
+<ResponseField name="Policy Compliance Rate" type="percentage">
+  Percentage of code/systems in compliance with policies
+</ResponseField>
+
+<ResponseField name="Violation Detection Rate" type="number">
+  Number of violations detected per time period
+</ResponseField>
+
+<ResponseField name="Auto-Remediation Rate" type="percentage">
+  Percentage of violations automatically fixed
+</ResponseField>
+
+<ResponseField name="Time to Remediation" type="duration">
+  Average time from detection to violation remediation
+</ResponseField>
+
+<ResponseField name="False Positive Rate" type="percentage">
+  Percentage of violations that are false positives
+</ResponseField>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/governance" icon="gavel" href="/commands/11-enterprise-scale/governance">
+    Enterprise governance framework
+  </Card>
+  <Card title="/compliance-report" icon="shield-check" href="/commands/11-enterprise-scale/compliance-report">
+    Generate compliance reports
+  </Card>
+  <Card title="/security-scan" icon="shield-halved" href="/commands/06-security/security-scan">
+    Security scanning and analysis
+  </Card>
+</CardGroup>

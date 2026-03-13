@@ -1,0 +1,406 @@
+---
+title: Adding Commands
+description: Step-by-step guide to creating new slash commands for ccprompts
+---
+
+## Overview
+
+Adding new commands to ccprompts involves creating a properly structured markdown file, validating its format and security, and ensuring it integrates seamlessly with the existing 70+ command ecosystem.
+
+## Command Structure
+
+Every command must follow this standardized structure:
+
+```markdown
+# Command Name
+
+Short description of what the command does.
+
+## Usage
+
+```bash
+/command-name [options]
+```
+
+## Description
+
+Detailed explanation of capabilities:
+1. First capability
+2. Second capability
+3. Third capability
+
+## Example Scenarios
+
+**Scenario 1: [Use Case]**
+- Description of scenario
+- Expected outcome
+
+## Safety Considerations
+
+- Warning 1
+- Warning 2
+- Validation steps
+
+## Related Commands
+
+- `/related-command-1` - Brief description
+- `/related-command-2` - Brief description
+```
+
+## Step-by-Step Guide
+
+### 1. Choose the Right Phase
+
+Commands are organized into 12 development phases:
+
+- **00-initial-workflow/** - Project analysis and intelligent chaining (2 commands)
+- **01-project-setup/** - Documentation, learning, MCP setup (3 commands)
+- **02-development/** - Backup, debug, migrate, optimize, refactor (5 commands)
+- **03-security/** - Security auditing and compliance (4 commands)
+- **04-testing/** - Testing and troubleshooting (2 commands)
+- **05-deployment/** - CI/CD and deployment (4 commands)
+- **06-collaboration/** - Code review and team workflows (4 commands)
+- **07-utilities/** - Development utilities and best practices (7 commands)
+- **08-extras/** - Health checks and modernization (4 commands)
+- **09-agentic-capabilities/** - MCP and agent orchestration (12 commands)
+- **10-ai-native-development/** - AI-powered development tools (10 commands)
+- **11-enterprise-scale/** - Governance and multi-repo (8 commands)
+
+Choose the phase that best matches your command's purpose.
+
+### 2. Create the Command File
+
+Create a new markdown file in the appropriate phase directory:
+
+```bash
+# Example: Adding a Docker optimization command
+touch .claude/commands/02-development/docker-optimize.md
+```
+
+**Naming conventions:**
+- Use kebab-case (lowercase with hyphens)
+- Be descriptive but concise
+- Match the slash command name
+
+### 3. Write the Command Content
+
+#### Title Section
+
+Start with a clear H1 heading:
+
+```markdown
+# Docker-Optimize Command
+```
+
+#### Short Description
+
+Provide a one-line summary:
+
+```markdown
+Optimizes Docker containers for production deployment with size reduction and security hardening.
+```
+
+#### Usage Section
+
+Show exact command syntax with examples:
+
+```markdown
+## Usage
+
+```bash
+# Basic usage
+/docker-optimize
+
+# With specific service
+/docker-optimize --service api
+
+# Full optimization with security scan
+/docker-optimize --full --scan
+```
+```
+
+#### Description Section
+
+Detail all capabilities with numbered lists:
+
+```markdown
+## Description
+
+Performs comprehensive Docker optimization:
+
+1. Analyzes current Dockerfile and container configuration
+2. Identifies size reduction opportunities (multi-stage builds, layer optimization)
+3. Implements security best practices (non-root user, minimal base images)
+4. Optimizes build cache and dependency installation
+5. Generates production-ready Dockerfile with documentation
+6. Provides size comparison and performance metrics
+```
+
+#### Example Scenarios
+
+Provide real-world use cases:
+
+```markdown
+## Example Scenarios
+
+**Scenario 1: Reducing Node.js Container Size**
+
+Optimize a Node.js application container from 1.2GB to 200MB:
+- Implement multi-stage build
+- Use Alpine base image
+- Remove dev dependencies
+- Optimize layer caching
+
+**Scenario 2: Security Hardening**
+
+Secure a production container:
+- Run as non-root user
+- Remove unnecessary packages
+- Scan for vulnerabilities
+- Implement health checks
+```
+
+#### Safety Considerations
+
+Document potential risks and validation:
+
+```markdown
+## Safety Considerations
+
+- **Build Testing**: Always test optimized images thoroughly before production
+- **Dependency Verification**: Ensure all required dependencies are included
+- **Base Image Selection**: Verify Alpine compatibility with your application
+- **Security Scanning**: Run vulnerability scans after optimization
+- **Rollback Plan**: Keep original Dockerfile until new version is validated
+
+**Validation Steps:**
+1. Build optimized image locally
+2. Run full test suite against new image
+3. Compare performance metrics
+4. Verify all functionality works as expected
+```
+
+#### Related Commands
+
+Link to complementary commands:
+
+```markdown
+## Related Commands
+
+- `/audit-security` - Security audit before optimization
+- `/test` - Comprehensive testing after changes
+- `/deploy` - Deploy optimized containers
+- `/monitor` - Monitor container performance
+```
+
+### 4. Follow Code Style Guidelines
+
+Ensure your command follows formatting standards:
+
+- **Line length**: Maximum 120 characters
+- **Indentation**: 2 spaces for markdown
+- **Code blocks**: Always specify language
+- **Headers**: Use consistent heading levels
+- **Lists**: Use hyphens for unordered lists
+- **No trailing whitespace**
+- **No final newline at end of file**
+
+### 5. Add Safety Validation
+
+If your command includes potentially dangerous operations:
+
+```markdown
+## Safety System Integration
+
+This command is marked as **requires-container** for safe execution.
+
+**Dangerous patterns detected:**
+- File system modifications
+- Package installation
+- Network operations
+
+**Container isolation ensures:**
+- Changes occur in isolated environment
+- Project files mounted read-only
+- Resource limits enforced
+- Automatic cleanup after execution
+```
+
+### 6. Update Plugin Configuration
+
+If you're adding a new command, update `.claude-plugin/plugin.json`:
+
+```json
+{
+  "phases": {
+    "02-development": {
+      "name": "Development",
+      "description": "Core development workflows",
+      "commandCount": 6  // Increment from 5 to 6
+    }
+  }
+}
+```
+
+### 7. Validate Your Command
+
+Run validation before committing:
+
+```bash
+# Full validation (should report 71 commands now)
+EXPECTED_COMMAND_COUNT=71 bun run validate
+
+# Check markdown formatting
+bun run lint
+
+# Auto-fix formatting issues
+bun run lint:fix
+
+# Security scan
+bun run security-scan
+```
+
+The validator checks:
+- Markdown structure
+- Required sections present
+- Code block formatting
+- Security patterns
+- Link validity
+- Quality metrics
+
+### 8. Test the Command
+
+Test in Claude Code:
+
+1. Open a project in Claude Code
+2. Type `/docker-optimize` in the chat
+3. Verify command appears in autocomplete
+4. Test command functionality
+5. Verify output matches documentation
+
+### 9. Write Tests (Optional but Recommended)
+
+Add tests for command validation:
+
+```javascript
+// tests/command-structure.test.js
+describe('docker-optimize command', () => {
+  it('should have all required sections', () => {
+    const content = fs.readFileSync('.claude/commands/02-development/docker-optimize.md', 'utf8');
+    expect(content).toContain('# Docker-Optimize Command');
+    expect(content).toContain('## Usage');
+    expect(content).toContain('## Description');
+    expect(content).toContain('## Safety Considerations');
+  });
+});
+```
+
+### 10. Commit and Push
+
+Use conventional commit messages:
+
+```bash
+git add .claude/commands/02-development/docker-optimize.md
+git add .claude-plugin/plugin.json
+git commit -m "feat(commands): add docker-optimize command for container optimization"
+git push origin feat/docker-optimize
+```
+
+## Command Quality Checklist
+
+Before submitting, verify:
+
+- [ ] Command name is clear and descriptive
+- [ ] Short description is concise (one line)
+- [ ] Usage examples are practical and tested
+- [ ] Description explains all capabilities
+- [ ] Example scenarios show real-world use cases
+- [ ] Safety considerations document all risks
+- [ ] Related commands are linked
+- [ ] Markdown formatting is correct
+- [ ] Code blocks specify language
+- [ ] Line length under 120 characters
+- [ ] No hardcoded secrets or credentials
+- [ ] Security patterns are documented
+- [ ] Validation passes without errors
+- [ ] Plugin.json updated if needed
+- [ ] Tested in Claude Code
+
+## Common Mistakes to Avoid
+
+### Missing Required Sections
+
+❌ **Bad:** Only includes title and usage
+
+✅ **Good:** Includes all 7 required sections
+
+### Vague Descriptions
+
+❌ **Bad:** "Optimizes things"
+
+✅ **Good:** "Reduces container size by 80% through multi-stage builds, Alpine base images, and dependency optimization"
+
+### Dangerous Patterns Without Safety Warnings
+
+❌ **Bad:** Shows `rm -rf` without warnings
+
+✅ **Good:** Documents risk and provides container isolation
+
+### Incomplete Examples
+
+❌ **Bad:** `/command`
+
+✅ **Good:** Full command with context and expected output
+
+### No Related Commands
+
+❌ **Bad:** Command exists in isolation
+
+✅ **Good:** Links to complementary commands in workflow
+
+## Advanced Features
+
+### Agent Integration
+
+Commands can reference specialized agents:
+
+```markdown
+## Agent Support
+
+This command works with:
+- **docker-expert** agent for container optimization
+- **security-audit** agent for vulnerability scanning
+```
+
+### MCP Integration
+
+Document MCP server usage:
+
+```markdown
+## MCP Integration
+
+Requires:
+- `@modelcontextprotocol/server-docker` for container management
+- `@modelcontextprotocol/server-registry` for image operations
+```
+
+### Workflow Chaining
+
+Show how commands combine:
+
+```markdown
+## Workflow Integration
+
+Typical optimization workflow:
+1. `/analyze-project` - Identify optimization opportunities
+2. `/docker-optimize` - Apply optimizations
+3. `/test` - Validate changes
+4. `/deploy` - Deploy to production
+```
+
+## Next Steps
+
+- Review [Command Structure](/development/command-structure) for detailed format
+- Learn [Validation System](/development/validation-system) internals
+- Understand [Code Style](/development/code-style) requirements
+- Explore [Testing Guide](/development/testing) for test creation

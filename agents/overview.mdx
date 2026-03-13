@@ -1,0 +1,177 @@
+---
+title: 'Agent System Overview'
+description: 'Understanding the ccprompts specialized agent system for software development tasks'
+---
+
+The ccprompts agent system provides specialized AI assistants that excel in specific programming languages, frameworks, and development tasks. Each agent is designed with deep domain expertise to handle complex technical challenges.
+
+## What Are Agents?
+
+Agents are specialized AI assistants that:
+- Focus on specific programming languages or technical domains
+- Contain expert knowledge and best practices for their area
+- Automatically activate based on your request context
+- Provide targeted, high-quality solutions
+
+## Available Agent Categories
+
+### Language Experts
+
+Specialized agents for programming languages:
+- **Python Pro** - Advanced Python patterns, metaprogramming, async/await
+- **JavaScript Expert** - Modern ES6+, performance optimization, Node.js
+- **Go Pro** - Goroutines, channels, concurrent systems
+- **Rust Expert** - Ownership, lifetimes, systems programming
+- **Bash Shell Scripting** - Shell automation, system administration
+
+### Framework Specialists
+
+Agents optimized for specific frameworks:
+- **FastAPI Optimizer** - Async FastAPI, performance tuning, API design
+
+### Architecture & Optimization
+
+High-level design and performance agents:
+- **Systems Architect** - Real-time systems, ultra-low latency design
+- **Performance Optimizer** - Holistic performance analysis and improvement
+
+### Development Tools
+
+Agents for development workflow:
+- **Documentation Writer** - Technical docs, API documentation, README files
+- **Agent Template Wizard** - Create custom agents from templates
+
+## How Agents Work
+
+### Automatic Activation
+
+Agents activate automatically based on your request:
+
+```bash
+# Automatically uses python-pro agent
+"Help me implement a decorator that caches results based on type hints"
+
+# Automatically uses golang-pro agent
+"Build a worker pool system with dynamic scaling in Go"
+
+# Automatically uses fastapi-optimizer agent
+"Optimize my FastAPI endpoints for concurrent requests"
+```
+
+### Agent Selection Criteria
+
+The system selects agents based on:
+- Programming language mentioned
+- Framework or library context
+- Type of problem (performance, architecture, documentation)
+- Technical domain (concurrency, async, metaprogramming)
+
+### Manual Agent Selection
+
+You can explicitly request an agent:
+
+```bash
+# Use specific agent
+"Use the rust-expert agent to help with lifetime annotations"
+
+# Compare approaches
+"Show me how the python-pro and javascript-expert agents would solve this"
+```
+
+## Agent Capabilities
+
+### Deep Domain Knowledge
+
+Each agent has specialized knowledge:
+- Language-specific idioms and best practices
+- Framework internals and optimization techniques
+- Common patterns and anti-patterns
+- Performance considerations and trade-offs
+
+### Context-Aware Solutions
+
+Agents provide:
+- Code examples in their specialty language
+- Framework-specific optimization techniques
+- Architecture patterns for their domain
+- Testing and validation strategies
+
+### Quality Standards
+
+All agents focus on:
+- Production-ready code quality
+- Performance optimization
+- Security best practices
+- Maintainable, idiomatic code
+- Comprehensive error handling
+
+## Creating Custom Agents
+
+You can create your own specialized agents:
+
+1. Use the [Agent Template Wizard](/agents/agent-template-wizard)
+2. Define the agent's expertise and capabilities
+3. Provide example use cases
+4. Place in `.claude/agents/` directory
+
+See [Creating Agents](/agents/creating-agents) for detailed instructions.
+
+## Best Practices
+
+### When to Use Agents
+
+**Use agents for:**
+- Complex language-specific problems
+- Performance optimization tasks
+- Framework-specific implementations
+- Architecture design decisions
+- Specialized technical domains
+
+**Use general assistance for:**
+- Simple questions
+- Cross-language comparisons
+- General programming concepts
+- Project setup and configuration
+
+### Getting the Most from Agents
+
+**Provide context:**
+```bash
+# Good - specific context
+"Using the python-pro agent, optimize this async code that processes
+1M records with SQLAlchemy"
+
+# Better - even more detail
+"I have a FastAPI app using async SQLAlchemy that's slow under load.
+Need to optimize concurrent database operations for 1000+ req/sec."
+```
+
+**Ask follow-up questions:**
+```bash
+# Initial request
+"Help me implement a worker pool in Go"
+
+# Follow-up for deeper expertise
+"How would this handle backpressure with 10,000 goroutines?"
+```
+
+**Request specific approaches:**
+```bash
+"Show me the rust-expert approach to safe concurrent data structures"
+"What would the performance-optimizer suggest for this architecture?"
+```
+
+## Agent Ecosystem
+
+The agent system is designed to be:
+- **Extensible** - Create custom agents for your needs
+- **Collaborative** - Agents can work together on complex tasks
+- **Evolving** - New agents added based on community needs
+- **Consistent** - All agents follow the same quality standards
+
+## Next Steps
+
+- Browse the [language expert agents](/agents/python-pro) for your stack
+- Learn to [create custom agents](/agents/creating-agents)
+- Explore [specialized agents](/agents/fastapi-optimizer) for your framework
+- Check the [agent template wizard](/agents/agent-template-wizard) for agent creation

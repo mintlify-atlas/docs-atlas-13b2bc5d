@@ -1,0 +1,448 @@
+---
+title: 'Validation System'
+description: 'Multi-dimensional validation engine with quality, security, and performance metrics'
+icon: 'check-circle'
+---
+
+## Overview
+
+ccprompts uses a **multi-dimensional validation engine** that validates across four key dimensions: structural integrity, security compliance, quality metrics, and performance benchmarks. Every command receives a numeric score (0-100) reflecting its validation pass rate.
+
+<Info>
+  Validation expects **exactly 70 commands** and runs in under 2 seconds with discovery under 100ms.
+</Info>
+
+## Validation Dimensions
+
+### 1. Structural Validation
+
+Ensures markdown format, frontmatter, and section completeness:
+
+<Tabs>
+  <Tab title="Required Sections">
+    ```markdown
+    # Command Title (H1 heading)
+    
+    Short description paragraph
+    
+    ## Usage
+    Exact command syntax with examples
+    
+    ## Description
+    Detailed explanation with capabilities
+    
+    ## Example Scenarios
+    Real-world use cases
+    
+    ## Safety Considerations
+    Warnings and prerequisites
+    
+    ## Related Commands
+    Cross-references
+    ```
+  </Tab>
+  
+  <Tab title="Validation Rules">
+    <ResponseField name="Title" type="H1 heading" required>
+      Must be the first heading in the file
+    </ResponseField>
+    
+    <ResponseField name="Description" type="paragraph" required>
+      One-line summary immediately after title
+    </ResponseField>
+    
+    <ResponseField name="Usage Section" type="H2 heading" required>
+      Must contain code block with command syntax
+    </ResponseField>
+    
+    <ResponseField name="Description Section" type="H2 heading" required>
+      Detailed capabilities and features
+    </ResponseField>
+    
+    <ResponseField name="Examples" type="H2 heading" required>
+      At least one concrete use case
+    </ResponseField>
+  </Tab>
+  
+  <Tab title="Target Metrics">
+    - **Section Completeness**: 95%+ target
+    - **Markdown Compliance**: 100% required
+    - **Code Block Syntax**: Proper language tags
+    - **Link Validity**: No broken internal links
+  </Tab>
+</Tabs>
+
+### 2. Security Validation
+
+Detects security issues and dangerous patterns:
+
+<CodeGroup>
+```javascript Secret Detection
+// From scripts/validate-commands.js
+const securityPatterns = [
+  {
+    pattern: /password\s*=\s*["'][^"']{8,}["']/gi,
+    message: 'Hardcoded password detected',
+    skipIfIncludes: ['example', 'placeholder', 'REPLACE_WITH']
+  },
+  {
+    pattern: /api[_-]?key\s*=\s*["'][^"']{16,}["']/gi,
+    message: 'Hardcoded API key detected'
+  },
+  {
+    pattern: /token\s*=\s*["'][^"']{16,}["']/gi,
+    message: 'Hardcoded token detected'
+  }
+];
+```
+
+```javascript Dangerous Patterns
+// Patterns requiring container isolation
+const dangerousPatterns = [
+  { pattern: /eval\s*\(/gi, message: 'Dangerous eval() usage' },
+  { pattern: /innerHTML\s*=/gi, message: 'Potential XSS via innerHTML' },
+  { pattern: /\${[^}]*user[^}]*}/gi, message: 'Potential template injection' }
+];
+```
+</CodeGroup>
+
+### 3. Quality Validation
+
+Measures educational value and clarity:
+
+<CardGroup cols={2}>
+  <Card title="Example Completeness" icon="code">
+    - Code blocks with language tags
+    - Real-world use cases
+    - Expected output shown
+    - Edge cases covered
+  </Card>
+  
+  <Card title="Educational Value" icon="graduation-cap">
+    - Clear explanations
+    - Context provided
+    - Best practices included
+    - Warnings for gotchas
+  </Card>
+  
+  <Card title="Clarity Scoring" icon="lightbulb">
+    - Concise descriptions
+    - Logical flow
+    - Consistent terminology
+    - Proper formatting
+  </Card>
+  
+  <Card title="Cross-references" icon="link">
+    - Related commands linked
+    - Prerequisites mentioned
+    - Follow-up suggestions
+    - Integration points
+  </Card>
+</CardGroup>
+
+### 4. Performance Validation
+
+Tracks discovery and execution metrics:
+
+```bash
+# Performance Targets
+Command Discovery: \<100ms
+Total Validation: \<2s
+File Read Time: \<50ms per file
+Pattern Matching: \<10ms per command
+
+# Current Performance
+Command Discovery: 3ms ✓
+Total Validation: 28ms ✓
+```
+
+## Running Validation
+
+<CodeGroup>
+```bash Full Validation
+# Validate all 70+ commands across all dimensions
+bun run validate
+```
+
+```bash Security Only
+# Security-focused validation only
+bun run security-scan
+```
+
+```bash Safety Validation
+# Dagger container safety validation
+bun run safety-validate
+```
+
+```bash Pre-commit
+# Pre-commit validation hooks
+bun run precommit
+```
+
+```bash CI Pipeline
+# Full pipeline: validate + lint + link-check
+bun run ci
+```
+</CodeGroup>
+
+## Validation Output
+
+<Tabs>
+  <Tab title="Success">
+    ```bash
+    ✓ Structural: 70/70 commands (100%)
+    ✓ Security: 0 critical issues, 3 warnings
+    ✓ Quality: Average score 87.4/100
+    ✓ Performance: Discovery 3ms, Total 28ms
+    
+    Command Count: 70 (expected: 70) ✓
+    
+    Validation: PASS
+    ```
+  </Tab>
+  
+  <Tab title="Warnings">
+    ```bash
+    ✓ Structural: 68/70 commands (97.1%)
+    ⚠ Security: 0 critical, 5 warnings
+      - analyze-project.md: Potential template injection
+      - deploy.md: Hardcoded example password
+    ⚠ Quality: Average score 78.2/100
+      - 12 commands below 85/100 threshold
+    ✓ Performance: Discovery 3ms, Total 31ms
+    
+    Validation: PASS (with warnings)
+    ```
+  </Tab>
+  
+  <Tab title="Failure">
+    ```bash
+    ✗ Structural: 65/70 commands (92.9%)
+      - missing-usage.md: No Usage section
+      - incomplete.md: No examples provided
+    ✗ Security: 2 critical issues
+      - leaked-key.md: Hardcoded API key detected
+      - unsafe-eval.md: Dangerous eval() usage
+    ⚠ Quality: Average score 72.1/100
+    ✓ Performance: Discovery 4ms, Total 35ms
+    
+    ✗ Command Count: 69 (expected: 70)
+    
+    Validation: FAIL
+    ```
+  </Tab>
+</Tabs>
+
+## Command Scoring
+
+Each command receives a `_score` field (0-100):
+
+<Steps>
+  <Step title="Calculate Dimension Scores">
+    - Structural: % of required sections present
+    - Security: Inverse of critical + warning count
+    - Quality: Educational value + clarity + examples
+    - Performance: Discovery time penalty
+  </Step>
+  
+  <Step title="Weight by Importance">
+    ```javascript
+    const weights = {
+      structural: 0.30,  // 30%
+      security: 0.30,    // 30%
+      quality: 0.30,     // 30%
+      performance: 0.10  // 10%
+    };
+    ```
+  </Step>
+  
+  <Step title="Compute Weighted Average">
+    ```javascript
+    score = (structural * 0.3) + 
+            (security * 0.3) + 
+            (quality * 0.3) + 
+            (performance * 0.1);
+    ```
+  </Step>
+  
+  <Step title="Apply Penalties">
+    - Critical security issue: -50 points
+    - Missing required section: -20 points
+    - No examples: -15 points
+    - Slow discovery (>100ms): -10 points
+  </Step>
+</Steps>
+
+<Info>
+  Commands with scores below 85/100 pass validation but are flagged for improvement.
+</Info>
+
+## Validation Registry
+
+Validation results are stored in a registry:
+
+```json
+{
+  "version": "1.0.0",
+  "last_updated": "2024-10-14T10:30:00Z",
+  "commands": {
+    "analyze-project": {
+      "_score": 92.5,
+      "structural": 100,
+      "security": 95,
+      "quality": 88,
+      "performance": 98,
+      "issues": []
+    },
+    "deploy": {
+      "_score": 78.3,
+      "structural": 100,
+      "security": 85,
+      "quality": 70,
+      "performance": 95,
+      "issues": [
+        "Quality: Missing advanced examples",
+        "Security: Hardcoded example password in docs"
+      ]
+    }
+  },
+  "stats": {
+    "totalCommands": 70,
+    "averageScore": 87.4,
+    "criticalIssues": 0,
+    "warnings": 3
+  }
+}
+```
+
+## Custom Validation Rules
+
+Extend validation with custom rules:
+
+```javascript
+// scripts/validators/custom-validator.js
+class CustomValidator {
+  validate(content, filename) {
+    const issues = [];
+    
+    // Custom rule: Check for accessibility
+    if (!content.includes('accessibility')) {
+      issues.push({
+        type: 'quality',
+        severity: 'warning',
+        message: 'Consider adding accessibility notes'
+      });
+    }
+    
+    // Custom rule: Require performance section
+    if (!content.includes('## Performance')) {
+      issues.push({
+        type: 'structural',
+        severity: 'info',
+        message: 'Optional Performance section missing'
+      });
+    }
+    
+    return issues;
+  }
+}
+
+module.exports = CustomValidator;
+```
+
+## Integration with CI/CD
+
+Validation runs automatically in CI:
+
+```yaml
+# .github/workflows/validate.yml
+name: Validate Commands
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.1.34
+      
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      
+      - name: Validate commands
+        run: bun run validate
+      
+      - name: Lint markdown
+        run: bun run lint
+      
+      - name: Check links
+        run: bun run check-links
+      
+      - name: Full CI pipeline
+        run: bun run ci
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Validate Early and Often">
+    Run validation after every change:
+    
+    ```bash
+    # Quick validation during development
+    bun run validate
+    
+    # Auto-fix markdown formatting
+    bun run lint:fix
+    ```
+  </Accordion>
+  
+  <Accordion title="Monitor Quality Scores">
+    Track command scores over time:
+    - Target: All commands >85/100
+    - Investigate: Commands \<70/100
+    - Celebrate: Commands >95/100
+  </Accordion>
+  
+  <Accordion title="Fix Critical Issues First">
+    Prioritize fixes by severity:
+    1. **Critical** - Security issues, missing sections
+    2. **Warnings** - Quality improvements, optional sections
+    3. **Info** - Style suggestions, optimization opportunities
+  </Accordion>
+  
+  <Accordion title="Use Pre-commit Hooks">
+    Prevent invalid commits:
+    
+    ```bash
+    # Enable pre-commit validation
+    echo "bun run precommit" > .git/hooks/pre-commit
+    chmod +x .git/hooks/pre-commit
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<Warning>
+  **Common validation failures:**
+  
+  1. **Command Count Mismatch** - Update `.claude-plugin/plugin.json` when adding/removing commands
+  2. **Missing Sections** - Ensure all required H2 sections present
+  3. **Security Warnings** - Use placeholders like `REPLACE_WITH_YOUR_KEY` instead of example values
+  4. **Slow Discovery** - Optimize file reading or reduce command size
+</Warning>
+
+## Related Concepts
+
+<CardGroup cols={2}>
+  <Card title="Command System" icon="terminal" href="/concepts/commands">
+    Learn about command structure and organization
+  </Card>
+  <Card title="Safety System" icon="shield" href="/concepts/safety-system">
+    Understand container isolation for dangerous commands
+  </Card>
+</CardGroup>

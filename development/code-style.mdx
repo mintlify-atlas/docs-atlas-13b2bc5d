@@ -1,0 +1,646 @@
+---
+title: Code Style & Conventions
+description: Coding standards, formatting rules, and naming conventions for ccprompts
+---
+
+## Overview
+
+ccprompts follows strict code style guidelines to maintain consistency across 70+ commands, 10 agents, and validation infrastructure. This guide covers TypeScript, JavaScript, Markdown, and Shell script conventions.
+
+## TypeScript & JavaScript
+
+### General Principles
+
+- **Strict mode**: Always enabled in tsconfig.json
+- **Target**: ES2020 with CommonJS modules
+- **Explicit typing**: Use TypeScript types, avoid `any`
+- **Clear error handling**: Try-catch with descriptive messages
+- **JSDoc comments**: Required for all public methods
+
+### Formatting
+
+#### Indentation
+
+```javascript
+// Use 2 spaces (EditorConfig enforced)
+function example() {
+  if (condition) {
+    return true;
+  }
+  return false;
+}
+```
+
+#### Line Length
+
+- **Code**: Flexible, but keep readable
+- **Markdown**: 120 characters maximum
+- **Comments**: Break long comments into multiple lines
+
+#### Quotes
+
+```javascript
+// Use single quotes for strings
+const message = 'Hello, world';
+
+// Use template literals for interpolation
+const greeting = `Hello, ${name}`;
+```
+
+#### Semicolons
+
+```javascript
+// Use semicolons consistently
+const x = 5;
+const y = 10;
+```
+
+#### Trailing Whitespace
+
+```javascript
+// No trailing whitespace (EditorConfig enforced)
+const value = 'clean';  // ❌ Trailing space
+const value = 'clean';  // ✅ No trailing space
+```
+
+#### Final Newlines
+
+```javascript
+// JavaScript: Include final newline
+module.exports = { myFunction };
+// EOF with newline
+```
+
+```markdown
+{/* Markdown: No final newline */}
+Last line of content{/* EOF without newline */}
+```
+
+### Naming Conventions
+
+#### Variables
+
+```javascript
+// camelCase for variables
+const userName = 'Alice';
+const commandCount = 70;
+const isValid = true;
+```
+
+#### Constants
+
+```javascript
+// UPPER_SNAKE_CASE for constants
+const MAX_COMMANDS = 100;
+const DEFAULT_TIMEOUT = 5000;
+const API_BASE_URL = 'https://api.example.com';
+```
+
+#### Functions
+
+```javascript
+// camelCase for functions
+function validateCommand(content) {
+  // Implementation
+}
+
+const parseMarkdown = (text) => {
+  // Implementation
+};
+```
+
+#### Classes
+
+```javascript
+// PascalCase for classes
+class CommandValidator {
+  constructor() {
+    this.errors = [];
+  }
+
+  validate(command) {
+    // Implementation
+  }
+}
+```
+
+#### Files
+
+```bash
+# JavaScript/TypeScript: camelCase
+commandValidator.js
+fileUtils.ts
+safetyPatterns.js
+
+# Scripts: kebab-case
+validate-commands.js
+safe-run.sh
+quick-safe.sh
+
+# Markdown: kebab-case
+analyze-project.md
+code-review.md
+docker-optimize.md
+```
+
+### Import Organization
+
+```javascript
+// 1. External libraries
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+// 2. Internal modules
+const SafetyValidator = require('./safety-validator');
+const safetyPatterns = require('./config/safety-patterns');
+const { validateStructure } = require('./validators/structure-validator');
+
+// 3. Constants and configuration
+const { MAX_COMMANDS, DEFAULT_PHASE } = require('./config/constants');
+```
+
+### Function Documentation
+
+```javascript
+/**
+ * Validates command structure and content
+ * 
+ * @param {string} content - Markdown content to validate
+ * @param {string} filename - Name of the command file
+ * @returns {Object} Validation result with errors and warnings
+ * @throws {Error} If content is empty or invalid
+ */
+function validateCommand(content, filename) {
+  if (!content) {
+    throw new Error('Content cannot be empty');
+  }
+
+  const result = {
+    valid: true,
+    errors: [],
+    warnings: []
+  };
+
+  // Validation logic
+
+  return result;
+}
+```
+
+### Error Handling
+
+```javascript
+// Use descriptive error messages
+try {
+  const content = fs.readFileSync(filepath, 'utf8');
+  return parseContent(content);
+} catch (error) {
+  if (error.code === 'ENOENT') {
+    throw new Error(`Command file not found: ${filepath}`);
+  } else if (error.code === 'EACCES') {
+    throw new Error(`Permission denied reading file: ${filepath}`);
+  } else {
+    throw new Error(`Failed to read command file: ${error.message}`);
+  }
+}
+```
+
+### Code Organization
+
+```javascript
+// Group related functionality
+class CommandValidator {
+  // 1. Constructor
+  constructor() {
+    this.errors = [];
+    this.warnings = [];
+  }
+
+  // 2. Public methods
+  validate(content) {
+    this.errors = [];
+    this.warnings = [];
+    return this._performValidation(content);
+  }
+
+  // 3. Private methods (prefixed with _)
+  _performValidation(content) {
+    this._validateStructure(content);
+    this._validateSecurity(content);
+    this._validateQuality(content);
+    return { valid: this.errors.length === 0 };
+  }
+
+  _validateStructure(content) {
+    // Implementation
+  }
+
+  _validateSecurity(content) {
+    // Implementation
+  }
+
+  _validateQuality(content) {
+    // Implementation
+  }
+}
+```
+
+## Markdown
+
+### Document Structure
+
+```markdown
+# Main Title (H1 - Only one per file)
+
+Short description or introduction.
+
+## Major Section (H2)
+
+Section content.
+
+### Subsection (H3)
+
+Subsection content.
+
+#### Detail Section (H4)
+
+Detailed content.
+```
+
+### Lists
+
+```markdown
+{/* Unordered lists: Use hyphens */}
+- First item
+- Second item
+  - Nested item
+  - Another nested item
+- Third item
+
+{/* Ordered lists: Use numbers */}
+1. First step
+2. Second step
+3. Third step
+```
+
+### Code Blocks
+
+```markdown
+{/* Always specify language */}
+```javascript
+const example = 'code';
+```
+
+{/* Shell commands */}
+```bash
+bun run validate
+```
+
+{/* Multiple language examples */}
+```typescript
+interface Command {
+  name: string;
+  phase: number;
+}
+```
+```
+
+### Links
+
+```markdown
+{/* Internal links: Use relative paths */}
+[See Contributing Guide](/development/contributing)
+
+{/* External links: Use full URLs */}
+[Bun Documentation](https://bun.sh/docs)
+
+{/* Reference-style links for repeated URLs */}
+See [Bun][bun-docs] and [Dagger][dagger-docs].
+
+[bun-docs]: https://bun.sh/docs
+[dagger-docs]: https://docs.dagger.io
+```
+
+### Emphasis
+
+```markdown
+{/* Bold for strong emphasis */}
+**Important:** This is critical information.
+
+{/* Italic for mild emphasis */}
+*Note:* This is additional context.
+
+{/* Code for commands, variables, filenames */}
+Run `bun run validate` to check commands.
+Edit the `plugin.json` file.
+Set the `MAX_COMMANDS` variable.
+```
+
+### Line Length
+
+```markdown
+{/* Maximum 120 characters per line */}
+This is a long line that should be wrapped at 120 characters to maintain
+readability and consistent formatting across all markdown files.
+
+{/* Code blocks can be longer but should remain readable */}
+```bash
+EXPECTED_COMMAND_COUNT=70 node scripts/validate-commands.js --verbose --security-scan
+```
+```
+
+### Tables
+
+```markdown
+| Phase | Name | Command Count |
+|-------|------|---------------|
+| 00 | Initial Workflow | 2 |
+| 01 | Project Setup | 3 |
+| 02 | Development | 5 |
+```
+
+### Frontmatter (Agents)
+
+```markdown
+---
+name: rust-expert
+description: Expert in Rust programming with focus on ownership and lifetimes
+color: blue
+---
+
+Agent content starts here.
+```
+
+## Shell Scripts
+
+### Shebang
+
+```bash
+#!/usr/bin/env bash
+# or
+#!/bin/bash
+```
+
+### Indentation
+
+```bash
+# Use 4 spaces for shell scripts
+if [ "$condition" = "true" ]; then
+    echo "Condition met"
+    process_command
+fi
+```
+
+### Variables
+
+```bash
+# UPPER_CASE for environment variables
+export NODE_ENV=production
+export MAX_RETRIES=3
+
+# lowercase for local variables
+local_var="value"
+command_count=70
+
+# Use ${} for variable expansion
+echo "Found ${command_count} commands"
+```
+
+### Functions
+
+```bash
+# lowercase with underscores
+function validate_commands() {
+    local dir="$1"
+    local count=0
+    
+    # Implementation
+    
+    return $count
+}
+```
+
+### Error Handling
+
+```bash
+# Exit on error
+set -e
+
+# Check command success
+if ! command -v bun &> /dev/null; then
+    echo "Error: Bun is not installed" >&2
+    exit 1
+fi
+
+# Trap errors
+trap 'echo "Error on line $LINENO" >&2' ERR
+```
+
+## EditorConfig
+
+The project uses `.editorconfig` to enforce consistency:
+
+```ini
+# .editorconfig
+root = true
+
+[*]
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.md]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+insert_final_newline = false
+
+[*.js]
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+
+[*.sh]
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+```
+
+## Markdownlint Configuration
+
+```json
+{
+  "MD013": {
+    "line_length": 120,
+    "heading_line_length": 120,
+    "code_block_line_length": 120,
+    "tables": false
+  },
+  "MD033": {
+    "allowed_elements": ["div", "img", "br", "details", "summary"]
+  },
+  "MD041": false,
+  "MD012": {
+    "maximum": 2
+  },
+  "MD025": false
+}
+```
+
+## Linting and Formatting
+
+### Check Formatting
+
+```bash
+# Check markdown formatting
+bun run lint
+
+# Auto-fix markdown issues
+bun run lint:fix
+```
+
+### IDE Setup
+
+#### VS Code
+
+```json
+// .vscode/settings.json
+{
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[markdown]": {
+    "files.insertFinalNewline": false,
+    "editor.wordWrap": "on"
+  },
+  "markdownlint.config": {
+    "extends": ".markdownlint.json"
+  }
+}
+```
+
+#### Prettier (Optional)
+
+```json
+// .prettierrc
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 120
+}
+```
+
+## Pre-commit Checks
+
+Before committing, run:
+
+```bash
+# Format code
+bun run lint:fix
+
+# Validate commands
+bun run validate
+
+# Run tests
+bun run test
+
+# Full CI
+bun run ci
+```
+
+## Common Style Issues
+
+### Trailing Whitespace
+
+❌ **Bad:**
+```javascript
+const value = 'text';  
+//                    ^^ Trailing spaces
+```
+
+✅ **Good:**
+```javascript
+const value = 'text';
+```
+
+### Inconsistent Indentation
+
+❌ **Bad:**
+```javascript
+function example() {
+   const x = 1;  // 3 spaces
+    const y = 2; // 4 spaces
+  const z = 3;   // 2 spaces
+}
+```
+
+✅ **Good:**
+```javascript
+function example() {
+  const x = 1;  // 2 spaces
+  const y = 2;  // 2 spaces
+  const z = 3;  // 2 spaces
+}
+```
+
+### Long Lines
+
+❌ **Bad:**
+```markdown
+This is an extremely long line that exceeds the 120 character limit and should be wrapped to multiple lines for better readability and consistency.
+```
+
+✅ **Good:**
+```markdown
+This is an extremely long line that exceeds the 120 character limit and should
+be wrapped to multiple lines for better readability and consistency.
+```
+
+### Missing Documentation
+
+❌ **Bad:**
+```javascript
+function validate(cmd) {
+  // No documentation
+  return cmd.length > 0;
+}
+```
+
+✅ **Good:**
+```javascript
+/**
+ * Validates command has content
+ * @param {string} cmd - Command to validate
+ * @returns {boolean} True if valid
+ */
+function validate(cmd) {
+  return cmd.length > 0;
+}
+```
+
+## Style Checklist
+
+Before submitting code:
+
+- [ ] Indentation is consistent (2 spaces for JS/MD, 4 for shell)
+- [ ] No trailing whitespace
+- [ ] Line length under 120 characters
+- [ ] Variables use correct naming convention
+- [ ] Functions have JSDoc comments
+- [ ] Imports are organized properly
+- [ ] Code blocks specify language
+- [ ] Markdown lint passes
+- [ ] Error messages are descriptive
+- [ ] No hardcoded secrets
+
+## Next Steps
+
+- Review [Contributing Guide](/development/contributing)
+- Learn [Command Structure](/development/command-structure)
+- Understand [Testing Guide](/development/testing)
+- Explore [Architecture](/development/architecture)

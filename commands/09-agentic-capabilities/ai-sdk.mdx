@@ -1,0 +1,459 @@
+---
+title: "ai-sdk"
+description: "Integrate AI SDK capabilities for advanced model interactions"
+---
+
+## Overview
+
+The `ai-sdk` command enables integration with AI SDK frameworks for advanced model interactions, custom AI capabilities, and extended language model functionalities.
+
+## Usage
+
+```bash
+/ai-sdk [action] [provider] [capability] [parameters]
+```
+
+## Command Examples
+
+### Initialize AI SDK Integration
+
+```bash
+/ai-sdk init anthropic --models=claude-3.5-sonnet,claude-4
+```
+
+### Configure Multiple Providers
+
+```bash
+/ai-sdk configure multi --providers=anthropic,openai,cohere
+```
+### Implement Custom Tools
+
+```bash
+/ai-sdk extend tools --custom=code-analysis,data-processing
+```
+
+### Enable Advanced Features
+
+```bash
+/ai-sdk enable features --streaming=true --function-calling=true
+```
+
+## Core Capabilities
+
+### Model Integration
+
+**Supported Providers**
+- **Anthropic**: Claude models with extended context
+- **OpenAI**: GPT models and embeddings
+- **Cohere**: Command and embedding models
+- **Google**: Gemini models
+- **Local Models**: Ollama, LM Studio
+
+**Model Configuration**
+```yaml
+model_config:
+  provider: anthropic
+  model: claude-3.5-sonnet
+  parameters:
+    temperature: 0.7
+    max_tokens: 4096
+    streaming: true
+  fallback:
+    model: claude-3-opus
+    on: rate_limit, error
+```
+
+### Function Calling
+
+**Tool Definition**
+```typescript
+interface Tool {
+  name: string;
+  description: string;
+  parameters: {
+    type: "object";
+    properties: Record<string, {
+      type: string;
+      description: string;
+    }>;
+    required: string[];
+  };
+  handler: (params: any) => Promise<any>;
+}
+```
+
+**Example Tool**
+```typescript
+const codeAnalysisTool: Tool = {
+  name: "analyze_code",
+  description: "Analyze code for quality, security, and performance",
+  parameters: {
+    type: "object",
+    properties: {
+      code: { type: "string", description: "Code to analyze" },
+      language: { type: "string", description: "Programming language" },
+      focus: { type: "string", description: "Analysis focus area" }
+    },
+    required: ["code", "language"]
+  },
+  handler: async ({ code, language, focus }) => {
+    return await analyzeCode(code, language, focus);
+  }
+};
+```
+
+### Streaming Responses
+
+**Stream Configuration**
+```typescript
+const stream = await ai.generateStream({
+  model: "claude-3.5-sonnet",
+  messages: messages,
+  stream: true,
+  onChunk: (chunk) => {
+    process.stdout.write(chunk.content);
+  },
+  onComplete: (fullResponse) => {
+    console.log("\nGeneration complete");
+  }
+});
+```
+
+### Embeddings and Vector Search
+
+**Generate Embeddings**
+```typescript
+const embeddings = await ai.embeddings.create({
+  model: "text-embedding-3-large",
+  input: [
+    "Code review best practices",
+    "Security vulnerability patterns",
+    "Performance optimization techniques"
+  ]
+});
+```
+
+**Semantic Search**
+```typescript
+const results = await ai.vectorSearch({
+  query: "How to optimize database queries?",
+  embeddings: codebaseEmbeddings,
+  topK: 5,
+  similarityThreshold: 0.8
+});
+```
+
+## Advanced Features
+
+### Multi-Model Orchestration
+
+```yaml
+orchestration:
+  strategy: best_for_task
+  models:
+    reasoning:
+      provider: anthropic
+      model: claude-3-opus
+    coding:
+      provider: anthropic
+      model: claude-3.5-sonnet
+    analysis:
+      provider: openai
+      model: gpt-4-turbo
+  routing:
+    automatic: true
+    fallback_enabled: true
+```
+
+### Custom AI Agents
+
+**Agent Configuration**
+```typescript
+interface AIAgent {
+  name: string;
+  model: string;
+  systemPrompt: string;
+  tools: Tool[];
+  memory: MemoryConfig;
+  capabilities: string[];
+}
+
+const securityAgent: AIAgent = {
+  name: "SecurityAnalyst",
+  model: "claude-3.5-sonnet",
+  systemPrompt: "You are an expert security analyst...",
+  tools: [scanVulnerabilities, analyzeThreats, generateReport],
+  memory: { type: "conversation", maxMessages: 20 },
+  capabilities: ["code_review", "threat_modeling", "compliance"]
+};
+```
+
+### Context Management
+
+**Context Window Optimization**
+```typescript
+const contextManager = {
+  strategy: "intelligent_truncation",
+  prioritization: [
+    "recent_messages",
+    "critical_information",
+    "user_queries",
+    "historical_context"
+  ],
+  maxTokens: 100000,
+  compression: {
+    enabled: true,
+    method: "semantic_summarization"
+  }
+};
+```
+
+### Prompt Engineering
+
+**Template System**
+```typescript
+const promptTemplate = {
+  system: `You are a {{role}} with expertise in {{domain}}.`,
+  user: `{{task}}\n\nContext: {{context}}\n\nRequirements: {{requirements}}`,
+  variables: {
+    role: "Senior Software Architect",
+    domain: "distributed systems",
+    task: "Design microservices architecture",
+    context: projectContext,
+    requirements: systemRequirements
+  }
+};
+```
+
+**Chain of Thought**
+```typescript
+const reasoningChain = [
+  { step: "understand", prompt: "Analyze the problem..." },
+  { step: "plan", prompt: "Create a solution approach..." },
+  { step: "execute", prompt: "Implement the solution..." },
+  { step: "validate", prompt: "Verify the results..." }
+];
+```
+
+## Integration Patterns
+
+### MCP Server Integration
+
+```typescript
+import { MCPServer } from '@modelcontextprotocol/sdk';
+
+const aiMCPServer = new MCPServer({
+  name: "ai-sdk-server",
+  version: "1.0.0",
+  capabilities: {
+    tools: aiTools,
+    resources: aiResources,
+    prompts: aiPrompts
+  }
+});
+```
+
+### Workflow Integration
+
+```yaml
+workflow:
+  - step: code_generation
+    ai_sdk:
+      model: claude-3.5-sonnet
+      tools: [file_operations, code_analysis]
+  - step: code_review
+    ai_sdk:
+      model: claude-3-opus
+      tools: [static_analysis, security_scan]
+  - step: documentation
+    ai_sdk:
+      model: claude-3-sonnet
+      tools: [markdown_generation, diagram_creation]
+```
+
+### Agent Communication
+
+```typescript
+interface AgentMessage {
+  from: string;
+  to: string;
+  type: 'request' | 'response' | 'broadcast';
+  content: any;
+  metadata: {
+    timestamp: Date;
+    priority: 'low' | 'medium' | 'high';
+    requiresResponse: boolean;
+  };
+}
+
+const communicationBus = new AgentCommunicationBus({
+  transport: 'message_queue',
+  serialization: 'json',
+  encryption: true
+});
+```
+
+## Performance Optimization
+
+### Caching Strategy
+
+```yaml
+caching:
+  prompt_caching:
+    enabled: true
+    cache_ttl: 3600
+    cache_key_strategy: content_hash
+  response_caching:
+    enabled: true
+    cache_deterministic: true
+  embedding_caching:
+    enabled: true
+    cache_size: 10000
+```
+
+### Batching and Parallelization
+
+```typescript
+const batchProcessor = {
+  maxBatchSize: 10,
+  maxConcurrent: 5,
+  timeout: 30000,
+  retryStrategy: {
+    maxRetries: 3,
+    backoff: 'exponential'
+  }
+};
+
+const results = await ai.processBatch(requests, batchProcessor);
+```
+
+### Rate Limiting
+
+```yaml
+rate_limiting:
+  provider: anthropic
+  limits:
+    requests_per_minute: 50
+    tokens_per_minute: 40000
+  strategy: token_bucket
+  backoff:
+    initial_delay: 1000
+    max_delay: 60000
+    multiplier: 2
+```
+
+## Monitoring and Analytics
+
+### Usage Tracking
+
+```typescript
+const analytics = {
+  trackTokenUsage: true,
+  trackLatency: true,
+  trackErrors: true,
+  metrics: {
+    totalRequests: 0,
+    totalTokens: 0,
+    averageLatency: 0,
+    errorRate: 0
+  }
+};
+```
+
+### Cost Management
+
+```yaml
+cost_management:
+  budget:
+    daily: 100.00
+    monthly: 2000.00
+  alerts:
+    - threshold: 80%
+      action: notify
+    - threshold: 95%
+      action: throttle
+  tracking:
+    per_model: true
+    per_agent: true
+    per_workflow: true
+```
+
+## Security and Compliance
+
+### API Key Management
+
+```yaml
+security:
+  api_keys:
+    storage: environment_variables
+    rotation: automatic
+    encryption: at_rest
+  access_control:
+    role_based: true
+    audit_logging: true
+```
+
+### Data Privacy
+
+```yaml
+privacy:
+  data_handling:
+    pii_detection: enabled
+    auto_redaction: true
+    retention_policy: 30_days
+  compliance:
+    gdpr: enabled
+    hipaa: enabled
+    soc2: enabled
+```
+
+## Best Practices
+
+### Model Selection
+
+1. **Task Complexity**: Match model capability to task requirements
+2. **Cost Optimization**: Use appropriate model tiers
+3. **Latency Requirements**: Consider speed vs quality tradeoffs
+4. **Context Needs**: Select models with sufficient context windows
+
+### Error Handling
+
+```typescript
+try {
+  const response = await ai.generate(request);
+  return response;
+} catch (error) {
+  if (error.type === 'rate_limit') {
+    await sleep(error.retryAfter * 1000);
+    return retry(request);
+  } else if (error.type === 'context_length') {
+    return truncateAndRetry(request);
+  } else {
+    throw error;
+  }
+}
+```
+
+### Testing and Validation
+
+```yaml
+testing:
+  unit_tests:
+    - tool_functionality
+    - prompt_templates
+    - error_handling
+  integration_tests:
+    - model_interactions
+    - agent_coordination
+    - workflow_execution
+  performance_tests:
+    - latency_benchmarks
+    - throughput_limits
+    - resource_usage
+```
+
+## Related Commands
+
+- [mcp-configure](/commands/09-agentic-capabilities/mcp-configure) - MCP server configuration
+- [mcp-extend](/commands/09-agentic-capabilities/mcp-extend) - Custom MCP development
+- [agent-init](/commands/09-agentic-capabilities/agent-init) - Initialize AI agents

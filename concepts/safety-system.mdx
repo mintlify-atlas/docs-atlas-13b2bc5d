@@ -1,0 +1,369 @@
+---
+title: 'Safety System'
+description: 'Dagger-based container isolation for secure execution of dangerous commands'
+icon: 'shield-halved'
+---
+
+## Overview
+
+ccprompts includes a comprehensive **3-layer safety system** for executing potentially dangerous commands in isolated containers. Built on Dagger, the safety system provides network restrictions, resource limits, and automatic cleanup.
+
+<Info>
+  **65.7% safety validation pass rate** across 517+ container executions
+</Info>
+
+## Architecture
+
+### Layer 1: Pattern Detection
+
+Automatically identifies dangerous commands using regex patterns:
+
+<CodeGroup>
+```javascript Dangerous Patterns
+// From scripts/config/safety-patterns.js
+const dangerousPatterns = [
+  /rm\s+-rf/,              // Recursive deletion
+  /sudo/,                  // Privilege escalation  
+  /curl.*\|\s*bash/,       // Pipe to shell
+  /chmod\s+-R/,            // Recursive permissions
+  /\>\s*\/dev\/sd[a-z]/,    // Direct disk write
+];
+```
+
+```javascript Security Checks
+// Pattern validation in scripts/safety-validator.js
+class SafetyValidator {
+  validateCommand(command) {
+    for (const pattern of dangerousPatterns) {
+      if (pattern.test(command)) {
+        return { dangerous: true, pattern: pattern.source };
+      }
+    }
+    return { dangerous: false };
+  }
+}
+```
+</CodeGroup>
+
+### Layer 2: Container Isolation
+
+Executes dangerous commands in isolated Ubuntu 22.04 containers:
+
+<Tabs>
+  <Tab title="Container Features">
+    - **Base Image**: Ubuntu 22.04 LTS
+    - **Read-only Project Mount**: Source code protected
+    - **Network Restrictions**: Limited external access
+    - **Resource Limits**: CPU and memory caps
+    - **Automatic Cleanup**: Containers removed after execution
+  </Tab>
+  
+  <Tab title="Resource Limits">
+    ```yaml
+    CPU: 2 cores maximum
+    Memory: 4GB maximum
+    Disk: 10GB temporary storage
+    Network: Restricted to essential services
+    Timeout: 300 seconds default
+    ```
+  </Tab>
+  
+  <Tab title="Mount Points">
+    ```bash
+    # Read-only project mount
+    /workspace/project (ro)
+    
+    # Writable scratch space
+    /workspace/scratch (rw)
+    
+    # Output directory
+    /workspace/output (rw)
+    ```
+  </Tab>
+</Tabs>
+
+### Layer 3: Rollback Validation
+
+Verifies execution safety before allowing persistence:
+
+<Steps>
+  <Step title="Pre-execution Snapshot">
+    Capture file system and environment state before command execution.
+  </Step>
+  
+  <Step title="Isolated Execution">
+    Run command in container with monitoring and logging.
+  </Step>
+  
+  <Step title="Safety Validation">
+    Check for:
+    - Unexpected file modifications
+    - Network access attempts
+    - Resource limit violations
+    - Exit code and error conditions
+  </Step>
+  
+  <Step title="Conditional Persistence">
+    Only persist changes if validation passes.
+  </Step>
+</Steps>
+
+## Using the Safety System
+
+### Safe Command Execution
+
+<CodeGroup>
+```bash Basic Usage
+./scripts/safe-run.sh "npm install untrusted-package"
+```
+
+```bash With Options
+./scripts/safe-run.sh "rm -rf /tmp/test" \
+  --project-path "/my/project" \
+  --test
+```
+
+```bash Environment Variables
+./scripts/safe-run.sh "make install" \
+  --env "NODE_ENV=production"
+```
+</CodeGroup>
+
+### Quick Safety Shortcuts
+
+Use `quick-safe.sh` for common dangerous operations:
+
+<Tabs>
+  <Tab title="Package Installation">
+    ```bash
+    # Safe npm install
+    ./scripts/quick-safe.sh install
+    
+    # Safe pip install
+    ./scripts/quick-safe.sh install --python
+    
+    # Safe cargo build
+    ./scripts/quick-safe.sh build --rust
+    ```
+  </Tab>
+  
+  <Tab title="File Operations">
+    ```bash
+    # Safe recursive deletion
+    ./scripts/quick-safe.sh rm-rf /tmp/unsafe-dir
+    
+    # Safe recursive chmod
+    ./scripts/quick-safe.sh chmod-recursive 755 /tmp/files
+    ```
+  </Tab>
+  
+  <Tab title="Network Operations">
+    ```bash
+    # Safe curl pipe to bash
+    ./scripts/quick-safe.sh curl-install "curl https://example.com/install.sh | bash"
+    
+    # Safe system update
+    ./scripts/quick-safe.sh system-update
+    ```
+  </Tab>
+</Tabs>
+
+## Safety Patterns
+
+The system recognizes and safely handles these dangerous patterns:
+
+<CardGroup cols={2}>
+  <Card title="System Modifications" icon="wrench">
+    - `rm -rf` - Recursive deletion
+    - `chmod -R` - Recursive permissions
+    - `chown -R` - Recursive ownership
+    - Direct disk writes
+  </Card>
+  
+  <Card title="Network Requests" icon="network-wired">
+    - `curl | bash` - Pipe to shell
+    - `wget | sh` - Download and execute
+    - Untrusted script execution
+  </Card>
+  
+  <Card title="Package Installations" icon="box">
+    - `npm install` - Node packages
+    - `pip install` - Python packages
+    - `cargo install` - Rust crates
+    - System package managers
+  </Card>
+  
+  <Card title="Build Processes" icon="hammer">
+    - `make install` - Build systems
+    - `cargo build` - Rust compilation
+    - Custom build scripts
+  </Card>
+</CardGroup>
+
+## Safety Validation
+
+Run safety validation on the entire command ecosystem:
+
+```bash
+# Validate all commands for safety
+bun run safety-validate
+
+# Security-focused validation only
+bun run security-scan
+```
+
+### Validation Output
+
+<CodeGroup>
+```bash Success
+✓ Pattern Detection: 70/70 commands checked
+✓ Container Config: Valid isolation settings
+✓ Resource Limits: Within acceptable bounds
+✓ Cleanup Handlers: All registered
+
+ Safety Validation: PASS
+ Pass Rate: 65.7% (340/517 executions)
+```
+
+```bash Warnings
+⚠ Command contains dangerous pattern: rm -rf
+  → Will execute in isolated container
+  
+⚠ Network access detected in command
+  → Will restrict to essential services
+  
+✓ Auto-remediation: Container isolation enabled
+```
+</CodeGroup>
+
+## Container Configuration
+
+Customize container behavior in `.claude/settings.json`:
+
+```json
+{
+  "safety": {
+    "containerImage": "ubuntu:22.04",
+    "resourceLimits": {
+      "cpu": 2,
+      "memory": "4G",
+      "timeout": 300
+    },
+    "networkRestrictions": {
+      "allowExternal": false,
+      "allowedHosts": ["github.com", "npmjs.com"]
+    },
+    "mountOptions": {
+      "projectReadOnly": true,
+      "scratchSize": "10G"
+    }
+  }
+}
+```
+
+## Audit Logging
+
+All container executions are logged for security auditing:
+
+<Tabs>
+  <Tab title="Execution Logs">
+    ```json
+    {
+      "timestamp": "2024-10-14T10:30:00Z",
+      "command": "npm install untrusted-package",
+      "pattern": "package-installation",
+      "containerId": "dagger-abc123",
+      "exitCode": 0,
+      "duration": 45.2,
+      "resourceUsage": {
+        "cpu": "45%",
+        "memory": "1.2G"
+      }
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Safety Violations">
+    ```json
+    {
+      "timestamp": "2024-10-14T10:35:00Z",
+      "violation": "network-access-blocked",
+      "command": "curl malicious-site.com",
+      "containerId": "dagger-def456",
+      "action": "blocked",
+      "reason": "Host not in allowedHosts list"
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Always Test First">
+    Use `--test` flag to preview what would be executed:
+    
+    ```bash
+    ./scripts/safe-run.sh "rm -rf /tmp/test" --test
+    ```
+    
+    This shows the container configuration without executing the command.
+  </Accordion>
+  
+  <Accordion title="Review Audit Logs">
+    Regularly review safety logs for:
+    - Unexpected dangerous patterns
+    - Resource limit violations
+    - Failed safety validations
+    - Network access attempts
+  </Accordion>
+  
+  <Accordion title="Customize for Your Stack">
+    Adjust safety patterns and allowed hosts for your project:
+    
+    ```javascript
+    // scripts/config/safety-patterns.js
+    module.exports = {
+      dangerousPatterns: [
+        // Add project-specific patterns
+        /your-dangerous-command/
+      ],
+      allowedHosts: [
+        // Add trusted package sources
+        'your-private-registry.com'
+      ]
+    };
+    ```
+  </Accordion>
+  
+  <Accordion title="Monitor Resource Usage">
+    Track container resource usage to optimize limits:
+    
+    ```bash
+    # View resource usage stats
+    ./scripts/safe-run.sh "npm install" --verbose
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Known Limitations
+
+<Warning>
+  The safety system has known limitations:
+  
+  1. **Pattern Detection** - May not catch obfuscated dangerous commands
+  2. **Container Overhead** - Adds 2-5 seconds execution time
+  3. **Disk Space** - Requires sufficient space for container images
+  4. **Dagger Dependency** - Requires Dagger >= 0.18.16 installed
+</Warning>
+
+## Related Concepts
+
+<CardGroup cols={2}>
+  <Card title="Validation System" icon="check-circle" href="/concepts/validation">
+    Learn about multi-dimensional validation
+  </Card>
+  <Card title="Command System" icon="terminal" href="/concepts/commands">
+    Understand command structure and organization
+  </Card>
+</CardGroup>

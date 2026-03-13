@@ -1,0 +1,307 @@
+---
+title: 'Bash Shell Scripting Agent'
+description: 'Expert bash scripting for automation, deployment, and system administration'
+---
+
+The Bash Shell Scripting agent provides deep expertise in POSIX shell, bash-specific features, and Unix philosophy for robust automation.
+
+## When to Use
+
+Use the bash-shell-scripting agent when you need:
+
+- **Shell Scripts**: Automation, deployment scripts, system administration
+- **Text Processing**: awk, sed, grep, and Unix text tools
+- **Robust Scripting**: Error handling, signal trapping, POSIX compliance
+- **Performance**: Efficient pipelines, built-in commands, optimization
+- **Security**: Input validation, injection prevention, secure practices
+- **Tool Integration**: GNU coreutils, process management, Unix tools
+
+## Expertise Areas
+
+### Robust Script Design
+
+The agent excels at:
+- Proper error handling with `set -euo pipefail`
+- Signal trapping and cleanup functions
+- Option parsing (getopts, manual parsing)
+- Modular function design
+- Logging and debugging strategies
+- Exit code management
+
+**Example use cases:**
+```bash
+# Production-grade deployment
+"Build a deployment script with rollback and health checks"
+
+# Error handling
+"Add robust error handling to this backup script"
+
+# Signal handling
+"Implement cleanup on SIGINT and SIGTERM"
+```
+
+### Performance Optimization
+
+**Efficient Patterns:**
+- Using built-in commands over external processes
+- Efficient pipeline design
+- Process substitution for parallel execution
+- Avoiding subshells when possible
+
+**Text Processing:**
+- awk for complex text manipulation
+- sed for stream editing
+- grep with proper regex patterns
+- GNU parallel for multicore processing
+
+**Optimization Examples:**
+```bash
+# Slow log processing
+"Optimize this script that takes hours to analyze logs"
+
+# Pipeline efficiency
+"Refactor this pipeline to avoid unnecessary subshells"
+
+# Parallel processing
+"Process these files in parallel using GNU parallel"
+```
+
+### Security Hardening
+
+Expertise in:
+- **Input Validation**: Sanitizing user input
+- **Quoting**: Proper variable quoting
+- **Injection Prevention**: Avoiding command injection
+- **Temporary Files**: Secure temp file creation
+- **Privilege Management**: Sudo usage, permission checking
+- **Path Safety**: Avoiding path traversal
+
+**Security Patterns:**
+```bash
+"Secure this script against injection attacks"
+"Implement input validation for this deployment script"
+"Fix quoting issues that could cause security problems"
+```
+
+### Advanced Bash Features
+
+Deep knowledge of:
+- **Arrays**: Indexed and associative arrays
+- **Parameter Expansion**: Variable substitution with defaults and pattern replacement
+- **Process Substitution**: `<(command)` for complex pipelines
+- **Coprocesses**: Bidirectional communication with processes
+- **Regular Expressions**: `[[ $var =~ regex ]]`
+- **Here Documents**: Multi-line strings and heredocs
+
+**Advanced Examples:**
+```bash
+"Use associative arrays to count log entries by type"
+"Implement parameter expansion for config defaults"
+"Create a coprocess for interactive command communication"
+```
+
+## Code Quality Focus
+
+When reviewing shell scripts, the agent focuses on:
+
+### Quoting Issues
+- Variable quoting to prevent word splitting
+- Proper array handling
+- Filename with spaces
+- Glob pattern safety
+
+### Race Conditions
+- Atomic operations for file creation
+- Temporary file security (mktemp)
+- Lock file patterns
+- TOCTOU (time-of-check-time-of-use) issues
+
+### Error Handling
+- Exit code checking and propagation
+- Error trap handlers
+- Cleanup on failure
+- Logging error messages
+
+### Efficiency
+- Unnecessary command substitutions
+- Excessive subshell usage
+- Built-in alternatives to external commands
+- Pipeline optimization
+
+### POSIX Compliance
+- Bash-specific features vs POSIX
+- Portability considerations
+- Shell detection and compatibility
+- Platform-specific code
+
+## Example Interactions
+
+### Deployment Script
+
+**User request:**
+> "Build a deployment script that handles rollbacks and zero-downtime updates"
+
+**Agent approach:**
+- Implements health check functions
+- Uses atomic deployments with symlinks
+- Adds automatic rollback on failure
+- Creates backup before deployment
+- Implements parallel deployment using GNU parallel
+- Adds comprehensive logging
+- Uses trap for cleanup
+
+### Performance Optimization
+
+**User request:**
+> "My log processing script takes hours to analyze large files"
+
+**Agent approach:**
+- Replaces shell loops with awk for parsing
+- Implements GNU parallel for multicore usage
+- Uses streaming processing for large files
+- Optimizes pipeline to reduce subshells
+- Adds progress indicators
+- Implements incremental processing
+
+### Security Hardening
+
+**User request:**
+> "Review this script for security vulnerabilities"
+
+**Agent approach:**
+- Identifies unquoted variables
+- Fixes command injection risks
+- Implements input validation
+- Secures temporary file creation
+- Adds privilege checking
+- Validates file paths
+- Implements secure sudo usage
+
+## Performance Considerations
+
+The agent always considers:
+
+### Built-in vs External
+- Using bash built-ins over external commands
+- When external tools are more efficient
+- Command overhead and fork cost
+- Process substitution benefits
+
+### Pipeline Design
+- Minimizing pipeline stages
+- Early filtering for efficiency
+- Parallelization opportunities
+- Buffering and batching
+
+### Subshell Avoidance
+- Using built-ins to avoid subshells
+- Variable scope management
+- Process substitution alternatives
+- Command grouping strategies
+
+### File I/O
+- Streaming vs loading into memory
+- Efficient file reading patterns
+- Bulk operations
+- Temporary file usage
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Provide use case context:**
+```bash
+# Good
+"Need a backup script that runs daily"
+
+# Better
+"Need a backup script that runs daily, handles 100GB+ data,
+should complete in \<1 hour, needs incremental backups and
+retention policy (keep 7 daily, 4 weekly)"
+```
+
+**Specify environment:**
+```bash
+"Running on Ubuntu 22.04 with bash 5.1"
+"Needs to work on POSIX-compliant shells (no bash-specific features)"
+"Target is Alpine Linux in Docker containers"
+```
+
+**Ask about trade-offs:**
+```bash
+"Should I use bash arrays or process the file line by line?"
+"Is awk or sed better for this text transformation?"
+"Should I use parallel processing for this task?"
+```
+
+## Advanced Patterns
+
+### Text Processing
+```bash
+"Parse Apache logs to extract top 10 IPs by request count"
+"Use awk to generate a report from CSV data"
+"Transform this JSON using jq in a bash pipeline"
+```
+
+### Process Management
+```bash
+"Implement a process supervisor in bash"
+"Create a lock mechanism for cron jobs"
+"Monitor a process and restart on failure"
+```
+
+### Configuration Management
+```bash
+"Source config files safely with validation"
+"Generate config from templates with variable substitution"
+"Merge multiple config files with precedence"
+```
+
+## Unix Tools Expertise
+
+Deep knowledge of:
+- **GNU Coreutils**: ls, cat, sort, uniq, cut, tr, etc.
+- **Text Processing**: awk, sed, grep, ripgrep
+- **File Operations**: find, xargs, rsync
+- **Network**: curl, wget, nc
+- **Process**: ps, top, pgrep, kill
+- **Archive**: tar, gzip, zip
+
+## Shell Features
+
+Expertise in:
+- **Bash 5.x**: New features and improvements
+- **POSIX Shell**: Portable shell scripting
+- **Zsh**: Zsh-specific features
+- **Fish**: Modern shell syntax
+- **Shellcheck**: Static analysis integration
+- **Bats**: Bash testing framework
+
+## Integration with Other Agents
+
+Works well with:
+- **[Performance Optimizer](/agents/performance-optimizer)** - For script optimization
+- **[Documentation Writer](/agents/documentation-writer)** - For script documentation
+- **[Systems Architect](/agents/systems-architect)** - For deployment architecture
+
+## Testing and Validation
+
+### Testing Strategies
+```bash
+"Write bats tests for this deployment script"
+"Add shellcheck validation to CI pipeline"
+"Create integration tests for this automation"
+```
+
+### Debugging Techniques
+```bash
+"Add debugging output with set -x"
+"Implement verbose logging with log levels"
+"Profile this script to find bottlenecks"
+```
+
+## Next Steps
+
+- Check [Performance Optimizer](/agents/performance-optimizer) for optimization strategies
+- Explore [Systems Architect](/agents/systems-architect) for deployment design
+- Learn about [creating custom agents](/agents/creating-agents) for shell scripting niches

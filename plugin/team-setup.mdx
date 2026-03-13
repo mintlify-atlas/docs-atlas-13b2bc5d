@@ -1,0 +1,500 @@
+---
+title: 'Team Setup'
+description: 'Configure ccprompts for automatic team-wide installation and consistent tooling'
+icon: 'users'
+---
+
+## Overview
+
+Set up ccprompts for your entire team with automatic installation, consistent permissions, and shared configuration. Team members who trust your repository folder will automatically get the plugin installed.
+
+<Info>
+  Team setup ensures everyone has the same commands, agents, and workflows without manual installation.
+</Info>
+
+## Quick Team Setup
+
+<Steps>
+  <Step title="Create Settings File">
+    Add `.claude/settings.json` to your repository:
+    
+    ```json
+    {
+      "pluginMarketplaces": [
+        "ursisterbtw/ccprompts"
+      ],
+      "plugins": [
+        "ccprompts@ursisterbtw"
+      ]
+    }
+    ```
+  </Step>
+  
+  <Step title="Commit to Repository">
+    ```bash
+    git add .claude/settings.json
+    git commit -m "feat: add ccprompts plugin for team"
+    git push origin main
+    ```
+  </Step>
+  
+  <Step title="Team Members Pull Changes">
+    Team members pull the latest changes:
+    ```bash
+    git pull origin main
+    ```
+  </Step>
+  
+  <Step title="Trust Repository Folder">
+    Each team member trusts the repository folder in Claude Code, and the plugin installs automatically.
+  </Step>
+</Steps>
+
+## Configuration Options
+
+### Basic Configuration
+
+```json
+{
+  "pluginMarketplaces": [
+    "ursisterbtw/ccprompts"
+  ],
+  "plugins": [
+    "ccprompts@ursisterbtw"
+  ],
+  "env": {
+    "CLAUDE_CODE_PROJECT_TYPE": "command-ecosystem",
+    "CLAUDE_CODE_ENABLE_MCP": "1"
+  }
+}
+```
+
+### Advanced Configuration
+
+Include custom permissions and settings:
+
+```json
+{
+  "pluginMarketplaces": [
+    "ursisterbtw/ccprompts"
+  ],
+  "plugins": [
+    "ccprompts@ursisterbtw"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(docker:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_PROJECT_TYPE": "web-application",
+    "CLAUDE_CODE_ENABLE_MCP": "1",
+    "NODE_ENV": "development"
+  }
+}
+```
+
+## Team Workflows
+
+### Development Team Setup
+
+<Tabs>
+  <Tab title="Frontend Team">
+    ```json
+    {
+      "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+      "plugins": ["ccprompts@ursisterbtw"],
+      "permissions": {
+        "allow": [
+          "Bash(npm:*)",
+          "Bash(git:*)",
+          "Read",
+          "Write",
+          "Edit"
+        ]
+      },
+      "env": {
+        "CLAUDE_CODE_PROJECT_TYPE": "frontend",
+        "NODE_ENV": "development"
+      }
+    }
+    ```
+    
+    **Recommended commands:**
+    - `/analyze-project` - Understand codebase
+    - `/optimize` - Performance tuning
+    - `/test unit comprehensive` - Testing
+    - `/document api markdown` - Documentation
+  </Tab>
+  
+  <Tab title="Backend Team">
+    ```json
+    {
+      "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+      "plugins": ["ccprompts@ursisterbtw"],
+      "permissions": {
+        "allow": [
+          "Bash(pip:*)",
+          "Bash(cargo:*)",
+          "Bash(docker:*)",
+          "Bash(git:*)",
+          "Read",
+          "Write",
+          "Edit"
+        ]
+      },
+      "env": {
+        "CLAUDE_CODE_PROJECT_TYPE": "backend",
+        "CLAUDE_CODE_ENABLE_MCP": "1"
+      }
+    }
+    ```
+    
+    **Recommended commands:**
+    - `/audit-security full-codebase` - Security
+    - `/migrate` - Database migrations
+    - `/setup-ci github professional` - CI/CD
+    - `/monitor` - Observability
+  </Tab>
+  
+  <Tab title="DevOps Team">
+    ```json
+    {
+      "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+      "plugins": ["ccprompts@ursisterbtw"],
+      "permissions": {
+        "allow": [
+          "Bash(docker:*)",
+          "Bash(kubectl:*)",
+          "Bash(terraform:*)",
+          "Bash(git:*)",
+          "Read",
+          "Write"
+        ]
+      },
+      "env": {
+        "CLAUDE_CODE_PROJECT_TYPE": "infrastructure",
+        "CLAUDE_CODE_ENABLE_MCP": "1"
+      }
+    }
+    ```
+    
+    **Recommended commands:**
+    - `/deploy` - Deployment automation
+    - `/rollback` - Safe rollback procedures
+    - `/health-check` - System monitoring
+    - `/harden enterprise` - Security hardening
+  </Tab>
+</Tabs>
+
+### Security Configuration
+
+For security-conscious teams:
+
+```json
+{
+  "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+  "plugins": ["ccprompts@ursisterbtw"],
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(sudo:*)",
+      "Bash(chmod:*)",
+      "Write"
+    ]
+  },
+  "safety": {
+    "containerImage": "ubuntu:22.04",
+    "networkRestrictions": {
+      "allowExternal": false,
+      "allowedHosts": ["github.com"]
+    }
+  }
+}
+```
+
+<Warning>
+  Restrictive permissions may limit some commands. Test thoroughly before deploying to the team.
+</Warning>
+
+## Onboarding New Team Members
+
+### Onboarding Checklist
+
+<Steps>
+  <Step title="Install Claude Code">
+    Ensure Claude Code is installed and up-to-date.
+  </Step>
+  
+  <Step title="Clone Repository">
+    ```bash
+    git clone https://github.com/yourorg/yourproject.git
+    cd yourproject
+    ```
+  </Step>
+  
+  <Step title="Trust Repository">
+    Trust the repository folder in Claude Code to enable plugin installation.
+  </Step>
+  
+  <Step title="Verify Installation">
+    ```bash
+    /help  # Check available commands
+    /agents  # Check available agents
+    ```
+  </Step>
+  
+  <Step title="Run Project Analysis">
+    ```bash
+    /analyze-project
+    ```
+    Get personalized recommendations for the project.
+  </Step>
+</Steps>
+
+### Onboarding Documentation
+
+Create `docs/ONBOARDING.md` in your repository:
+
+```markdown
+# Developer Onboarding
+
+## Setup
+
+1. Install Claude Code from https://claude.ai/code
+2. Clone this repository
+3. Trust the repository folder in Claude Code
+4. Verify ccprompts plugin is installed: `/plugin list`
+
+## Essential Commands
+
+- `/analyze-project` - Understand the codebase
+- `/document dev` - Generate/update documentation
+- `/test unit` - Run comprehensive tests
+- `/code-review` - Request code review assistance
+
+## Available Agents
+
+- `@python-expert` - Python development help
+- `@javascript-expert` - JS/TS development help
+- `@systems-architect` - Architecture decisions
+- `@documentation-writer` - Documentation assistance
+
+## Workflows
+
+See `docs/WORKFLOWS.md` for common development workflows.
+```
+
+## Version Pinning
+
+Pin ccprompts version for stability:
+
+```json
+{
+  "pluginMarketplaces": ["ursisterbtw/ccprompts"],
+  "plugins": [
+    "ccprompts@ursisterbtw#v0.2.0"
+  ]
+}
+```
+
+<Info>
+  Version pinning ensures all team members use the same plugin version, avoiding compatibility issues.
+</Info>
+
+### Updating Team Version
+
+<Steps>
+  <Step title="Test New Version">
+    Test the new version in a development environment:
+    ```bash
+    /plugin update ccprompts
+    /analyze-project  # Verify functionality
+    ```
+  </Step>
+  
+  <Step title="Update Settings">
+    Update `.claude/settings.json` with new version:
+    ```json
+    {
+      "plugins": ["ccprompts@ursisterbtw#v0.3.0"]
+    }
+    ```
+  </Step>
+  
+  <Step title="Communicate Change">
+    Notify team of the update and any breaking changes.
+  </Step>
+  
+  <Step title="Commit and Push">
+    ```bash
+    git commit -m "chore: update ccprompts to v0.3.0"
+    git push origin main
+    ```
+  </Step>
+</Steps>
+
+## Team-Specific Customization
+
+### Custom Workflows
+
+Define team-specific workflows in `.claude/workflows/`:
+
+```json
+// .claude/workflows/feature-development.json
+{
+  "name": "feature-development",
+  "description": "Complete feature development workflow",
+  "steps": [
+    "/analyze-project",
+    "/test unit comprehensive",
+    "/code-review",
+    "/document api"
+  ]
+}
+```
+
+Team members can run the workflow:
+```bash
+/intelligent-chain "feature-development"
+```
+
+### Custom Agents
+
+Create team-specific agents:
+
+```bash
+# Use agent-template-wizard
+@agent-template-wizard "Create an agent for our internal API framework"
+```
+
+Share custom agents via repository:
+```bash
+.claude/
+├── agents/
+│   ├── internal-api-expert.md  # Custom agent
+│   └── ...
+└── settings.json
+```
+
+## Monitoring and Analytics
+
+### Usage Tracking
+
+Track plugin usage across the team:
+
+```bash
+# View command usage stats
+/analyze-project
+
+# Check validation results
+bun run validate
+```
+
+### Team Metrics
+
+Create `scripts/team-metrics.js` to track:
+- Most used commands
+- Agent interaction frequency
+- Validation scores
+- Safety system usage
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Consistent Settings Across Team">
+    - Keep `.claude/settings.json` in version control
+    - Document any custom permissions
+    - Review settings during code review
+    - Test changes before deploying to team
+  </Accordion>
+  
+  <Accordion title="Regular Plugin Updates">
+    - Schedule quarterly plugin updates
+    - Test updates in development first
+    - Communicate breaking changes clearly
+    - Maintain changelog for team visibility
+  </Accordion>
+  
+  <Accordion title="Security and Permissions">
+    - Follow principle of least privilege
+    - Regular security audits of permissions
+    - Use safety system for dangerous operations
+    - Document permission requirements
+  </Accordion>
+  
+  <Accordion title="Documentation and Training">
+    - Maintain onboarding documentation
+    - Share best practices for commands
+    - Create workflow examples
+    - Regular team training sessions
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting Team Issues
+
+<Tabs>
+  <Tab title="Installation Issues">
+    **Problem:** Team member can't install plugin
+    
+    **Solutions:**
+    1. Verify they trust the repository folder
+    2. Check `.claude/settings.json` is present
+    3. Restart Claude Code
+    4. Manual installation: `/plugin install ccprompts@ursisterbtw`
+  </Tab>
+  
+  <Tab title="Permission Errors">
+    **Problem:** Commands fail with permission errors
+    
+    **Solutions:**
+    1. Review `.claude/settings.json` permissions
+    2. Add required permissions to allow list
+    3. Check for conflicting deny rules
+    4. Verify team member has repository access
+  </Tab>
+  
+  <Tab title="Version Conflicts">
+    **Problem:** Team members on different versions
+    
+    **Solutions:**
+    1. Pin version in `.claude/settings.json`
+    2. Document update process
+    3. Use version control for settings
+    4. Coordinate team-wide updates
+  </Tab>
+</Tabs>
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/plugin/installation">
+    Learn about plugin installation methods
+  </Card>
+  <Card title="Marketplace" icon="store" href="/plugin/marketplace">
+    Explore plugin marketplace features
+  </Card>
+  <Card title="Command System" icon="terminal" href="/concepts/commands">
+    Understand the command ecosystem
+  </Card>
+  <Card title="Safety System" icon="shield" href="/concepts/safety-system">
+    Configure container isolation
+  </Card>
+</CardGroup>

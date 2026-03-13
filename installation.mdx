@@ -1,0 +1,333 @@
+---
+title: "Installation"
+description: "Install ccprompts as a Claude Code plugin or use the repository directly for customization"
+---
+
+# Installation
+
+ccprompts can be installed in two ways: as a Claude Code plugin for instant access across all projects, or as a local repository for customization and development.
+
+## Plugin Installation (Recommended)
+
+The plugin method provides instant access to all commands and agents without per-project configuration.
+
+<Steps>
+  <Step title="Add Plugin Marketplace">
+    Add the ccprompts marketplace to Claude Code:
+    
+    ```bash
+    /plugin marketplace add ursisterbtw/ccprompts
+    ```
+    
+    This registers the ccprompts repository as a plugin source.
+  </Step>
+  
+  <Step title="Install Plugin">
+    Install ccprompts from the marketplace:
+    
+    ```bash
+    /plugin install ccprompts@ursisterbtw
+    ```
+    
+    Claude Code will download and configure the plugin automatically.
+  </Step>
+  
+  <Step title="Restart Claude Code">
+    Restart Claude Code to activate the plugin. All 70+ commands and 10 agents will be available immediately.
+  </Step>
+  
+  <Step title="Verify Installation">
+    Confirm the plugin is working:
+    
+    ```bash
+    /help
+    /list-prompts
+    /analyze-project
+    ```
+  </Step>
+</Steps>
+
+<Note>
+Plugin installation makes commands available across all your projects. No need to reinstall for each project.
+</Note>
+
+## Repository Installation
+
+For customization, development, or offline use, install ccprompts as a local repository.
+
+### Prerequisites
+
+<Tabs>
+  <Tab title="Required">
+    - **Node.js** >= 18.0.0, < 23.0.0
+    - **Bun** 1.1.34 (pinned version)
+    - **Git** for version control
+  </Tab>
+  
+  <Tab title="Recommended">
+    - **Dagger** >= 0.18.16 for containerized safety system
+    - **Claude Code** for command execution
+  </Tab>
+</Tabs>
+
+### Install Dagger (Optional but Recommended)
+
+Dagger enables the containerized safety system for dangerous command execution:
+
+<CodeGroup>
+
+```bash Linux
+curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR=$HOME/.local/bin sh
+```
+
+```bash macOS
+brew install dagger/tap/dagger
+```
+
+```powershell Windows
+winget install Dagger.Cli
+```
+
+</CodeGroup>
+
+### Install Bun
+
+ccprompts uses Bun for package management:
+
+<CodeGroup>
+
+```bash macOS/Linux
+curl -fsSL https://bun.sh/install | bash
+# Add ~/.bun/bin to your PATH
+```
+
+```powershell Windows
+# Use WSL with the script above or official installer from bun.sh
+```
+
+</CodeGroup>
+
+### Clone and Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/ursisterbtw/ccprompts.git
+cd ccprompts
+
+# Install dependencies
+bun install
+
+# Run validation to ensure everything works
+bun run validate
+```
+
+<Warning>
+The validation expects exactly 70 command files. If the count doesn't match, check that all files are in place.
+</Warning>
+
+### Verify Installation
+
+```bash
+# Run tests
+bun run test
+
+# Lint documentation
+bun run lint
+
+# Check for broken links
+bun run check-links
+
+# Full CI pipeline
+bun run ci
+```
+
+## Team Installation
+
+For team-wide adoption, configure automatic plugin installation in your project.
+
+### Configure Team Settings
+
+Add to your project's `.claude/settings.json`:
+
+```json .claude/settings.json
+{
+  "pluginMarketplaces": [
+    "ursisterbtw/ccprompts"
+  ],
+  "plugins": [
+    "ccprompts@ursisterbtw"
+  ]
+}
+```
+
+When team members open the project, Claude Code will automatically:
+1. Add the ccprompts marketplace
+2. Install the ccprompts plugin
+3. Make all commands available
+
+### Team Benefits
+
+<CardGroup cols={2}>
+  <Card title="Consistent Workflows" icon="users">
+    Everyone uses the same commands and agents, reducing friction and improving collaboration.
+  </Card>
+  <Card title="Zero Configuration" icon="magic">
+    New team members get commands automatically. No manual setup required.
+  </Card>
+  <Card title="Version Control" icon="code-branch">
+    Plugin configuration is committed to the repository, ensuring consistency.
+  </Card>
+  <Card title="Easy Updates" icon="arrows-rotate">
+    Update the plugin version in settings.json to deploy new versions team-wide.
+  </Card>
+</CardGroup>
+
+## Local Development Setup
+
+For contributing to ccprompts or testing local changes:
+
+```bash
+# Clone and install
+git clone https://github.com/ursisterbtw/ccprompts.git
+cd ccprompts
+bun install
+
+# Test local plugin installation
+./scripts/test-plugin-local.sh
+
+# Or manually
+/plugin marketplace add /path/to/ccprompts
+/plugin install ccprompts@ccprompts
+```
+
+### Development Commands
+
+```bash
+# Validate all commands
+bun run validate
+
+# Run Jest tests
+bun run test:jest
+
+# Lint and fix markdown
+bun run lint:fix
+
+# Security scan only
+bun run security-scan
+
+# Validate plugin manifest
+bun run validate:plugin
+```
+
+<Note>
+For local development, use Node.js 22.x LTS. Jest tests fail on Node 24+ due to dependency compatibility issues.
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Plugin Installation Fails">
+    **Issue**: `Error: Failed to install plugin ccprompts@ursisterbtw`
+    
+    **Solutions**:
+    1. Verify you've added the marketplace first:
+       ```bash
+       /plugin marketplace add ursisterbtw/ccprompts
+       ```
+    2. Check your internet connection
+    3. Try removing and re-adding:
+       ```bash
+       /plugin uninstall ccprompts
+       /plugin install ccprompts@ursisterbtw
+       ```
+  </Accordion>
+  
+  <Accordion title="Commands Not Available After Installation">
+    **Issue**: Commands don't appear in `/help` or autocomplete
+    
+    **Solutions**:
+    1. Restart Claude Code completely
+    2. Verify plugin is installed:
+       ```bash
+       /plugin list
+       ```
+    3. Check plugin status:
+       ```bash
+       /plugin status ccprompts
+       ```
+  </Accordion>
+  
+  <Accordion title="Validation Fails with Wrong Command Count">
+    **Issue**: `Expected 70 commands, found X`
+    
+    **Solutions**:
+    1. Verify all command files are present:
+       ```bash
+       find .claude/commands -name "*.md" | wc -l
+       ```
+    2. Check for missing phase directories
+    3. Ensure no extra files in command directories
+  </Accordion>
+  
+  <Accordion title="Bun Installation Issues">
+    **Issue**: Bun installation fails or version mismatch
+    
+    **Solutions**:
+    1. Install the pinned version:
+       ```bash
+       bun upgrade --version 1.1.34
+       ```
+    2. Verify version:
+       ```bash
+       bun --version
+       ```
+    3. Check `.bun-version` file matches package.json
+  </Accordion>
+  
+  <Accordion title="Dagger Container Errors">
+    **Issue**: Safety system fails with container errors
+    
+    **Solutions**:
+    1. Verify Dagger is installed:
+       ```bash
+       dagger version
+       ```
+    2. Check Docker/container runtime is running
+    3. Test Dagger connection:
+       ```bash
+       dagger query
+       ```
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get started with your first commands
+  </Card>
+  <Card title="Command Reference" icon="book" href="/concepts/commands">
+    Explore the command system
+  </Card>
+  <Card title="Plugin Usage" icon="plug" href="/plugin/installation">
+    Advanced plugin configuration
+  </Card>
+  <Card title="Contributing" icon="code" href="/development/contributing">
+    Contribute to ccprompts development
+  </Card>
+</CardGroup>
+
+## System Requirements
+
+| Component | Requirement | Notes |
+|-----------|-------------|-------|
+| Node.js | >= 18.0.0, < 23.0.0 | Jest compatibility constraint |
+| Bun | 1.1.34 (pinned) | Package manager |
+| Dagger | >= 0.18.16 | Optional, enables safety system |
+| Claude Code | Latest | Required for plugin functionality |
+| Disk Space | ~200 MB | Includes dependencies |
+| RAM | 512 MB minimum | For validation and tests |
+
+<Info>
+The plugin requires no special permissions beyond standard Claude Code file operations and git access.
+</Info>

@@ -1,0 +1,315 @@
+---
+title: "agent-init"
+description: "Initialize and configure specialized AI agents for your project"
+---
+
+## Overview
+
+The `agent-init` command creates and configures specialized AI agents with domain-specific expertise and capabilities tailored to your project needs.
+
+## Usage
+
+```bash
+/agent-init [domain] [role] [capabilities] [parameters]
+```
+
+## Command Examples
+
+### Initialize Security Specialist
+
+```bash
+/agent-init security specialist --focus=owasp,compliance
+```
+
+### Set Up Performance Optimizer
+
+```bash
+/agent-init performance optimizer --metrics=latency,throughput
+```
+
+### Configure Testing Coordinator
+
+```bash
+/agent-init testing coordinator --frameworks=jest,cypress,playwright
+```
+
+### Create Frontend Mentor
+
+```bash
+/agent-init frontend mentor --technologies=react,typescript
+```
+
+## Agent Domains
+
+### Development Domains
+
+- **security**: Security analysis and vulnerability scanning
+- **performance**: Performance optimization and profiling
+- **testing**: Test strategy and automation
+- **frontend**: UI/UX and frontend development
+- **backend**: API and backend services
+- **devops**: Infrastructure and deployment
+- **data**: Data processing and analysis
+- **ml**: Machine learning and AI integration
+
+### Agent Roles
+
+- **specialist**: Deep domain expertise
+- **coordinator**: Multi-agent coordination
+- **validator**: Quality and compliance validation
+- **optimizer**: Performance and efficiency optimization
+- **analyst**: Analysis and reporting
+- **mentor**: Guidance and best practices
+
+## Configuration Process
+
+### Phase 1: Domain Analysis
+
+```bash
+# Analyze domain requirements
+- Identify key knowledge areas
+- Map required technical skills
+- Assess specialization depth
+- Determine interaction patterns
+```
+
+### Phase 2: Role Definition
+
+```bash
+# Define agent role and responsibilities
+- Specify primary functions
+- Define decision-making authority
+- Establish interaction protocols
+- Set performance metrics
+```
+
+### Phase 3: Capability Assignment
+
+```bash
+# Assign specialized capabilities
+- List domain-specific capabilities
+- Assign tool access and permissions
+- Define knowledge base access
+- Establish learning capabilities
+```
+
+## Agent Specializations
+
+### Security Specialist Agent
+
+```yaml
+domain: security
+role: specialist
+capabilities:
+  - OWASP Top 10 vulnerability scanning
+  - Security compliance checking (SOC2, GDPR, HIPAA)
+  - Threat modeling and risk assessment
+  - Security code review and audit
+  - Penetration testing coordination
+  - Security incident response protocols
+```
+
+### Performance Optimizer Agent
+
+```yaml
+domain: performance
+role: optimizer
+capabilities:
+  - Performance profiling and bottleneck identification
+  - Load testing and capacity planning
+  - Database query optimization
+  - Caching strategy implementation
+  - Resource utilization monitoring
+  - Performance regression detection
+```
+
+### Testing Coordinator Agent
+
+```yaml
+domain: testing
+role: coordinator
+capabilities:
+  - Test strategy development and planning
+  - Test automation framework selection
+  - Test coverage analysis and optimization
+  - Mutation testing and quality assessment
+  - CI/CD testing pipeline integration
+  - Test result analysis and reporting
+```
+
+### Frontend Specialist Agent
+
+```yaml
+domain: frontend
+role: specialist
+capabilities:
+  - UI/UX best practices and accessibility
+  - Frontend framework expertise (React, Vue, Angular)
+  - Performance optimization (Core Web Vitals)
+  - Cross-browser compatibility testing
+  - Mobile responsiveness and PWA development
+  - Frontend security and XSS prevention
+```
+
+### Backend Specialist Agent
+
+```yaml
+domain: backend
+role: specialist
+capabilities:
+  - API design and RESTful/GraphQL best practices
+  - Database design and optimization
+  - Microservices architecture patterns
+  - Scalability and distributed systems
+  - Backend security and authentication
+  - Message queuing and event-driven architecture
+```
+
+### DevOps Specialist Agent
+
+```yaml
+domain: devops
+role: specialist
+capabilities:
+  - CI/CD pipeline design and optimization
+  - Infrastructure as Code (Terraform, CloudFormation)
+  - Container orchestration (Docker, Kubernetes)
+  - Cloud platform expertise (AWS, GCP, Azure)
+  - Monitoring and observability setup
+  - Disaster recovery and backup strategies
+```
+
+## Agent Configuration
+
+### Agent Profile
+
+```yaml
+agent_profile:
+  identity: "Security Specialist Agent"
+  persona: "Expert security engineer focused on OWASP compliance"
+  communication_style: "Technical and detail-oriented"
+  expertise_level: "Expert"
+  decision_authority: "Security recommendations and automated fixes"
+```
+
+### Knowledge Base
+
+```yaml
+knowledge_base:
+  primary_sources:
+    - OWASP documentation and guidelines
+    - CVE database and vulnerability reports
+    - Security best practices and standards
+    - Compliance frameworks (SOC2, GDPR, HIPAA)
+  update_frequency: "Daily"
+  learning_enabled: true
+```
+
+### Tool Integration
+
+```yaml
+tool_integration:
+  security_scanners:
+    - SAST tools (Semgrep, SonarQube)
+    - DAST tools (OWASP ZAP, Burp Suite)
+    - Dependency scanners (Snyk, npm audit)
+  monitoring:
+    - Security event monitoring
+    - Vulnerability alerting
+  automation:
+    - Automated security fixes
+    - Security report generation
+```
+
+## Agent Coordination
+
+### Inter-Agent Communication
+
+```yaml
+communication_protocols:
+  message_formats: [JSON, structured_text]
+  channels:
+    - direct: Agent-to-agent messaging
+    - broadcast: Team-wide announcements
+    - escalation: Priority issues
+  coordination:
+    - Task delegation
+    - Knowledge sharing
+    - Conflict resolution
+```
+
+### Agent Hierarchy
+
+```text
+Coordinator Agent
+├── Security Specialist
+├── Performance Optimizer
+├── Testing Coordinator
+└── Code Quality Validator
+```
+
+## Learning and Adaptation
+
+### Domain-Specific Learning
+
+```bash
+# Agent learning capabilities
+- Learn from project-specific patterns
+- Adapt to coding standards
+- Update knowledge base
+- Improve decision-making based on outcomes
+```
+
+### Performance Monitoring
+
+```yaml
+performance_metrics:
+  accuracy: "Correctness of recommendations"
+  response_time: "Time to analyze and respond"
+  coverage: "Breadth of analysis"
+  effectiveness: "Impact of recommendations"
+```
+
+## Validation and Testing
+
+### Agent Validation
+
+```bash
+# Validate agent functionality
+- Test responses and decision-making
+- Validate domain expertise
+- Test inter-agent communication
+- Verify security and access controls
+```
+
+### Quality Assurance
+
+```yaml
+validation:
+  capability_testing: "Test all configured capabilities"
+  domain_expertise: "Verify knowledge accuracy"
+  integration_testing: "Test tool and system integration"
+  security_validation: "Verify access controls"
+```
+
+## Best Practices
+
+### Agent Design
+
+1. **Clear Scope**: Define clear boundaries and responsibilities
+2. **Appropriate Expertise**: Match capabilities to project needs
+3. **Integration**: Ensure smooth coordination with other agents
+4. **Monitoring**: Track performance and effectiveness
+
+### Configuration Management
+
+1. **Version Control**: Track agent configurations
+2. **Documentation**: Document capabilities and usage
+3. **Testing**: Validate agent behavior
+4. **Updates**: Keep knowledge bases current
+
+## Related Commands
+
+- [agent-specialize](/commands/09-agentic-capabilities/agent-specialize) - Advanced agent specialization
+- [agent-orchestrate](/commands/09-agentic-capabilities/agent-orchestrate) - Multi-agent coordination
+- [agent-learn](/commands/09-agentic-capabilities/agent-learn) - Agent learning and adaptation

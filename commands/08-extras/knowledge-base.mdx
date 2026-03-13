@@ -1,0 +1,271 @@
+---
+title: "knowledge-base"
+description: "Comprehensive knowledge base management with automated content extraction and organization"
+---
+
+Creates, maintains, and organizes organizational knowledge across multiple formats and platforms with automated content extraction and intelligent organization.
+
+## Usage
+
+```bash
+/knowledge-base [action] [scope] [format]
+```
+
+## Parameters
+
+- **action**: create, update, search, organize, archive, analyze, extract, sync, backup, audit
+- **scope**: project, team, organization, department, external
+- **format**: wiki, markdown, confluence, notion, sphinx, gitbook, mdbook, docusaurus
+
+## Examples
+
+```bash
+/knowledge-base create project markdown
+/knowledge-base update team confluence
+/knowledge-base search project "authentication patterns"
+/knowledge-base organize organization markdown
+/knowledge-base sync team confluence
+```
+
+## Key Features
+
+### Knowledge Base Creation
+
+**Automated Setup**
+- Analyze existing documentation assets
+- Design information architecture
+- Create content organization structure
+- Set up navigation and cross-references
+- Establish metadata and taxonomy
+
+**Information Architecture**
+```
+knowledge-base/
+├── 01-getting-started/      # Onboarding and basics
+├── 02-architecture/         # System design and patterns
+├── 03-development/          # Development workflows
+├── 04-operations/           # Operational procedures
+├── 05-troubleshooting/      # Problem resolution
+├── 06-best-practices/       # Standards and guidelines
+├── 07-team-processes/       # Collaboration workflows
+├── 08-external-integrations/ # Third-party systems
+├── 09-historical/           # Archive and legacy
+└── 10-templates/            # Reusable templates
+```
+
+### Automated Content Extraction
+
+**Code Documentation**
+- Extract functions, classes, and modules
+- Parse docstrings and inline comments
+- Identify patterns and dependencies
+- Generate API documentation
+
+**Documentation Mining**
+- Scan README files and changelogs
+- Extract configuration patterns
+- Parse commit messages for context
+- Identify undocumented areas
+
+**Knowledge Gap Analysis**
+- Compare code complexity vs documentation
+- Identify undocumented critical paths
+- Find missing onboarding materials
+- Detect outdated information
+
+### Intelligent Organization
+
+**Automatic Categorization**
+- NLP-based content classification
+- Topic modeling and clustering
+- Tag and category assignment
+- Relationship mapping
+
+**Content Relationships**
+- Link related topics and concepts
+- Create cross-references and see-also sections
+- Build topic hierarchies and taxonomies
+- Establish content dependencies
+- Map learning paths
+
+**Metadata Management**
+```yaml
+title: "API Authentication Guide"
+category: "development"
+tags: ["api", "security", "authentication", "oauth"]
+audience: ["developers", "security-team"]
+difficulty: "intermediate"
+last_updated: "2024-01-15"
+related_docs: ["security-guide.md", "api-reference.md"]
+```
+
+### Search and Discovery
+
+**Full-Text Search**
+- Inverted index for fast searching
+- Fuzzy matching for typo tolerance
+- Relevance ranking
+- Advanced query syntax
+
+**Smart Recommendations**
+- Related content suggestions
+- Next steps in learning paths
+- Frequently accessed together content
+- Contextual help and guidance
+
+**Discovery Workflows**
+- New employee onboarding paths
+- Feature-specific documentation trails
+- Troubleshooting decision trees
+- Best practice implementation guides
+
+## Team Collaboration
+
+### Knowledge Contribution Workflow
+
+1. **Identify Knowledge Gap**: Team member finds undocumented process
+2. **Content Creation**: Assign to subject matter expert with templates
+3. **Review and Validation**: Peer and technical review for accuracy
+4. **Publication**: Merge to main knowledge base with notifications
+5. **Maintenance**: Regular review cycles and updates
+
+### Collaborative Editing
+
+- Real-time editing capabilities
+- Comment and suggestion systems
+- Version control and change tracking
+- Conflict resolution workflows
+- Team communication integration
+
+### Knowledge Ownership
+
+- Assign content owners and maintainers
+- Define review responsibilities
+- Set update schedules and reminders
+- Track content lifecycle and health
+- Measure usage and effectiveness
+
+## Platform Integration
+
+### Multiple Format Support
+
+**Export Formats**
+- Confluence (storage format conversion)
+- Notion (block-based structure)
+- MediaWiki (wiki markup)
+- Sphinx/reStructuredText (.rst)
+- GitBook/MkDocs (Markdown)
+- Docusaurus (React-based)
+
+**API Integration**
+- Team collaboration tools (Slack, Teams)
+- Project management systems (Jira, Asana)
+- Code repositories (GitHub, GitLab)
+- Support ticketing (Zendesk, Intercom)
+- Learning management platforms
+
+### Cross-Platform Synchronization
+
+- Maintain consistency across platforms
+- Handle format-specific features
+- Manage access controls and permissions
+- Track changes and updates
+- Resolve conflicts and duplicates
+
+## Maintenance and Analytics
+
+### Content Health Monitoring
+
+**Quality Checks**
+- Outdated content detection (> 90 days)
+- Broken link identification
+- Missing mandatory sections
+- Inconsistent formatting
+- Duplicate content detection
+
+**Usage Analytics**
+- Content access patterns
+- Popular and unused content
+- Search success rates
+- User journey flows
+- Team engagement levels
+
+**Continuous Improvement**
+- Regular content audits
+- Feedback collection and analysis
+- Performance optimization
+- User experience improvements
+- Feature usage analysis
+
+## Onboarding and Training
+
+### Automated Onboarding
+
+**Week 1: Foundations**
+- Team overview and mission
+- Environment setup guide
+- Coding standards review
+- Team introduction meeting
+
+**Week 2: Deep Dive**
+- System architecture study
+- First small task completion
+- Shadow experienced team member
+- Security and compliance docs
+
+**Week 3: Contribution**
+- First code contribution
+- Code review participation
+- Documentation updates
+- Learning presentation to team
+
+### Training Materials
+
+- Interactive tutorials and guides
+- Video walkthroughs and demos
+- Hands-on exercises and labs
+- Assessment and certification paths
+- Mentorship and buddy programs
+
+## Advanced Features
+
+### AI-Powered Enhancements
+
+- Natural language search and queries
+- Automated content summarization
+- Intelligent content suggestions
+- Predictive knowledge needs
+- Conversational knowledge interface
+
+### Enterprise Features
+
+- Single sign-on integration
+- Advanced access controls
+- Compliance and audit trails
+- Multi-language support
+- Enterprise search capabilities
+
+## Best Practices
+
+### Content Quality
+
+- Write for your audience's skill level
+- Use clear, concise language
+- Include practical examples
+- Maintain consistent formatting
+- Regular review and updates
+
+### Team Adoption
+
+- Make contribution easy and rewarding
+- Integrate with existing workflows
+- Provide training and support
+- Recognize contributions
+- Lead by example
+
+## Related Commands
+
+- `/document` - Generate specific documentation
+- `/analyze-project` - Assess knowledge needs
+- `/git` - Version control for knowledge base
+- `/deploy` - Publish knowledge base updates

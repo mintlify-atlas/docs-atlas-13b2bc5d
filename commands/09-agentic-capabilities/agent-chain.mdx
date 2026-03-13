@@ -1,0 +1,209 @@
+---
+title: "agent-chain"
+description: "Chain multiple AI agents in sequence for complex task workflows"
+---
+
+## Overview
+
+The `agent-chain` command enables sequential chaining of specialized AI agents to accomplish complex, multi-step tasks through coordinated handoffs and context sharing.
+
+## Usage
+
+```bash
+/agent-chain [task-type] [--agents N] [--strategy sequential]
+```
+
+## Core Concepts
+
+### Sequential Agent Coordination
+
+Chain agents in a pipeline where each agent:
+- Receives input from the previous agent
+- Performs specialized processing
+- Passes enriched context to the next agent
+- Maintains workflow continuity
+
+### Agent Specializations
+
+**Development Chain**
+- Architect → Backend → Frontend → Testing → DevOps
+
+**Security Chain**
+- Code Analysis → Vulnerability Scan → Compliance Check → Remediation
+
+**Analysis Chain**
+- Data Collection → Processing → Analysis → Reporting
+
+## Command Examples
+
+### Basic Agent Chain
+
+```bash
+/agent-chain fullstack --agents 5 --strategy sequential
+# Chains: Architect, Backend, Frontend, Testing, DevOps agents
+```
+
+### Security Audit Chain
+
+```bash
+/agent-chain security-audit --agents 3
+# Chains: Code Security, Infrastructure Security, Compliance agents
+```
+
+### Performance Optimization Chain
+
+```bash
+/agent-chain performance --agents 4
+# Chains: Profiler, Database Optimizer, Frontend Optimizer, Infrastructure
+```
+
+## Features
+
+### Task Decomposition
+
+**Automatic Decomposition**
+- Analyze task complexity
+- Map skills to agents
+- Identify dependencies
+- Allocate resources
+
+**Manual Decomposition**
+```yaml
+task: "Build e-commerce platform"
+subtasks:
+  architecture:
+    agent: architect_agent
+    deliverables: [system_design, database_schema, api_spec]
+  backend:
+    agent: backend_agent
+    dependencies: [architecture]
+    deliverables: [api_implementation, database_setup]
+```
+
+### Context Management
+
+**Shared Context Pool**
+- Project context and goals
+- Technical decisions
+- Progress updates
+- Quality metrics
+
+**Context Synchronization**
+```yaml
+context_sync:
+  frequency: real_time
+  scope: [decisions, progress, blockers, discoveries]
+  validation: cross_agent_review
+  persistence: session_memory
+```
+
+### Quality Assurance
+
+**Cross-Agent Review**
+- Peer review between agents
+- Specialized security/performance reviews
+- Integration testing
+- Consistency checking
+
+**Validation Framework**
+```yaml
+validation:
+  code_quality:
+    reviewer: code_reviewer_agent
+    criteria: [style, complexity, maintainability]
+  security:
+    reviewer: security_agent
+    criteria: [vulnerabilities, best_practices, compliance]
+```
+
+## Orchestration Strategies
+
+### Sequential Pipeline
+
+```yaml
+strategy: sequential
+pipeline:
+  1. architect_agent: "Design system architecture"
+  2. backend_agent: "Implement core services"
+  3. frontend_agent: "Build user interface"
+  4. testing_agent: "Comprehensive testing"
+  5. devops_agent: "Deploy to production"
+```
+
+### Handoff Procedures
+
+1. **Context Transfer**: Previous agent shares state
+2. **Validation**: Next agent validates inputs
+3. **Execution**: Agent performs specialized task
+4. **Quality Check**: Results validated before handoff
+5. **Next Agent**: Context passed to next in chain
+
+## Advanced Features
+
+### Learning and Adaptation
+
+- Pattern recognition from successful chains
+- Performance optimization over time
+- Failure analysis and improvement
+- Best practice evolution
+
+### Fault Tolerance
+
+- Handle individual agent failures
+- Redistribute tasks when needed
+- Checkpoint recovery
+- Graceful degradation
+
+## Monitoring
+
+### Real-Time Monitoring
+
+- Agent status tracking
+- Task progress updates
+- Resource usage metrics
+- Communication flow visualization
+
+### Performance Analytics
+
+- Efficiency metrics per chain
+- Quality scores per output
+- Collaboration effectiveness
+- Cost analysis
+
+## Best Practices
+
+### Agent Selection
+
+1. Match skills to tasks appropriately
+2. Balance workload across agents
+3. Consider task dependencies
+4. Account for resource constraints
+
+### Chain Optimization
+
+1. Minimize unnecessary handoffs
+2. Optimize context size
+3. Implement efficient validation
+4. Monitor bottlenecks
+
+## Integration
+
+### Command Enhancement
+
+- `/refactor`: Multi-agent sequential refactoring
+- `/test`: Comprehensive testing chain
+- `/deploy`: Multi-stage deployment chain
+- `/audit-security`: Sequential security analysis
+
+### Workflow Integration
+
+- CI/CD pipeline integration
+- Code review processes
+- Release management
+- Incident response
+
+## Related Commands
+
+- [agent-compose](/commands/09-agentic-capabilities/agent-compose) - Combine agents in parallel
+- [agent-orchestrate](/commands/09-agentic-capabilities/agent-orchestrate) - Hybrid orchestration strategies
+- [workflow-orchestrate](/commands/09-agentic-capabilities/workflow-orchestrate) - Full workflow automation

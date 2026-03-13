@@ -1,0 +1,387 @@
+---
+title: "/enterprise-onboard"
+description: "Comprehensive enterprise onboarding and team integration system"
+icon: "users"
+---
+
+## Overview
+
+The `/enterprise-onboard` command provides comprehensive onboarding capabilities for enterprise teams, including knowledge transfer, resource provisioning, access management, and cultural integration.
+
+<Note>
+Designed for large-scale enterprise environments with complex systems, multiple teams, and distributed operations.
+</Note>
+
+## Command Structure
+
+```bash
+/enterprise-onboard [onboard-type] [scope] [timeline] [parameters]
+```
+
+### Parameters
+
+<ParamField path="onboard-type" type="string" required>
+  Type of onboarding process
+  - `new-hire` - New employee onboarding
+  - `team-transfer` - Internal team transfers
+  - `contractor` - Contractor onboarding
+  - `executive` - Executive onboarding
+  - `bulk` - Bulk team onboarding
+  - `acquisition` - Post-acquisition integration
+</ParamField>
+
+<ParamField path="scope" type="string" required>
+  Organizational scope
+  - `individual` - Single person onboarding
+  - `team` - Team-level onboarding
+  - `department` - Department onboarding
+  - `division` - Division-wide onboarding
+  - `organization` - Organization-wide program
+</ParamField>
+
+<ParamField path="timeline" type="string" default="standard">
+  Onboarding timeline
+  - `express` - 1-2 weeks accelerated
+  - `standard` - 30-90 days standard
+  - `extended` - 90+ days comprehensive
+  - `continuous` - Ongoing integration
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash New Employee Onboarding
+/enterprise-onboard new-hire individual standard --role=engineer
+```
+
+```bash Team Transfer
+/enterprise-onboard team-transfer team standard --knowledge-handover
+```
+
+```bash Bulk Onboarding
+/enterprise-onboard bulk department extended --acquisition-integration
+```
+
+```bash Executive Onboarding
+/enterprise-onboard executive individual extended --strategic-context
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Automated Provisioning" icon="gear">
+    Automated account creation, access provisioning, and system configuration
+  </Card>
+  <Card title="Knowledge Transfer" icon="book">
+    Structured knowledge transfer paths, documentation, and training programs
+  </Card>
+  <Card title="Resource Coordination" icon="layer-group">
+    Coordinate resources, equipment, workspaces, and tool access across teams
+  </Card>
+  <Card title="Progress Tracking" icon="chart-line">
+    Track onboarding progress, milestones, and completion metrics
+  </Card>
+</CardGroup>
+
+## Onboarding Phases
+
+<Steps>
+  <Step title="Pre-Onboarding Preparation">
+    Prepare systems, access, and resources before start date
+    
+    <Accordion title="Pre-Onboarding Checklist">
+      - Create accounts and provision access
+      - Order equipment and setup workspaces
+      - Assign mentors and onboarding buddies
+      - Prepare documentation and training materials
+      - Schedule orientation meetings
+      - Configure development environments
+    </Accordion>
+  </Step>
+  
+  <Step title="Day 1 - First Week">
+    Initial orientation and essential systems access
+    
+    ```bash
+    Week 1 Activities:
+    - Company orientation and culture introduction
+    - IT systems and tools setup
+    - Team introductions and role overview
+    - Essential training and compliance
+    - Initial project assignments
+    ```
+  </Step>
+  
+  <Step title="First Month">
+    Deep dive into role, systems, and team integration
+    
+    <CardGroup cols={2}>
+      <Card title="Technical Training" icon="code">
+        System architecture, codebase walkthrough, development workflows
+      </Card>
+      <Card title="Process Training" icon="diagram-project">
+        Team processes, ceremonies, communication channels
+      </Card>
+      <Card title="Product Training" icon="box">
+        Product overview, customer context, business model
+      </Card>
+      <Card title="Relationship Building" icon="handshake">
+        Cross-team connections, stakeholder meetings, networking
+      </Card>
+    </CardGroup>
+  </Step>
+  
+  <Step title="90-Day Integration">
+    Full productivity and autonomous contribution
+    
+    - Independent project ownership
+    - Full participation in team activities
+    - Contribution to architecture decisions
+    - Knowledge sharing and mentoring others
+  </Step>
+</Steps>
+
+## Knowledge Transfer System
+
+<Tabs>
+  <Tab title="Documentation">
+    ### Documentation and Knowledge Base
+    
+    <AccordionGroup>
+      <Accordion title="Technical Documentation">
+        - System architecture and design docs
+        - API documentation and integration guides
+        - Development environment setup
+        - Coding standards and best practices
+        - Troubleshooting and debugging guides
+      </Accordion>
+      
+      <Accordion title="Process Documentation">
+        - Team workflows and ceremonies
+        - Release and deployment processes
+        - Incident response procedures
+        - Code review guidelines
+        - Testing strategies
+      </Accordion>
+      
+      <Accordion title="Business Context">
+        - Product roadmap and strategy
+        - Customer profiles and use cases
+        - Business model and metrics
+        - Competitive landscape
+        - Organizational structure
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+  
+  <Tab title="Training Programs">
+    ### Structured Training Curriculum
+    
+    - Self-paced online courses
+    - Instructor-led workshops
+    - Hands-on labs and exercises
+    - Shadowing and pair programming
+    - Certification programs
+    
+    <Info>
+    Training programs are customized based on role, level, and prior experience.
+    </Info>
+  </Tab>
+  
+  <Tab title="Mentorship">
+    ### Mentorship and Buddy System
+    
+    - Assigned onboarding buddy for first 90 days
+    - Technical mentor for skill development
+    - Manager 1:1s and feedback sessions
+    - Peer learning groups
+    - Cross-functional mentorship
+    
+    <Check>Mentors are essential for cultural integration and tacit knowledge transfer</Check>
+  </Tab>
+</Tabs>
+
+## Access and Resource Provisioning
+
+```mermaid
+graph TD
+    A[Onboarding Request] */} B[Identity Management]
+    B */} C[Account Creation]
+    B */} D[Access Provisioning]
+    C */} E[Email & Communication]
+    C */} F[Development Tools]
+    D */} G[Code Repositories]
+    D */} H[Infrastructure Access]
+    D */} I[Database Access]
+    E */} J[Onboarding Complete]
+    F */} J
+    G */} J
+    H */} J
+    I */} J
+```
+
+### Automated Provisioning
+
+<CardGroup cols={2}>
+  <Card title="Identity & Access" icon="id-card">
+    - SSO account creation
+    - Role-based access control
+    - MFA setup and verification
+    - Access policy enforcement
+  </Card>
+  
+  <Card title="Development Environment" icon="laptop-code">
+    - IDE and tool installation
+    - Code repository access
+    - CI/CD pipeline access
+    - Local environment setup
+  </Card>
+  
+  <Card title="Communication Tools" icon="comments">
+    - Email provisioning
+    - Slack/Teams channels
+    - Video conferencing setup
+    - Calendar and scheduling
+  </Card>
+  
+  <Card title="Infrastructure Access" icon="server">
+    - Cloud console access
+    - VPN and network access
+    - Database credentials
+    - Monitoring and observability
+  </Card>
+</CardGroup>
+
+## Team Integration and Coordination
+
+<AccordionGroup>
+  <Accordion title="Team Structure Introduction">
+    - Team topology and organization
+    - Role definitions and responsibilities
+    - Team dependencies and interfaces
+    - Communication channels and protocols
+  </Accordion>
+  
+  <Accordion title="Meeting and Ceremony Integration">
+    - Daily standup participation
+    - Sprint planning and retrospectives
+    - Backlog grooming and estimation
+    - Demo and review sessions
+  </Accordion>
+  
+  <Accordion title="Collaboration Patterns">
+    - Asynchronous communication norms
+    - Synchronous meeting guidelines
+    - Documentation and knowledge sharing
+    - Decision-making processes
+  </Accordion>
+  
+  <Accordion title="Cultural Integration">
+    - Company values and culture
+    - Team norms and working agreements
+    - Diversity and inclusion practices
+    - Work-life balance expectations
+  </Accordion>
+</AccordionGroup>
+
+## Progress Tracking and Metrics
+
+<ResponseField name="Onboarding Completion" type="percentage">
+  Percentage of onboarding checklist items completed
+</ResponseField>
+
+<ResponseField name="Time to First Commit" type="days">
+  Days from start date to first code contribution
+</ResponseField>
+
+<ResponseField name="Time to Productivity" type="days">
+  Days to achieve full productivity (typically 60-90 days)
+</ResponseField>
+
+<ResponseField name="Training Completion" type="percentage">
+  Percentage of required training modules completed
+</ResponseField>
+
+<ResponseField name="Satisfaction Score" type="rating">
+  New hire satisfaction with onboarding process (1-10 scale)
+</ResponseField>
+
+## Global and Distributed Onboarding
+
+<Warning>
+For distributed teams across time zones, onboarding requires special considerations for asynchronous communication and scheduling.
+</Warning>
+
+### Time Zone Considerations
+
+- Schedule orientation during overlapping hours
+- Provide recorded training sessions
+- Asynchronous onboarding documentation
+- Regional buddy assignment when possible
+- Cultural sensitivity training
+
+### Remote Onboarding Best Practices
+
+<Check>**Over-communicate** - Provide more context and documentation for remote workers</Check>
+<Check>**Video First** - Use video calls for personal connection and cultural integration</Check>
+<Check>**Async Documentation** - Create comprehensive async onboarding resources</Check>
+<Check>**Virtual Social** - Organize virtual team building and social activities</Check>
+
+## Compliance and Security
+
+<Tabs>
+  <Tab title="Security Training">
+    - Security awareness training
+    - Phishing and social engineering
+    - Password and MFA policies
+    - Data classification and handling
+    - Incident reporting procedures
+  </Tab>
+  
+  <Tab title="Compliance Requirements">
+    - GDPR and privacy training
+    - Industry-specific compliance (HIPAA, SOC2, etc.)
+    - Code of conduct and ethics
+    - Acceptable use policies
+    - Export control and regulations
+  </Tab>
+  
+  <Tab title="Access Audit">
+    - Regular access reviews
+    - Principle of least privilege
+    - Access certification
+    - Deprovisioning procedures
+    - Audit trail maintenance
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Start Before Day 1" icon="calendar-days">
+    Begin provisioning and preparation before the start date
+  </Card>
+  <Card title="Buddy System" icon="user-group">
+    Assign experienced team members as onboarding buddies
+  </Card>
+  <Card title="Regular Check-ins" icon="message">
+    Schedule frequent check-ins during first 90 days
+  </Card>
+  <Card title="Gather Feedback" icon="comment">
+    Continuously improve onboarding based on feedback
+  </Card>
+</CardGroup>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/team-coordinate" icon="users" href="/commands/09-collaboration/team-coordinate">
+    Team coordination and communication systems
+  </Card>
+  <Card title="/knowledge-org" icon="book-open" href="/commands/08-documentation/knowledge-org">
+    Organizational knowledge management
+  </Card>
+</CardGroup>

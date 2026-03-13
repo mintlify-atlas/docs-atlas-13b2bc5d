@@ -1,0 +1,187 @@
+---
+title: "daily-standup"
+description: "Automate daily standup preparation with team coordination and progress tracking"
+---
+
+Automates daily standup preparation with comprehensive team coordination, progress tracking, and integration with collaboration tools.
+
+## Usage
+
+```bash
+/daily-standup [team] [format]
+```
+
+## Parameters
+
+- **team**: Team identifier (engineering-team, scrum-team, dev-team, remote-team)
+- **format**: Output format (slack, jira, github, comprehensive, quick, summary)
+
+## Examples
+
+```bash
+/daily-standup "engineering-team" "slack"
+/daily-standup "scrum-team" "jira"
+/daily-standup "dev-team" "github"
+/daily-standup "remote-team" "comprehensive"
+/daily-standup "quick" "summary"
+```
+
+## Key Features
+
+### Intelligent Update Generation
+
+**Yesterday's Accomplishments**
+- Analyzes git commits and closed issues
+- Identifies code contributions and pull requests
+- Tracks code reviews and collaboration
+- Highlights problem-solving achievements
+
+**Today's Planned Work**
+- Current task analysis from branch names and commits
+- Priority assessment and high-impact work identification
+- Dependency mapping for blocked/blocking work
+- Collaboration needs identification
+
+**Blockers & Impediments**
+- Technical blockers (build failures, test issues, environment problems)
+- Dependency blockers (waiting for external teams or services)
+- Knowledge gaps requiring help or mentoring
+- Process issues affecting workflow
+
+### Automated Progress Analysis
+
+The system automatically extracts information from:
+- Git commit history (last 24 hours)
+- Issue tracking systems (completed and in-progress items)
+- Pull request activity (created, reviewed, merged)
+- Code review participation
+
+## Team Integration
+
+### Slack Integration
+
+- Automated posting to team channels
+- Status updates synchronized with Slack
+- Thread management for standup discussions
+- Meeting scheduling for impromptu discussions
+
+### Jira Integration
+
+- Issue status synchronization
+- Time logging against issues
+- Sprint progress tracking
+- Backlog grooming identification
+
+### GitHub Integration
+
+- Pull request status summarization
+- Issue tracking and updates
+- Code review metrics
+- Release planning insights
+
+## Standup Formats
+
+### Scrum Format
+
+- **Yesterday**: What did I complete?
+- **Today**: What will I work on?
+- **Blockers**: What's preventing progress?
+
+### Kanban Format
+
+- **In Progress**: Current work status
+- **Done**: Recently completed work
+- **Next**: Upcoming priorities
+- **Help Needed**: Assistance requests
+
+### Remote Team Format
+
+- **Async Updates**: Detailed written updates
+- **Timezone Coordination**: Schedule-aware planning
+- **Documentation**: Comprehensive context sharing
+- **Follow-up Actions**: Clear next steps
+
+## Smart Recommendations
+
+### Work Prioritization
+
+- High-impact task identification
+- Quick wins (low-effort, high-value opportunities)
+- Technical debt work scheduling
+- Learning goal opportunities
+
+### Collaboration Opportunities
+
+- Pair programming for complex problems
+- Cross-team knowledge sharing
+- Code review participation
+- Junior developer mentoring
+
+### Process Improvements
+
+- Workflow optimization suggestions
+- Tool adoption recommendations
+- Communication enhancement ideas
+- Documentation improvement needs
+
+## Team Analytics
+
+### Individual Metrics
+
+- Commit frequency and development velocity
+- Review participation and code quality contribution
+- Issue resolution and problem-solving efficiency
+- Knowledge sharing and team contribution
+
+### Team Health Indicators
+
+- Collaboration index (cross-team interaction levels)
+- Blocker resolution time (process efficiency)
+- Sprint velocity (delivery predictability)
+- Work distribution (load balancing across team)
+
+## Continuous Improvement
+
+### Retrospective Integration
+
+- Pattern recognition (recurring blocker identification)
+- Success analysis (high-performing work patterns)
+- Process gap identification
+- Team dynamics assessment
+
+### Action Item Tracking
+
+- Follow-up automation for blocker resolution
+- Progress monitoring for improvement initiatives
+- Success measurement for process changes
+- Lessons learned documentation
+
+## Example Output
+
+```
+Daily Standup Update
+===================
+
+✓ Yesterday's Progress:
+- Completed feature authentication module (3 commits)
+- Fixed critical bug in user service (issue #123)
+- Reviewed 2 pull requests for team members
+- Updated documentation for API endpoints
+
+→ Today's Plan:
+- Implement user permission system
+- Address performance issues in dashboard
+- Code review session with Sarah at 2 PM
+- Sprint planning preparation
+
+⚠ Blockers:
+- Waiting for database schema approval from DBA team
+- Need clarification on user role requirements
+- Local development environment Docker issues
+```
+
+## Related Commands
+
+- `/sprint-planning` - Sprint planning and coordination
+- `/code-review` - Code review process
+- `/release-notes` - Release communication

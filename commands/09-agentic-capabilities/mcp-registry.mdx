@@ -1,0 +1,572 @@
+---
+title: "mcp-registry"
+description: "Manage and publish MCP servers in public and private registries"
+---
+
+## Overview
+
+The `mcp-registry` command manages Model Context Protocol server registries, enables publishing custom servers, and facilitates discovery and distribution of MCP capabilities.
+
+## Usage
+
+```bash
+/mcp-registry [action] [server] [parameters]
+```
+
+## Command Examples
+
+### Search Registry
+
+```bash
+/mcp-registry search database --filter=postgresql
+```
+
+### Publish Server
+
+```bash
+/mcp-registry publish my-custom-server --visibility=public
+```
+
+### Configure Private Registry
+
+```bash
+/mcp-registry configure --registry=https://registry.mycompany.com
+```
+
+### List Installed Servers
+
+```bash
+/mcp-registry list --installed=true
+```
+
+## Registry Types
+
+### Public Registries
+
+**Official Anthropic Registry**
+```yaml
+registry:
+  name: Anthropic Official
+  url: https://registry.anthropic.com
+  type: public
+  verified: true
+  servers: 50+
+```
+
+**Smithery.ai**
+```yaml
+registry:
+  name: Smithery
+  url: https://smithery.ai
+  type: community
+  curated: true
+  servers: 200+
+```
+
+**MCPServers.com**
+```yaml
+registry:
+  name: MCP Servers
+  url: https://mcpservers.com
+  type: community
+  servers: 500+
+```
+
+### Private Registries
+
+**Enterprise Registry**
+```yaml
+registry:
+  name: Enterprise MCP Registry
+  url: https://mcp.internal.company.com
+  type: private
+  authentication: required
+  access_control: rbac
+  servers: organization-specific
+```
+
+**Team Registry**
+```yaml
+registry:
+  name: Team Registry
+  url: http://localhost:3000/registry
+  type: local
+  authentication: optional
+  servers: team-specific
+```
+
+## Registry Operations
+
+### Search and Discovery
+
+```bash
+/mcp-registry search "code analysis"
+
+Search Results (23 servers found):
+
+1. @modelcontextprotocol/server-eslint
+   Description: ESLint integration for code analysis
+   Rating: ★★★★★ (4.8/5.0)
+   Downloads: 15,234
+   Version: 0.2.1
+   Tags: linting, code-quality, javascript
+
+2. sonarqube-mcp-server
+   Description: SonarQube code quality analysis
+   Rating: ★★★★☆ (4.6/5.0)
+   Downloads: 8,921
+   Version: 1.0.3
+   Tags: code-quality, security, technical-debt
+
+3. semgrep-mcp-server
+   Description: Semgrep static analysis
+   Rating: ★★★★☆ (4.5/5.0)
+   Downloads: 6,543
+   Version: 0.3.0
+   Tags: security, sast, analysis
+```
+
+### Server Details
+
+```bash
+/mcp-registry info @modelcontextprotocol/server-eslint
+
+Server Information:
+────────────────────
+
+Name: @modelcontextprotocol/server-eslint
+Version: 0.2.1
+Author: Anthropic
+License: MIT
+Repository: https://github.com/modelcontextprotocol/servers
+
+Description:
+ESLint integration server for Model Context Protocol.
+Provides code linting, automatic fixing, and configuration management.
+
+Capabilities:
+- Run ESLint on files and directories
+- Auto-fix linting issues
+- Custom rule configuration
+- Integration with CI/CD
+
+Dependencies:
+- eslint >= 8.0.0
+- @types/node >= 18.0.0
+
+Installation:
+npm install @modelcontextprotocol/server-eslint
+
+Configuration:
+```yaml
+servers:
+  eslint:
+    server: "@modelcontextprotocol/server-eslint"
+    config:
+      config_file: ".eslintrc.json"
+      auto_fix: true
+```
+
+Ratings & Reviews:
+Overall: ★★★★★ (4.8/5.0) - 234 reviews
+Ease of Use: ★★★★★ (4.9/5.0)
+Documentation: ★★★★☆ (4.7/5.0)
+Performance: ★★★★☆ (4.6/5.0)
+```
+
+### Publishing Servers
+
+```bash
+/mcp-registry publish my-custom-server
+
+Publishing to MCP Registry...
+
+Validating server package...
+✓ Package structure valid
+✓ manifest.json valid
+✓ Required fields present
+✓ Version format correct
+
+Running security checks...
+✓ No vulnerabilities found
+✓ Dependencies verified
+✓ License compatible
+
+Building distribution package...
+✓ TypeScript compiled
+✓ Tests passed (24/24)
+✓ Documentation generated
+
+Uploading to registry...
+[██████████] 100%
+
+✓ Server published successfully!
+
+Server URL: https://registry.anthropic.com/servers/my-custom-server
+Version: 1.0.0
+Download command: npm install @yourorg/my-custom-server
+```
+
+## Server Metadata
+
+### Manifest File
+
+```json
+{
+  "name": "@myorg/custom-code-analyzer",
+  "version": "1.0.0",
+  "description": "Custom code analysis server with AI-powered insights",
+  "author": "Your Organization",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/myorg/custom-code-analyzer"
+  },
+  "keywords": [
+    "mcp",
+    "code-analysis",
+    "ai",
+    "static-analysis"
+  ],
+  "mcp": {
+    "version": "1.0.0",
+    "capabilities": {
+      "tools": [
+        {
+          "name": "analyze_code",
+          "description": "Analyze code for quality and security",
+          "parameters": {
+            "code": { "type": "string", "required": true },
+            "language": { "type": "string", "required": true }
+          }
+        }
+      ],
+      "resources": [
+        {
+          "name": "analysis_report",
+          "description": "Generated analysis reports",
+          "mimeType": "application/json"
+        }
+      ]
+    },
+    "configuration": {
+      "api_key": {
+        "type": "string",
+        "required": true,
+        "description": "API key for analysis service"
+      },
+      "severity_threshold": {
+        "type": "string",
+        "enum": ["low", "medium", "high", "critical"],
+        "default": "medium"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.1.0",
+    "typescript": "^5.0.0"
+  }
+}
+```
+
+### Server Documentation
+
+```markdown
+# Custom Code Analyzer MCP Server
+
+## Overview
+AI-powered code analysis server providing deep insights into code quality,
+security vulnerabilities, and best practice violations.
+
+## Installation
+```bash
+npm install @myorg/custom-code-analyzer
+```
+
+## Configuration
+```yaml
+mcp_servers:
+  code_analyzer:
+    server: "@myorg/custom-code-analyzer"
+    config:
+      api_key: "${ANALYZER_API_KEY}"
+      severity_threshold: "medium"
+      auto_fix: true
+```
+
+## Usage
+
+### Analyze Code
+```typescript
+const result = await tools.analyze_code({
+  code: sourceCode,
+  language: "typescript"
+});
+```
+
+### Get Analysis Report
+```typescript
+const report = await resources.analysis_report.read();
+```
+
+## Features
+- AI-powered code analysis
+- Security vulnerability detection
+- Performance optimization suggestions
+- Best practice recommendations
+- Automatic fix suggestions
+
+## Support
+Issues: https://github.com/myorg/custom-code-analyzer/issues
+Docs: https://docs.myorg.com/code-analyzer
+```
+
+## Registry Management
+
+### Configure Multiple Registries
+
+```yaml
+registries:
+  - name: official
+    url: https://registry.anthropic.com
+    priority: 1
+    authentication: none
+  
+  - name: company
+    url: https://mcp.company.com
+    priority: 2
+    authentication:
+      type: token
+      token: "${COMPANY_REGISTRY_TOKEN}"
+  
+  - name: local
+    url: http://localhost:3000
+    priority: 3
+    authentication: none
+
+search_order: [official, company, local]
+```
+
+### Registry Authentication
+
+```bash
+# Authenticate with registry
+/mcp-registry login --registry=company
+
+Registry: https://mcp.company.com
+Authentication method: token
+Token: ************************************
+
+✓ Authentication successful
+✓ Credentials saved to ~/.mcp/credentials
+```
+
+### Version Management
+
+```bash
+# List server versions
+/mcp-registry versions @modelcontextprotocol/server-postgres
+
+Available Versions:
+- 0.3.0 (latest) - 2024-03-15
+- 0.2.1 - 2024-03-01
+- 0.2.0 - 2024-02-15
+- 0.1.5 - 2024-02-01
+
+Install specific version:
+npm install @modelcontextprotocol/server-postgres@0.2.1
+```
+
+## Quality and Trust
+
+### Server Verification
+
+```yaml
+verification:
+  official:
+    badge: "Official Anthropic Server"
+    trust_level: highest
+    auto_update: safe
+  
+  verified:
+    badge: "Verified Publisher"
+    trust_level: high
+    requirements:
+      - identity_verified
+      - security_scan_passed
+      - active_maintenance
+  
+  community:
+    badge: "Community Server"
+    trust_level: medium
+    requirements:
+      - basic_security_scan
+      - documentation_present
+```
+
+### Rating System
+
+```yaml
+rating_criteria:
+  functionality:
+    weight: 0.3
+    factors:
+      - feature_completeness
+      - bug_frequency
+      - reliability
+  
+  documentation:
+    weight: 0.2
+    factors:
+      - completeness
+      - clarity
+      - examples
+  
+  performance:
+    weight: 0.2
+    factors:
+      - response_time
+      - resource_usage
+      - scalability
+  
+  support:
+    weight: 0.15
+    factors:
+      - issue_response_time
+      - update_frequency
+      - community_activity
+  
+  security:
+    weight: 0.15
+    factors:
+      - vulnerability_history
+      - security_practices
+      - audit_compliance
+```
+
+## Private Registry Setup
+
+### Self-Hosted Registry
+
+```bash
+# Deploy private MCP registry
+/mcp-registry deploy --type=private --port=3000
+
+Deploying MCP Registry Server...
+
+✓ Created registry database
+✓ Configured authentication
+✓ Set up storage backend
+✓ Started web interface
+✓ Configured API endpoints
+
+Registry running at: http://localhost:3000
+Admin panel: http://localhost:3000/admin
+API endpoint: http://localhost:3000/api
+
+Default credentials:
+Username: admin
+Password: (shown once) 8x9k2mP4nQ7v
+```
+
+### Access Control
+
+```yaml
+access_control:
+  authentication:
+    required: true
+    methods:
+      - token
+      - oauth
+      - saml
+  
+  authorization:
+    model: rbac
+    roles:
+      - name: admin
+        permissions: [read, write, publish, delete, manage_users]
+      - name: publisher
+        permissions: [read, write, publish]
+      - name: user
+        permissions: [read]
+  
+  rate_limiting:
+    search: 100/hour
+    download: 1000/hour
+    publish: 10/day
+```
+
+## Analytics and Insights
+
+### Download Statistics
+
+```bash
+/mcp-registry stats @myorg/custom-analyzer
+
+Download Statistics:
+────────────────────
+
+Total Downloads: 15,234
+Last 30 days: 2,543
+Last 7 days: 678
+Today: 142
+
+Top Versions:
+1. v1.2.0 - 45%
+2. v1.1.5 - 32%
+3. v1.0.0 - 23%
+
+Geographic Distribution:
+1. United States - 45%
+2. Europe - 30%
+3. Asia - 20%
+4. Other - 5%
+```
+
+### Usage Metrics
+
+```yaml
+metrics:
+  server_usage:
+    active_installations: 1,234
+    average_uptime: 99.7%
+    error_rate: 0.3%
+  
+  user_engagement:
+    github_stars: 456
+    github_issues: 23 (18 closed)
+    npm_weekly_downloads: 2,543
+  
+  performance:
+    average_response_time: 120ms
+    p95_response_time: 280ms
+    p99_response_time: 450ms
+```
+
+## Best Practices
+
+### Publishing Guidelines
+
+1. **Complete Documentation**: Provide comprehensive docs
+2. **Semantic Versioning**: Follow semver strictly
+3. **Security Scanning**: Run security checks before publishing
+4. **Testing**: Include comprehensive test suite
+5. **Examples**: Provide usage examples
+6. **Changelog**: Maintain detailed changelog
+
+### Registry Usage
+
+1. **Verify Publishers**: Check publisher reputation
+2. **Review Ratings**: Consider community feedback
+3. **Check Updates**: Monitor for security updates
+4. **Pin Versions**: Use specific versions in production
+5. **Test Thoroughly**: Test servers before deployment
+
+## Related Commands
+
+- [mcp-discover](/commands/09-agentic-capabilities/mcp-discover) - Discover MCP servers
+- [mcp-configure](/commands/09-agentic-capabilities/mcp-configure) - Configure servers
+- [mcp-extend](/commands/09-agentic-capabilities/mcp-extend) - Develop custom servers

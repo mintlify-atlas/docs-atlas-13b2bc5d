@@ -1,0 +1,272 @@
+---
+title: pre-commit
+description: Comprehensive pre-commit checks and quality gates to ensure code quality
+---
+
+## Usage
+
+```bash
+/pre-commit [scope] [strictness]
+```
+
+Automates comprehensive pre-commit checks and quality gates to ensure code quality before commits.
+
+## Parameters
+
+- **scope**: `staged`, `all-changes`, `full-project`, `affected-files`
+- **strictness**: `basic`, `standard`, `strict`, `enterprise`
+
+## Examples
+
+```bash
+/pre-commit
+/pre-commit staged strict
+/pre-commit all-changes standard
+/pre-commit full-project enterprise
+```
+
+## Quality Gates
+
+### Code Quality Checks
+
+- **Linting**: ESLint, Pylint, RuboCop, Clippy based on project type
+- **Formatting**: Prettier, Black, rustfmt, gofmt automatic formatting
+- **Type Checking**: TypeScript, mypy, Flow static analysis
+- **Complexity Analysis**: Cyclomatic complexity and maintainability metrics
+- **Code Duplication**: Identify and flag duplicated code blocks
+- **Naming Conventions**: Enforce consistent naming standards
+
+### Security Validation
+
+- **Dependency Scanning**: Known vulnerabilities in packages and libraries
+- **Secret Detection**: Hardcoded passwords, API keys, and sensitive data
+- **SAST Analysis**: Static application security testing
+- **License Compliance**: Verify license compatibility and requirements
+- **Security Headers**: Web application security configuration
+- **Input Validation**: Identify potential injection vulnerabilities
+
+### Testing Requirements
+
+- **Unit Tests**: Execute affected unit tests with coverage requirements
+- **Integration Tests**: Run integration tests for modified components
+- **Coverage Thresholds**: Enforce minimum code coverage percentages
+- **Test Quality**: Analyze test effectiveness and assertion quality
+- **Performance Tests**: Execute performance benchmarks for critical paths
+- **Contract Tests**: Validate API contracts and schemas
+
+### Documentation Standards
+
+- **API Documentation**: Ensure public APIs are properly documented
+- **Code Comments**: Verify complex logic has explanatory comments
+- **README Updates**: Check if README reflects recent changes
+- **Architecture Decisions**: Validate ADR updates for significant changes
+- **Changelog Maintenance**: Ensure CHANGELOG.md is updated appropriately
+- **Documentation Build**: Verify documentation builds without errors
+
+## Strictness Levels
+
+### Basic Level
+
+**Estimated Time**: 2-5 minutes
+
+- Code Formatting: Prettier/Black auto-formatting applied
+- Basic Linting: Critical errors and syntax issues resolved
+- Compile Check: Code compiles without errors
+- Basic Tests: Modified files have corresponding tests
+- Security: High-severity vulnerabilities only
+- Documentation: Critical API changes documented
+
+**Gate Policy**: Block on critical errors only
+
+### Standard Level
+
+**Estimated Time**: 8-15 minutes
+
+- Code Quality: ESLint/Pylint with standard rules
+- Type Safety: TypeScript/mypy type checking
+- Unit Tests: 80% coverage on modified code
+- Integration Tests: Affected integration tests pass
+- Security Scan: Medium+ vulnerabilities addressed
+- Dependency Audit: No high-risk dependencies
+- Documentation: Public APIs documented
+- Performance: Performance regression check
+
+**Gate Policy**: Block on standard quality thresholds
+
+### Strict Level
+
+**Estimated Time**: 15-30 minutes
+
+- Advanced Linting: All style and quality rules enforced
+- Complexity Analysis: Cyclomatic complexity < 10
+- Test Coverage: 90% coverage including edge cases
+- Security: All vulnerabilities addressed
+- Performance: No performance regressions
+- Documentation: Comprehensive documentation updates
+- Code Review: Automated code review suggestions
+- Dependency Freshness: Dependencies up-to-date
+
+**Gate Policy**: Block on any quality threshold violations
+
+### Enterprise Level
+
+**Estimated Time**: 30-60 minutes
+
+- Full Security Suite: SAST, DAST, dependency scanning
+- Compliance Validation: SOC2, GDPR, HIPAA requirements
+- Performance Benchmarking: Load testing for critical paths
+- Accessibility Testing: WCAG 2.1 compliance validation
+- Cross-Platform Testing: Multi-environment compatibility
+- License Audit: Legal compliance and attribution
+- Architecture Compliance: Design pattern adherence
+- Operational Readiness: Monitoring and logging checks
+
+**Gate Policy**: Block on any enterprise standard violations
+
+## Automated Fixes
+
+### Auto-Fixable Issues
+
+- **Code Formatting**: 8 files reformatted
+- **Import Organization**: 4 files organized
+- **Unused Imports**: 3 imports removed
+- **Missing Semicolons**: 7 semicolons added
+- **Trailing Whitespace**: 12 lines cleaned
+- **Documentation**: 2 missing JSDoc blocks added
+
+### Manual Review Required
+
+- Potential SQL injection vulnerabilities
+- High cyclomatic complexity
+- Missing unit tests for new features
+
+### Blocking Issues
+
+- High-severity security vulnerabilities
+- Test coverage below threshold
+- Build or compilation failures
+
+## Smart Suggestions
+
+- **Refactoring Opportunities**: Identify code that could be improved
+- **Performance Optimizations**: Suggest optimizations for slow operations
+- **Security Enhancements**: Recommend security best practices
+- **Testing Improvements**: Suggest additional test cases and scenarios
+- **Documentation Enhancements**: Identify areas needing better documentation
+
+## Git Integration
+
+Automatically generate and install Git pre-commit hooks:
+
+```bash
+#!/bin/bash
+# .git/hooks/pre-commit (automatically generated)
+# Claude Code Pre-Commit Hook
+
+echo "Running Claude Code pre-commit checks..."
+
+claude-code /pre-commit staged standard
+
+if [ $? -ne 0 ]; then
+    echo "[ERROR] Pre-commit checks failed. Commit blocked."
+    echo "Run 'claude-code /pre-commit --fix' to auto-resolve issues."
+    exit 1
+fi
+
+echo "[OK] All pre-commit checks passed. Proceeding with commit."
+exit 0
+```
+
+## CI/CD Integration
+
+- Generate GitHub Actions workflows for pre-commit checks
+- Create GitLab CI/CD pipeline definitions
+- Configure Jenkins build steps
+- Integrate with Azure DevOps pipelines
+- Support custom CI/CD systems
+
+## Performance Optimization
+
+### Incremental Checks
+
+- Only check files modified since last commit
+- Cache results for unchanged dependencies
+- Parallel execution of independent checks
+- Smart dependency analysis for affected tests
+- Incremental type checking and linting
+
+### Resource Management
+
+- CPU and memory usage monitoring
+- Timeout handling for long-running checks
+- Graceful degradation for resource constraints
+- Priority-based check ordering
+- Background processing for non-blocking checks
+
+## Customization
+
+### Project-Specific Rules
+
+Create `.claude/pre-commit-config.yaml` to customize:
+
+```yaml
+pre_commit:
+  strictness: standard
+  
+  quality_gates:
+    code_coverage: 85
+    complexity_threshold: 8
+    security_level: medium
+    performance_regression: 5%
+  
+  custom_checks:
+    - name: "API Schema Validation"
+      command: "npm run validate-schemas"
+      required: true
+    
+    - name: "Database Migration Check"
+      command: "rails db:migrate:status"
+      condition: "migration_files_changed"
+  
+  exclusions:
+    files:
+      - "*.generated.js"
+      - "vendor/**/*"
+    checks:
+      - "spell-check"  # Exclude for legacy code
+```
+
+## Reporting and Analytics
+
+### Check Results Summary
+
+- **Check Results**: Passed, warnings, failed, skipped counts
+- **Performance Metrics**: Execution time, fastest/slowest checks
+- **Quality Metrics**: Code coverage, technical debt, security score
+- **Trend Analysis**: Quality metrics over time
+
+### Quality Trends
+
+- Track quality metrics over time
+- Identify patterns in check failures
+- Monitor team compliance rates
+- Measure impact on development velocity
+- Benchmark against industry standards
+
+## Error Handling
+
+### Failure Recovery
+
+- Detailed error messages with fix suggestions
+- Automatic retry for transient failures
+- Rollback capabilities for auto-applied fixes
+- Manual override options for urgent commits
+- Emergency bypass procedures with audit trail
+
+## Related Commands
+
+- [/test](/commands/04-testing/test) - Run comprehensive test suites
+- [/audit-security](/commands/03-code-quality/audit-security) - Detailed security analysis
+- [/optimize](/commands/03-code-quality/optimize) - Performance optimization workflows
+- [/git](/commands/05-deployment/git) - Git workflow automation
+- [/setup-ci](/commands/05-deployment/setup-ci) - CI/CD pipeline integration

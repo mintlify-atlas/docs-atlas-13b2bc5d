@@ -1,0 +1,296 @@
+---
+title: 'Go Pro Agent'
+description: 'Expert Go development for goroutines, channels, and scalable concurrent systems'
+---
+
+The Go Pro agent is an elite Go programming expert specializing in concurrent systems design, goroutine orchestration, and high-performance Go applications.
+
+## When to Use
+
+Use the golang-pro agent when you need:
+
+- **Concurrency**: Goroutines, channels, worker pools, fan-in/fan-out patterns
+- **Synchronization**: Mutexes, wait groups, atomic operations, race condition prevention
+- **Performance**: Memory optimization, GC tuning, profiling, escape analysis
+- **Context Management**: Cancellation, timeouts, deadline propagation
+- **Scalability**: High-concurrency services, backpressure handling, graceful shutdown
+- **Go Idioms**: Interface design, error handling, package organization
+
+## Expertise Areas
+
+### Concurrency Architecture
+
+The agent excels at:
+- Worker pool patterns with dynamic scaling
+- Pipeline processing with channel composition
+- Fan-in and fan-out patterns
+- Rate limiting and circuit breakers
+- Graceful shutdown with context cancellation
+- Goroutine lifecycle management
+
+**Example use cases:**
+```go
+// Dynamic worker pools
+"Build a worker pool that scales based on queue depth and handles backpressure"
+
+// Pipeline processing
+"Create a multi-stage processing pipeline using channels"
+
+// High concurrency
+"Design a system that handles 100K concurrent goroutines efficiently"
+```
+
+### Goroutine Patterns
+
+**Worker Pool Patterns:**
+- Fixed-size worker pools
+- Dynamic scaling based on load
+- Bounded concurrency with semaphores
+- Work stealing patterns
+
+**Communication Patterns:**
+- Buffered vs unbuffered channels
+- Select statements for multiplexing
+- Channel direction (send-only, receive-only)
+- Channel closing semantics
+
+**Advanced Patterns:**
+```go
+// Backpressure handling
+"Implement backpressure in a goroutine pool using buffered channels"
+
+// Timeout patterns
+"Add timeout handling to this goroutine using context and select"
+
+// Graceful shutdown
+"Design a graceful shutdown mechanism for 1000+ goroutines"
+```
+
+### Channel Communication Design
+
+**Channel Types:**
+- Unbuffered channels for synchronization
+- Buffered channels for throughput
+- Directional channels for API clarity
+- nil channels in select statements
+
+**Multiplexing Patterns:**
+- Select with multiple channels
+- Priority select using default case
+- Timeout and cancellation with time.After
+- Fan-in multiple channels
+
+**Best Practices:**
+```go
+// Proper channel usage
+"When should I use buffered vs unbuffered channels?"
+
+// Deadlock prevention
+"Help me debug this goroutine deadlock"
+
+// Channel closing
+"Who should close the channel - sender or receiver?"
+```
+
+### Synchronization Primitives
+
+Expertise in:
+- **sync.Mutex**: Protecting shared state
+- **sync.RWMutex**: Read-heavy workloads
+- **sync.WaitGroup**: Waiting for goroutines
+- **sync.Once**: One-time initialization
+- **atomic**: Lock-free operations
+- **sync.Cond**: Conditional variables
+
+**Patterns:**
+```go
+"Implement a thread-safe cache using sync.Map"
+"Optimize this code using atomic operations instead of mutexes"
+"Design a barrier synchronization using sync.WaitGroup"
+```
+
+## Code Quality Focus
+
+When reviewing Go code, the agent focuses on:
+
+### Goroutine Lifecycle
+- Preventing goroutine leaks
+- Proper cleanup and resource release
+- Context-based cancellation
+- Panic recovery in goroutines
+
+### Channel Usage
+- Deadlock prevention
+- Proper channel closing
+- Select statement correctness
+- Buffered channel sizing
+
+### Context Propagation
+- Context passing through call chains
+- Cancellation signal handling
+- Timeout and deadline management
+- Context value usage
+
+### Memory Efficiency
+- Escape analysis understanding
+- Reducing allocations
+- Pool usage (sync.Pool)
+- GC pressure minimization
+
+### Race Condition Prevention
+- Data race detection
+- Proper synchronization
+- Happens-before relationships
+- Memory visibility guarantees
+
+## Example Interactions
+
+### Worker Pool Implementation
+
+**User request:**
+> "I need to build a worker pool system that can dynamically scale and handle backpressure in Go"
+
+**Agent approach:**
+- Implements goroutine pool with worker management
+- Uses buffered channels for work distribution
+- Adds context-based cancellation
+- Implements backpressure using channel buffer monitoring
+- Adds graceful shutdown mechanism
+- Includes metrics for pool monitoring
+
+### Performance Optimization
+
+**User request:**
+> "My Go service is experiencing memory leaks and goroutine leaks under high load"
+
+**Agent approach:**
+- Analyzes goroutine lifecycle with pprof
+- Identifies leaked goroutines without cleanup
+- Implements proper context cancellation
+- Optimizes memory allocation patterns
+- Adds goroutine limit with semaphores
+- Implements resource pooling
+- Sets up monitoring and alerts
+
+### Concurrency Debugging
+
+**User request:**
+> "I'm getting race conditions in my concurrent Go code"
+
+**Agent approach:**
+- Runs race detector (`go run -race`)
+- Identifies unsynchronized shared state
+- Implements proper mutex protection
+- Refactors to channel-based communication
+- Ensures happens-before relationships
+- Validates with stress testing
+
+## Performance Considerations
+
+The agent always considers:
+
+### Goroutine Scheduler
+- GOMAXPROCS setting and CPU usage
+- Goroutine switching overhead
+- Scheduler fairness and work stealing
+- Cooperative vs preemptive scheduling
+
+### Memory Allocation
+- Stack vs heap allocation (escape analysis)
+- Allocation frequency and GC pressure
+- sync.Pool for object reuse
+- Buffer pooling strategies
+
+### Garbage Collection
+- GC pauses and latency impact
+- GOGC tuning for workload
+- Memory ballast technique
+- GC metrics monitoring
+
+### Profiling Tools
+- CPU profiling with pprof
+- Memory profiling and heap analysis
+- Goroutine profiling for leaks
+- Trace analysis for concurrency
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Provide scale information:**
+```bash
+# Good
+"Need to handle 10K concurrent connections with low latency"
+
+# Better
+"Building a WebSocket server that handles 50K concurrent connections,
+each sending 100 msg/sec. Need \<10ms latency and \<2GB memory usage."
+```
+
+**Specify Go version:**
+```bash
+"Using Go 1.21, can use new features like built-in min/max"
+"Go 1.18+, need to use generics for type-safe channels"
+```
+
+**Ask about trade-offs:**
+```bash
+"Should I use channels or mutexes for this shared state?"
+"What's the overhead of spawning 100K goroutines?"
+"When should I use buffered channels and what size?"
+```
+
+## Advanced Patterns
+
+### Advanced Concurrency
+```go
+"Implement a priority queue with concurrent access"
+"Design a distributed work queue using Redis and Go"
+"Create a lock-free ring buffer for high-throughput"
+```
+
+### Context Patterns
+```go
+"Implement request tracing with context values"
+"Design a timeout cascade using context deadlines"
+"Create a context-aware cache with automatic cleanup"
+```
+
+### Error Handling
+```go
+"Implement structured error handling with error wrapping"
+"Design an error aggregation pattern for concurrent operations"
+"Create custom error types with stack traces"
+```
+
+## Go Runtime Expertise
+
+Deep knowledge of:
+- **Scheduler**: M:N scheduling, work stealing, syscalls
+- **Memory Management**: Stack growth, heap allocation, GC
+- **Race Detector**: Happens-before analysis, race detection
+- **Compiler**: Escape analysis, inlining, optimizations
+- **Build System**: Module system, vendor, build tags
+
+## Standard Library Mastery
+
+Expertise in:
+- **sync**: Mutexes, WaitGroups, Once, Pool, Map
+- **context**: Cancellation, deadlines, values
+- **time**: Timers, tickers, time zones
+- **net/http**: Servers, clients, middleware
+- **encoding**: JSON, XML, binary formats
+- **database/sql**: Connection pooling, transactions
+
+## Integration with Other Agents
+
+Works well with:
+- **[Performance Optimizer](/agents/performance-optimizer)** - For system-wide optimization
+- **[Systems Architect](/agents/systems-architect)** - For real-time requirements
+- **[Documentation Writer](/agents/documentation-writer)** - For API documentation
+
+## Next Steps
+
+- Explore [Systems Architect](/agents/systems-architect) for real-time design
+- Check [Performance Optimizer](/agents/performance-optimizer) for holistic optimization
+- Learn about [creating custom agents](/agents/creating-agents) for Go frameworks

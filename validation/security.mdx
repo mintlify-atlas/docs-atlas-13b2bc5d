@@ -1,0 +1,562 @@
+---
+title: Security Validation
+description: Comprehensive guide to security validation, secret detection, and vulnerability scanning in ccprompts
+---
+
+# Security Validation
+
+Security validation detects potential vulnerabilities, hardcoded secrets, and dangerous code patterns in command documentation. This prevents accidentally publishing sensitive information or unsafe examples.
+
+## Security Checks Overview
+
+The security validation system performs these checks:
+
+1. **Secret Detection** - Hardcoded passwords, API keys, tokens
+2. **Dangerous Code Patterns** - eval(), innerHTML, template injection
+3. **Command Safety Classification** - Integration with safety pattern system
+4. **Code Block Analysis** - Only validates actual code examples
+
+## Secret Detection
+
+### Hardcoded Passwords
+
+Detects password strings in code blocks:
+
+```javascript
+{
+  pattern: /password\s*=\s*["'][^"']{8,}["']/gi,
+  message: 'Hardcoded password detected',
+  skipIfIncludes: ['example', 'placeholder', 'your-', 'REPLACE_WITH']
+}
+```
+
+**Triggers**:
+
+```bash
+# Flagged
+password="mySecretP@ssw0rd123"
+PASSWORD = "realpassword"
+
+# Not flagged (examples)
+password="your-password-here"
+password="REPLACE_WITH_YOUR_PASSWORD"
+password="example-password"
+```
+
+**Skip Conditions**:
+
+Patterns with these keywords are not flagged:
+- `example`
+- `placeholder`
+- `your-`
+- `REPLACE_WITH`
+
+### API Keys
+
+Detects hardcoded API keys:
+
+```javascript
+{
+  pattern: /api[_-]?key\s*=\s*["'][^"']{16,}["']/gi,
+  message: 'Hardcoded API key detected',
+  skipIfIncludes: ['example', 'placeholder', 'your-', 'REPLACE_WITH']
+}
+```
+
+**Triggers**:
+
+```javascript
+// Flagged
+const apiKey = "sk-1234567890abcdef1234567890abcdef";
+API_KEY="prod_key_abc123xyz789";
+
+// Not flagged (placeholders)
+const apiKey = "your-api-key-here";
+API_KEY="REPLACE_WITH_YOUR_KEY";
+```
+
+### Secrets
+
+Generic secret detection:
+
+```javascript
+{
+  pattern: /secret\s*=\s*["'][^"']{8,}["']/gi,
+  message: 'Hardcoded secret detected',
+  skipIfIncludes: ['example', 'placeholder', 'your-', 'REPLACE_WITH']
+}
+```
+
+**Triggers**:
+
+```python
+# Flagged
+secret = "my_secret_value_12345"
+SECRET_KEY="production-secret-xyz"
+
+# Not flagged
+secret = "your-secret-here"
+SECRET_KEY="example-secret"
+```
+
+### Tokens
+
+Detects authentication tokens:
+
+```javascript
+{
+  pattern: /token\s*=\s*["'][^"']{16,}["']/gi,
+  message: 'Hardcoded token detected',
+  skipIfIncludes: ['example', 'placeholder', 'your-', 'REPLACE_WITH']
+}
+```
+
+**Triggers**:
+
+```bash
+# Flagged
+token="ghp_1234567890abcdefghijklmnopqrstuv"
+AUTH_TOKEN='Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+
+# Not flagged
+token="your-github-token"
+AUTH_TOKEN="REPLACE_WITH_TOKEN"
+```
+
+## Dangerous Code Patterns
+
+### eval() Usage
+
+Detects dynamic code evaluation:
+
+```javascript
+{
+  pattern: /eval\s*\(/gi,
+  message: 'Dangerous eval() usage detected'
+}
+```
+
+**Why Dangerous**:
+- Executes arbitrary code
+- Creates XSS vulnerabilities
+- Difficult to sanitize inputs
+- Performance overhead
+
+**Examples**:
+
+```javascript
+// Dangerous
+eval(userInput);
+eval("console.log('" + userMessage + "')");
+
+// Safe alternatives
+JSON.parse(userInput);  // For JSON
+Function('return ' + expression)();  // For expressions (still risky)
+```
+
+### innerHTML Assignment
+
+Detects potential XSS via innerHTML:
+
+```javascript
+{
+  pattern: /innerHTML\s*=/gi,
+  message: 'Potential XSS via innerHTML'
+}
+```
+
+**Why Dangerous**:
+- Enables script injection
+- Bypasses CSP in some cases
+- Can execute JavaScript
+
+**Examples**:
+
+```javascript
+// Dangerous
+element.innerHTML = userInput;
+element.innerHTML = "<div>" + userMessage + "</div>";
+
+// Safe alternatives
+element.textContent = userInput;  // No HTML parsing
+element.insertAdjacentHTML('beforeend', sanitizedHTML);  // With sanitization
+```
+
+### Template Injection
+
+Detects template string vulnerabilities:
+
+```javascript
+{
+  pattern: /\$\{[^}]*user[^}]*\}/gi,
+  message: 'Potential template injection'
+}
+```
+
+**Why Dangerous**:
+- User input in template literals
+- Can execute code
+- Difficult to sanitize
+
+**Examples**:
+
+```javascript
+// Dangerous
+const html = `<div>${userInput}</div>`;
+const query = `SELECT * FROM users WHERE name='${userName}'`;
+
+// Safe alternatives
+const html = createElement('div', { text: userInput });
+const query = db.prepare('SELECT * FROM users WHERE name=?').get(userName);
+```
+
+## Validation Implementation
+
+The security validator extracts and analyzes code blocks:
+
+```javascript
+validateSecurity(content, filename) {
+  // Extract fenced code blocks
+  const fencedBlocks = content.match(/```(?:[a-zA-Z0-9_+-]*\n)?[\s\S]*?```/g) || [];
+  
+  // Extract indented code blocks
+  const indentedBlocks = content.match(/(?:^|\n)((?:    |\t).*(?:\n(?:    |\t).*)*)/gm) || [];
+
+  // Combine all code blocks
+  const codeBlocks = [...fencedBlocks, ...indentedBlocks];
+  const combinedCode = codeBlocks.join('\n');
+
+  // Check each security pattern
+  securityPatterns.forEach(({ pattern, message, skipIfIncludes }) => {
+    const matches = combinedCode.match(pattern) || [];
+
+    matches.forEach(match => {
+      // Check skip conditions
+      if (skipIfIncludes && 
+          skipIfIncludes.some(skip => 
+            match.toLowerCase().includes(skip.toLowerCase())
+          )) {
+        return;  // Skip this match
+      }
+
+      // Flag as security issue
+      this.errors.push(${filename}: SECURITY - ${message});
+      this.stats.securityIssues++;
+    });
+  });
+}
+```
+
+### Why Only Code Blocks?
+
+Security validation only checks code blocks because:
+
+1. **Avoid False Positives** - Documentation prose may mention "password" without containing actual passwords
+2. **Focus on Examples** - Code examples are what users copy/paste
+3. **Performance** - Faster to scan smaller text portions
+
+**Example**:
+
+```markdown
+# Authentication Guide
+
+This guide shows how to use API keys. Never hardcode your password in production code.
+
+{/* Above text NOT scanned */}
+
+\`\`\`javascript
+// This IS scanned
+const apiKey = "real-key-12345";  // FLAGGED!
+\`\`\`
+```
+
+## Integration with Safety System
+
+Security validation integrates with the safety pattern system:
+
+```javascript
+const safetyPatterns = require('./config/safety-patterns');
+
+// Classify command safety level
+const safetyLevel = safetyPatterns.classifySafetyLevel(content, true);
+
+// safetyLevel: 'dangerous' | 'caution' | 'safe'
+```
+
+This ensures:
+- Dangerous commands are flagged
+- Safety recommendations provided
+- Container isolation triggered
+
+## Security Report Format
+
+Security issues are reported with context:
+
+```bash
+[SECURITY]  Security issues found: 3
+
+[ERROR] install.md: SECURITY - Hardcoded API key detected
+[ERROR] deploy.md: SECURITY - Dangerous eval() usage detected
+[ERROR] auth.md: SECURITY - Potential XSS via innerHTML
+```
+
+Each error includes:
+- **Filename** - Which file contains the issue
+- **Type** - SECURITY marker
+- **Message** - Description of the vulnerability
+
+## Common Security Issues
+
+### Issue 1: Real Credentials in Examples
+
+**Problem**:
+
+```javascript
+// Bad: Real API key
+const apiKey = "sk-proj-abc123xyz789...";
+fetch('https://api.example.com', {
+  headers: { 'Authorization': `Bearer ${apiKey}` }
+});
+```
+
+**Fix**:
+
+```javascript
+// Good: Placeholder
+const apiKey = "your-api-key-here";
+fetch('https://api.example.com', {
+  headers: { 'Authorization': `Bearer ${apiKey}` }
+});
+
+// Better: Environment variable
+const apiKey = process.env.API_KEY;
+fetch('https://api.example.com', {
+  headers: { 'Authorization': `Bearer ${apiKey}` }
+});
+```
+
+### Issue 2: Unsafe Code Patterns
+
+**Problem**:
+
+```javascript
+// Bad: eval with user input
+function executeCommand(userInput) {
+  eval(userInput);
+}
+```
+
+**Fix**:
+
+```javascript
+// Good: Safe parsing
+function executeCommand(userInput) {
+  try {
+    const parsed = JSON.parse(userInput);
+    // Process parsed object safely
+  } catch (e) {
+    console.error('Invalid input');
+  }
+}
+```
+
+### Issue 3: XSS Vulnerabilities
+
+**Problem**:
+
+```javascript
+// Bad: innerHTML with user content
+function displayMessage(message) {
+  document.getElementById('output').innerHTML = message;
+}
+```
+
+**Fix**:
+
+```javascript
+// Good: textContent for plain text
+function displayMessage(message) {
+  document.getElementById('output').textContent = message;
+}
+
+// Good: Sanitized HTML if needed
+import DOMPurify from 'dompurify';
+
+function displayHTML(html) {
+  const clean = DOMPurify.sanitize(html);
+  document.getElementById('output').innerHTML = clean;
+}
+```
+
+## Skip Conditions Strategy
+
+Some patterns use skip conditions to reduce false positives:
+
+```javascript
+skipIfIncludes: ['example', 'placeholder', 'your-', 'REPLACE_WITH']
+```
+
+**Philosophy**:
+- Documentation often shows examples that look like real secrets
+- If the "secret" contains obvious placeholder text, it's safe
+- Balance between security and usability
+
+**Examples**:
+
+```bash
+# Flagged (looks real)
+API_KEY="sk-1234567890abcdef"
+
+# Not flagged (obvious placeholder)
+API_KEY="your-api-key-here"
+API_KEY="example-key-123"
+API_KEY="REPLACE_WITH_YOUR_KEY"
+```
+
+## Best Practices
+
+### 1. Use Environment Variables
+
+```javascript
+// Good
+const apiKey = process.env.API_KEY;
+const dbPassword = process.env.DB_PASSWORD;
+```
+
+### 2. Use Placeholder Text
+
+```bash
+# Good
+export API_KEY="your-api-key-here"
+export DB_PASS="your-database-password"
+```
+
+### 3. Reference External Config
+
+```javascript
+// Good
+import config from './config.json';  // Gitignored
+const apiKey = config.apiKey;
+```
+
+### 4. Document Security Implications
+
+```markdown
+## Security Considerations
+
+<Warning>
+Never commit actual API keys to version control. Always use environment variables or secret management systems.
+</Warning>
+```
+
+### 5. Provide Safe Examples
+
+```javascript
+// Show the pattern without real secrets
+const apiKey = process.env.API_KEY || 'test-key-for-development';
+
+if (apiKey === 'test-key-for-development') {
+  console.warn('Using test API key. Set API_KEY environment variable for production.');
+}
+```
+
+## Running Security Scans
+
+### Full Security Scan
+
+```bash
+bun run security-scan
+```
+
+Outputs:
+
+```bash
+[SECURITY]  Running security validation...
+
+[STATS] Scanned 70 command files
+[SECURITY]  No security issues detected
+[SUCCESS] Security validation passed
+```
+
+### Validation with Security
+
+```bash
+bun run validate
+```
+
+Includes security checks as part of full validation.
+
+### Check Specific File
+
+```bash
+node scripts/validate-commands.js .claude/commands/path/to/file.md
+```
+
+## Security Metrics
+
+Tracked in validation report:
+
+```javascript
+{
+  securityIssues: 0,
+  totalFiles: 70,
+  securityScore: "100%"
+}
+```
+
+**Target**: Zero security issues (100% score)
+
+## Handling False Positives
+
+If a pattern is incorrectly flagged:
+
+### Option 1: Use Placeholder Text
+
+```javascript
+// Before (flagged)
+const token = "abc123def456";
+
+// After (not flagged)
+const token = "your-token-here";
+```
+
+### Option 2: Update Skip Conditions
+
+Edit `scripts/validate-commands.js`:
+
+```javascript
+{
+  pattern: /token\s*=\s*["'][^"']{16,}["']/gi,
+  message: 'Hardcoded token detected',
+  skipIfIncludes: [
+    'example', 
+    'placeholder', 
+    'your-', 
+    'REPLACE_WITH',
+    'test-token'  // Add new skip condition
+  ]
+}
+```
+
+### Option 3: Adjust Pattern
+
+For persistent false positives, refine the regex pattern:
+
+```javascript
+// Too broad (many false positives)
+pattern: /secret\s*=\s*["'].+["']/gi
+
+// Better (minimum length, excludes obvious placeholders)
+pattern: /secret\s*=\s*["'][^"']{8,}["']/gi
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quality Validation" icon="star" href="/validation/quality">
+    Learn about quality scoring methodology
+  </Card>
+  <Card title="Safety System" icon="shield-check" href="/safety/overview">
+    Understand the complete safety system
+  </Card>
+</CardGroup>

@@ -1,0 +1,350 @@
+---
+title: 'Systems Architect Agent'
+description: 'Real-time systems architecture and ultra-low latency design expert'
+---
+
+The Systems Architect agent (realtime-systems-architect) provides elite expertise in real-time systems architecture, ultra-low latency design, and deterministic system development.
+
+## When to Use
+
+Use the systems-architect agent when you need:
+
+- **Real-Time Systems**: Hard real-time constraints, guaranteed response times
+- **Ultra-Low Latency**: Microsecond and nanosecond-level optimization
+- **Deterministic Design**: Predictable timing, minimal jitter
+- **RTOS Development**: Real-time operating systems and schedulers
+- **Time-Critical Applications**: Trading systems, control systems, robotics
+- **Hardware-Software Co-design**: FPGA, custom hardware, kernel bypass
+
+## Expertise Areas
+
+### Hard Real-Time Architectures
+
+The agent excels at:
+- Rate-monotonic analysis and scheduling
+- Earliest deadline first (EDF) algorithms
+- Priority ceiling protocols
+- Schedulability proofs and analysis
+- Deadline guarantee mechanisms
+- Preemption and task management
+
+**Example use cases:**
+```bash
+# Real-time control systems
+"Design a real-time control system for autonomous vehicles with 
+microsecond-level response times"
+
+# Schedulability analysis
+"Prove schedulability for a system with 50 real-time tasks"
+
+# Deadline guarantees
+"Implement hard real-time guarantees for safety-critical system"
+```
+
+### Ultra-Low Latency Optimization
+
+**Microsecond-Level Optimization:**
+- CPU affinity and core isolation
+- Interrupt coalescence tuning
+- Kernel bypass techniques (DPDK)
+- Hardware acceleration (FPGA, GPU)
+- Direct memory access (DMA)
+
+**Nanosecond-Level Techniques:**
+- Assembly optimization for critical paths
+- Cache line optimization
+- Branch prediction optimization
+- Lock-free algorithms
+- Hardware timestamping
+
+**Latency Optimization Examples:**
+```bash
+# High-frequency trading
+"Design a trading system with \<1 microsecond order processing latency"
+
+# Network optimization
+"Achieve \<10 microsecond network latency using kernel bypass"
+
+# Hardware acceleration
+"Design FPGA-accelerated packet processing for real-time analytics"
+```
+
+### Deterministic Memory Management
+
+**Memory Patterns:**
+- Lock-free data structures (queues, stacks, maps)
+- Memory pool allocation
+- Stack-based allocation strategies
+- Real-time garbage collection
+- Memory prefetching
+- NUMA-aware allocation
+
+**Predictable Allocation:**
+```bash
+"Design a memory allocator with O(1) allocation and deallocation"
+"Implement lock-free concurrent queue for real-time messaging"
+"Create memory pool system with guaranteed allocation bounds"
+```
+
+### Real-Time Operating Systems
+
+Expertise in:
+- **Custom RTOS Kernels**: Task scheduling, interrupt handling
+- **Priority-Driven Schedulers**: Fixed priority, dynamic priority
+- **Interrupt Service Routines**: Minimal latency ISR design
+- **Device Drivers**: Real-time driver development
+- **System Calls**: Low-latency syscall implementation
+- **Context Switching**: Minimal overhead task switching
+
+**RTOS Design:**
+```bash
+"Design a custom RTOS for embedded real-time system"
+"Implement priority inheritance for real-time mutex"
+"Create interrupt handling with bounded latency"
+```
+
+## Architecture Focus Areas
+
+When designing real-time systems, the agent focuses on:
+
+### Hard Real-Time Constraints
+- Worst-case execution time (WCET) analysis
+- Schedulability theory application
+- Deadline miss prevention
+- Jitter minimization
+
+### Ultra-Low Latency
+- Critical path optimization
+- Hardware-software co-optimization
+- Eliminating unpredictable delays
+- Tail latency reduction
+
+### Deterministic Behavior
+- Eliminating non-deterministic operations
+- Predictable resource allocation
+- Bounded execution times
+- Consistent performance
+
+### Hardware Integration
+- Custom hardware interfaces
+- FPGA programming for acceleration
+- Real-time cores and processors
+- DMA and hardware queues
+
+### Fault Tolerance
+- Redundant system design
+- Watchdog mechanisms
+- Graceful degradation
+- Recovery with timing guarantees
+
+## Example Interactions
+
+### Autonomous Vehicle Control
+
+**User request:**
+> "I need to architect a real-time control system for autonomous vehicles with microsecond-level response times"
+
+**Agent approach:**
+- Designs hard real-time task architecture
+- Implements priority-based scheduler with deadline guarantees
+- Creates lock-free sensor data pipelines
+- Optimizes control loop for under 10μs latency
+- Implements fault-tolerant redundancy
+- Performs WCET analysis for all tasks
+- Provides schedulability proof
+- Designs hardware acceleration for perception
+
+### High-Frequency Trading
+
+**User request:**
+> "Design a high-frequency trading system that minimizes latency and ensures deterministic execution"
+
+**Agent approach:**
+- Implements kernel bypass networking (DPDK)
+- Designs lock-free order processing pipeline
+- Optimizes CPU cache utilization
+- Uses CPU affinity and core isolation
+- Implements hardware timestamping
+- Creates memory pool for zero-allocation trading
+- Adds FPGA acceleration for packet processing
+- Achieves sub-microsecond latency
+- Provides latency distribution analysis
+
+### Industrial Control System
+
+**User request:**
+> "Design a deterministic control system for factory automation with 100μs cycle time"
+
+**Agent approach:**
+- Designs real-time Ethernet communication (EtherCAT)
+- Implements deterministic task scheduler
+- Creates interrupt-driven I/O handling
+- Optimizes control algorithms for WCET
+- Implements safety monitoring with hard deadlines
+- Designs redundant controller architecture
+- Performs timing analysis and validation
+- Provides timing guarantees and certification
+
+## Performance Considerations
+
+The agent always considers:
+
+### Timing Analysis
+- **WCET**: Worst-case execution time bounds
+- **Jitter**: Timing variation measurement
+- **Latency**: End-to-end delay analysis
+- **Response Time**: Task response time calculation
+- **Schedulability**: Mathematical proof of deadlines
+
+### Hardware Optimization
+- CPU cache optimization (L1, L2, L3)
+- Memory bandwidth and latency
+- PCIe performance and DMA
+- NUMA topology awareness
+- Hardware interrupt handling
+
+### Software Optimization
+- Lock-free algorithm design
+- Cache-friendly data structures
+- Branch prediction optimization
+- Memory prefetching
+- Inlining and code generation
+
+### Measurement Tools
+- Hardware performance counters
+- Logic analyzers for timing
+- Oscilloscopes for signal timing
+- Software profilers (perf, VTune)
+- Real-time tracing tools
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Specify timing requirements:**
+```bash
+# Good
+"Need low latency system"
+
+# Better
+"Need system with guaranteed \<100μs response time for control loop,
+\<1ms for data logging, handling 10K events/sec. Hard real-time
+requirements for safety-critical functions."
+```
+
+**Provide hardware context:**
+```bash
+"Running on 8-core Intel Xeon, 64GB RAM, 10GbE network"
+"Embedded ARM Cortex-M7 at 400MHz, 1MB RAM, real-time Ethernet"
+"Custom FPGA + CPU architecture with shared memory"
+```
+
+**Define criticality:**
+```bash
+"Safety-critical - must meet all deadlines (hard real-time)"
+"Soft real-time - occasional deadline miss acceptable"
+"Best-effort with low average latency"
+```
+
+## Advanced Patterns
+
+### Time-Sensitive Networking
+```bash
+"Implement TSN for deterministic industrial Ethernet"
+"Design precision time protocol (PTP) synchronization"
+"Create time-aware scheduling for real-time traffic"
+```
+
+### Lock-Free Programming
+```bash
+"Design lock-free MPMC queue for real-time messaging"
+"Implement wait-free data structures for critical path"
+"Create atomic operations for lock-free algorithm"
+```
+
+### Hardware Acceleration
+```bash
+"Design FPGA accelerator for packet processing"
+"Implement hardware timestamping for nanosecond precision"
+"Create custom ASIC for ultra-low latency computation"
+```
+
+## Real-Time System Components
+
+Deep knowledge of:
+- **Schedulers**: RMS, EDF, priority-based, SCHED_DEADLINE
+- **RTOS**: FreeRTOS, VxWorks, QNX, RT-Linux, Zephyr
+- **Communication**: Real-time Ethernet, CAN bus, EtherCAT
+- **Synchronization**: PTP, NTP, GPS timestamping
+- **Tools**: Timing analyzers, profilers, trace tools
+
+## Hardware Expertise
+
+Expertise in:
+- **Processors**: Real-time cores, ARM Cortex-R/M
+- **FPGA**: Xilinx, Intel, real-time logic
+- **Networks**: DPDK, kernel bypass, SR-IOV
+- **Memory**: DDR timing, NUMA, persistent memory
+- **I/O**: DMA, hardware queues, interrupt controllers
+
+## Integration with Other Agents
+
+Works well with:
+- **[Performance Optimizer](/agents/performance-optimizer)** - For system optimization
+- **[Rust Expert](/agents/rust-expert)** - For safe systems programming
+- **[Go Pro](/agents/golang-pro)** - For concurrent systems
+- **[C++ Expert]** - For low-level optimization
+
+## Certification and Safety
+
+### Safety Standards
+```bash
+"Design system compliant with IEC 61508 (functional safety)"
+"Implement DO-178C requirements for avionics"
+"Create ISO 26262 compliant automotive system"
+```
+
+### Verification
+```bash
+"Perform formal verification of real-time properties"
+"Create timing test suite for certification"
+"Generate worst-case timing analysis report"
+```
+
+## Common Applications
+
+### Industrial Automation
+- PLCs and motion control
+- Factory automation
+- Process control
+- Robotics control systems
+
+### Financial Trading
+- High-frequency trading
+- Market data processing
+- Order execution systems
+- Risk management
+
+### Automotive
+- ADAS (Advanced Driver Assistance)
+- Engine control units
+- Brake and steering systems
+- Autonomous driving
+
+### Aerospace
+- Flight control systems
+- Avionics
+- Satellite control
+- Radar systems
+
+### Telecommunications
+- 5G baseband processing
+- Network packet processing
+- Signal processing
+- Protocol implementation
+
+## Next Steps
+
+- Explore [Performance Optimizer](/agents/performance-optimizer) for optimization strategies
+- Check [Rust Expert](/agents/rust-expert) for safe systems programming
+- Learn about [creating custom agents](/agents/creating-agents) for specialized domains

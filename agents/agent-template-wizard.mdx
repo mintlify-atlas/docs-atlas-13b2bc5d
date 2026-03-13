@@ -1,0 +1,422 @@
+---
+title: 'Agent Template Wizard'
+description: 'Create custom agents from templates with proper validation and conventions'
+---
+
+The Agent Template Wizard specializes in creating perfectly compliant agents from the SUBAGENT_TEMPLATE.md, ensuring all conventions are followed.
+
+## When to Use
+
+Use the agent-template-wizard when you need:
+
+- **Create New Agents**: Build custom agents from scratch
+- **Template Compliance**: Ensure all placeholders are filled correctly
+- **Naming Validation**: Follow file and naming conventions
+- **Category Placement**: Place agents in correct directories
+- **Agent Validation**: Verify agent structure and format
+- **Quick Agent Creation**: Streamline agent development process
+
+## Expertise Areas
+
+### Template Analysis
+
+The wizard excels at:
+- Reading and understanding SUBAGENT_TEMPLATE.md
+- Identifying all placeholders that need filling
+- Understanding template structure requirements
+- Validating frontmatter format
+- Ensuring example structure correctness
+
+**Example use cases:**
+```bash
+# Create new agent
+"Create a new agent for Python performance optimization"
+
+# Using wizard directly
+"/agent_init"
+
+# Specialized agent creation
+"Create an agent for blockchain security auditing"
+```
+
+### Information Gathering
+
+Wizard interaction:
+- **Domain Identification**: Determines the agent's field of expertise
+- **Capability Listing**: Identifies 3-5 specific capabilities
+- **Use Case Discovery**: Creates realistic usage scenarios
+- **Category Selection**: Chooses appropriate placement
+- **Color Assignment**: Selects color based on category
+
+**Gathered Information:**
+```bash
+# Wizard asks:
+- What is the agent's primary purpose?
+- What specific capabilities should it have?
+- Who is the target user?
+- What are common use cases?
+- Is this a local or global agent?
+```
+
+### Placeholder Replacement
+
+All placeholders filled:
+- **{AGENT_NAME}**: Kebab-case identifier (e.g., `python-performance-optimizer`)
+- **{PRIMARY_USE_CASE}**: Clear, specific purpose statement
+- **{SPECIFIC_CAPABILITIES}**: 3-5 concrete capabilities
+- **{EXAMPLE_CONTEXT_1/2}**: Realistic usage scenarios
+- **{EXAMPLE_USER_REQUEST_1/2}**: Natural user requests
+- **{EXAMPLE_ASSISTANT_RESPONSE_1/2}**: Appropriate responses
+- **{EXAMPLE_COMMENTARY_1/2}**: Explanation of agent selection
+- **{AGENT_COLOR}**: Approved color choice
+- **{DOMAIN_EXPERT_TITLE}**: Professional title
+- **{CORE_EXPERTISE_AREAS}**: 3-4 expertise domains
+- All other template-specific placeholders
+
+## Directory Placement
+
+### IMPORTANT: Local vs Global Agents
+
+The wizard follows strict directory rules:
+
+**Default (Local Agents):**
+```bash
+# Always default to local project
+./your-project/.claude/agents/agent-name.md
+
+# With category
+./your-project/.claude/agents/category/agent-name.md
+```
+
+**Global Agents (Only When Explicitly Requested):**
+```bash
+# Only when user specifically asks
+~/.claude/agents/agent-name.md
+```
+
+### Category Organization
+
+Common categories:
+- `languages/` - Language-specific agents
+- `frameworks/` - Framework specialists
+- `specialized/` - Domain-specific agents
+- `tools/` - Development tool agents
+- `testing/` - Testing and QA agents
+
+## Naming Conventions
+
+### File Naming
+
+**Rules:**
+- Use kebab-case (lowercase with hyphens)
+- No underscores, spaces, or capital letters
+- Match agent name in frontmatter
+- Descriptive but concise
+
+**Good Examples:**
+```bash
+python-performance-optimizer.md
+typescript-testing-expert.md
+react-hooks-specialist.md
+kubernetes-deployment-pro.md
+```
+
+**Bad Examples:**
+```bash
+Python_Optimizer.md          # Capital letters, underscore
+python optimizer.md          # Spaces
+optimizer.md                 # Too generic
+python-performance-optimization-and-tuning-expert.md  # Too long
+```
+
+### Agent Name Consistency
+
+```markdown
+# Filename: python-performance-optimizer.md
+---
+name: python-performance-optimizer  # MUST match filename
+---
+```
+
+## Color Selection
+
+### Valid Colors
+
+Only use plain English color names:
+- `blue` - Development agents
+- `green` - Operations agents
+- `yellow` - Data/AI agents
+- `red` - Specialized agents
+- `purple` - Creative agents
+- `orange` - Business agents
+- `pink` - Collaboration agents
+- `cyan` - Analysis agents
+
+### Color by Category
+
+**Development (blue):**
+- Language experts (Python, JavaScript, Go, Rust)
+- Framework specialists
+- Code optimization
+
+**Operations (green):**
+- Deployment and DevOps
+- Monitoring and observability
+- Documentation writers
+- System administration
+
+**Data/AI (yellow):**
+- Machine learning
+- Data processing
+- Specialized frameworks (FastAPI)
+- Analytics
+
+**Specialized (red):**
+- Real-time systems
+- Security auditing
+- Performance optimization
+- Low-level programming
+
+## Validation Checklist
+
+The wizard validates:
+
+### Placeholder Completion
+- [ ] No `{PLACEHOLDER}` text remains
+- [ ] All fields have meaningful content
+- [ ] Examples use proper XML tags
+- [ ] Commentary is helpful and specific
+
+### Frontmatter Validation
+- [ ] Required fields present (name, description, color)
+- [ ] Name matches filename (without .md)
+- [ ] Description enables auto-invocation
+- [ ] Color is valid and appropriate
+- [ ] Tools field (if present) lists valid tools
+
+### Content Quality
+- [ ] Clear expertise areas defined
+- [ ] Realistic examples provided
+- [ ] Proper agent title and role
+- [ ] Specific capabilities listed
+- [ ] Review focus areas included
+
+### File System
+- [ ] Correct directory (local vs global)
+- [ ] Category directory exists or is created
+- [ ] Filename follows conventions
+- [ ] File permissions correct
+
+## Example Wizard Session
+
+### Creating a TypeScript Testing Agent
+
+**User request:**
+> "Create a new agent for TypeScript testing expertise"
+
+**Wizard process:**
+
+1. **Information Gathering:**
+   - Domain: TypeScript testing
+   - Capabilities: Jest, Vitest, type-safe mocks, async testing
+   - Target users: TypeScript developers
+   - Location: Local project (default)
+
+2. **Placeholder Filling:**
+   - Name: `typescript-testing-expert`
+   - Color: `blue` (development agent)
+   - Primary use case: "TypeScript testing with type safety"
+   - Creates 2 detailed examples
+
+3. **File Creation:**
+   - Path: `./project/.claude/agents/typescript-testing-expert.md`
+   - Validates all placeholders filled
+   - Confirms proper frontmatter
+
+4. **Validation:**
+   - Checks for remaining placeholders
+   - Validates naming conventions
+   - Confirms file location
+   - Reports success
+
+## Tool Access
+
+The wizard uses:
+- **Read**: To read the SUBAGENT_TEMPLATE.md
+- **Write**: To create the new agent file
+- **Bash**: To check directories and validate structure
+- **Grep**: To find existing agents and check for conflicts
+
+## Best Practices
+
+### Agent Creation Tips
+
+**Be specific about domain:**
+```bash
+# Good
+"Create agent for React performance optimization"
+
+# Too broad
+"Create agent for React"
+```
+
+**Provide context:**
+```bash
+# Better
+"Create agent for React performance optimization focusing on hooks,
+memoization, and rendering optimization for large applications"
+```
+
+**Specify local or global:**
+```bash
+# Explicit
+"Create a global agent for ..."
+"Create a project-specific agent for ..."
+
+# Default is local
+"Create agent for ..."  # Goes to ./project/.claude/agents/
+```
+
+### Common Mistakes to Avoid
+
+**Don't create duplicate agents:**
+```bash
+# Check existing agents first
+"Do we already have a Python expert agent?"
+```
+
+**Don't use generic names:**
+```bash
+# Bad
+"Create an optimizer agent"
+
+# Good
+"Create a database query optimizer agent for PostgreSQL"
+```
+
+**Don't forget examples:**
+```bash
+# Always include realistic examples in the description
+# The wizard will prompt for these
+```
+
+## Agent Maintenance
+
+### Updating Agents
+
+```bash
+"Update the typescript-testing-expert agent to include Vitest support"
+"Add new capabilities to the python-pro agent"
+```
+
+### Agent Organization
+
+```bash
+"Organize agents by category in subdirectories"
+"Move agent to different category"
+"List all available agents"
+```
+
+## Integration with Development
+
+### Agent Invocation
+
+Once created, agents activate automatically:
+
+```bash
+# Your new agent will activate when appropriate
+"Help me write TypeScript tests for this component"
+# ^ typescript-testing-expert agent activates
+```
+
+### Manual Invocation
+
+```bash
+"Use the typescript-testing-expert agent to help with this"
+```
+
+## Advanced Features
+
+### Tool Restrictions
+
+```markdown
+---
+name: read-only-agent
+tools: Read, Grep  # Limited tool access
+---
+```
+
+### Model Preferences
+
+```markdown
+---
+name: complex-reasoning-agent
+model: opus  # Request specific model
+---
+```
+
+### Custom Categories
+
+```bash
+"Create agent in custom category 'security'"
+# Results in: ./project/.claude/agents/security/agent-name.md
+```
+
+## Wizard Output
+
+The wizard provides:
+
+1. **Suggested filename and full path**
+   ```
+   ./project/.claude/agents/typescript-testing-expert.md
+   ```
+
+2. **Complete agent file content**
+   - All placeholders filled
+   - Proper formatting
+   - Valid frontmatter
+
+3. **Validation confirmation**
+   - Checklist of completed items
+   - Any warnings or issues
+
+4. **Usage instructions**
+   - How the agent will be invoked
+   - Example requests that trigger it
+
+## Next Steps
+
+- Review [agent system overview](/agents/overview) to understand agent ecosystem
+- Check [creating agents guide](/agents/creating-agents) for manual creation
+- Explore existing [language agents](/agents/python-pro) for inspiration
+- Learn about [agent best practices](/agents/creating-agents#best-practices)
+
+## Common Scenarios
+
+### Framework-Specific Agent
+
+```bash
+"Create an agent for NestJS development with focus on microservices
+and dependency injection"
+```
+
+### Testing Agent
+
+```bash
+"Create an agent specialized in E2E testing with Playwright and
+Cypress for web applications"
+```
+
+### Language Variant Agent
+
+```bash
+"Create an agent for Python scientific computing with NumPy, SciPy,
+and Pandas expertise"
+```
+
+### Domain-Specific Agent
+
+```bash
+"Create an agent for blockchain smart contract development and
+security auditing on Ethereum"
+```

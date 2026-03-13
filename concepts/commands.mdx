@@ -1,0 +1,198 @@
+---
+title: 'Command System'
+description: 'Understanding the 70+ command ecosystem organized across 12 development phases'
+icon: 'terminal'
+---
+
+## Overview
+
+ccprompts provides **70+ production-ready slash commands** organized into 12 distinct development phases, from initial project analysis through enterprise-scale operations. Each command follows a consistent structure and validation system to ensure quality and safety.
+
+## Command Organization
+
+Commands are organized by development phase in `.claude/commands/`:
+
+<CardGroup cols={2}>
+  <Card title="Phase 00: Initial Workflow" icon="rocket">
+    2 commands for project analysis and intelligent chaining
+  </Card>
+  <Card title="Phase 01: Project Setup" icon="wrench">
+    3 commands for documentation, learning, and MCP setup
+  </Card>
+  <Card title="Phase 02: Development" icon="code">
+    5 commands for backup, debugging, migration, optimization, and refactoring
+  </Card>
+  <Card title="Phase 03: Security" icon="shield">
+    4 commands for security auditing and compliance
+  </Card>
+  <Card title="Phase 04: Testing" icon="flask">
+    2 commands for testing and troubleshooting
+  </Card>
+  <Card title="Phase 05: Deployment" icon="rocket">
+    4 commands for CI/CD and deployment
+  </Card>
+  <Card title="Phase 06: Collaboration" icon="users">
+    4 commands for code review and team workflows
+  </Card>
+  <Card title="Phase 07: Utilities" icon="toolbox">
+    7 commands for development utilities and best practices
+  </Card>
+  <Card title="Phase 08: Extras" icon="star">
+    4 commands for health checks and modernization
+  </Card>
+  <Card title="Phase 09: Agentic Capabilities" icon="robot">
+    12 commands for MCP and agent orchestration
+  </Card>
+  <Card title="Phase 10: AI-Native Development" icon="brain">
+    10 commands for AI-powered development tools
+  </Card>
+  <Card title="Phase 11: Enterprise Scale" icon="building">
+    8 commands for governance and multi-repo management
+  </Card>
+</CardGroup>
+
+## Command Structure
+
+Every command follows a consistent markdown format:
+
+### 1. Title and Description
+```markdown
+# Command Name
+
+One-line summary of functionality
+```
+
+### 2. Usage Section
+```markdown
+## Usage
+
+```bash
+/command-name [options]
+```
+```
+
+### 3. Description Section
+Detailed explanation with capabilities, including:
+- What the command does
+- Auto-detection features
+- Output format
+- Integration points
+
+### 4. Example Scenarios
+Real-world use cases with concrete examples:
+
+```markdown
+**For a Legacy Monolith:**
+- Priority 1: `/audit-security full-codebase paranoid`
+- Priority 2: `/test unit comprehensive`
+```
+
+### 5. Safety Considerations
+- Warnings about destructive operations
+- Prerequisites and dependencies
+- Validation steps
+- Rollback procedures
+
+### 6. Related Commands
+Cross-references to complementary commands in the ecosystem.
+
+## Example: `/analyze-project`
+
+<CodeGroup>
+```bash Usage
+/analyze-project
+```
+
+```markdown Output
+Project Profile:
+- Type: Web application
+- Stack: Node.js, React, PostgreSQL
+- Architecture: Microservices
+
+Recommended Actions:
+1. /setup-ci github professional
+2. /audit-security full-codebase
+3. /test unit comprehensive
+```
+</CodeGroup>
+
+### Capabilities
+
+- **Auto-detects** project type, technology stack, and architecture patterns
+- **Identifies** current development maturity level and gaps
+- **Suggests** relevant prompts based on project characteristics
+- **Recommends** improvement priorities and workflows
+- **Provides** timeline estimates for suggested improvements
+- **Creates** a personalized development roadmap
+
+## Command Discovery
+
+Commands are validated to ensure fast discovery:
+
+<Info>
+  Command discovery runs in **under 100ms**, with total validation completing in **under 2 seconds**.
+</Info>
+
+The validation system checks:
+- **Structural integrity** - Markdown format, frontmatter, section completeness
+- **Security compliance** - Secret detection, dangerous pattern identification
+- **Quality metrics** - Educational value, example completeness, clarity
+- **Performance** - Discovery and execution time
+
+## Adding New Commands
+
+<Steps>
+  <Step title="Create Command File">
+    Create a markdown file in the appropriate phase directory:
+    ```bash
+    .claude/commands/02-development/my-command.md
+    ```
+  </Step>
+  
+  <Step title="Follow Structure Template">
+    Include all required sections: title, usage, description, examples, safety, and related commands.
+  </Step>
+  
+  <Step title="Run Validation">
+    ```bash
+    bun run validate
+    ```
+    Ensure all checks pass and command count is maintained.
+  </Step>
+  
+  <Step title="Format and Commit">
+    ```bash
+    bun run lint:fix
+    git commit -m "feat(commands): add my-command for phase 02"
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  The validation system expects **exactly 70 commands**. When adding or removing commands, update the count in `.claude-plugin/plugin.json`.
+</Warning>
+
+## Command Validation Scores
+
+Each command receives a numeric `_score` field (0-100) reflecting validation pass rate across four dimensions:
+
+1. **Structural** - 95%+ target for format compliance
+2. **Security** - Pattern detection and safety validation
+3. **Quality** - Educational value and clarity scoring
+4. **Performance** - Discovery and execution metrics
+
+Commands with lower scores may pass validation but flag areas for improvement.
+
+## Related Concepts
+
+<CardGroup cols={2}>
+  <Card title="Agent System" icon="robot" href="/concepts/agents">
+    Learn about specialized agents that work alongside commands
+  </Card>
+  <Card title="Safety System" icon="shield" href="/concepts/safety-system">
+    Understand container isolation for dangerous commands
+  </Card>
+  <Card title="Validation" icon="check-circle" href="/concepts/validation">
+    Deep dive into multi-dimensional validation
+  </Card>
+</CardGroup>

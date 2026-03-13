@@ -1,0 +1,505 @@
+---
+title: "/monorepo"
+description: "Manage monorepo structures, builds, and dependencies"
+icon: "folder-tree"
+---
+
+## Overview
+
+The `/monorepo` command provides comprehensive management capabilities for monorepo architectures, including migration, build optimization, dependency management, and team coordination.
+
+<Note>
+Designed for enterprise-scale monorepos with multiple teams, services, and complex dependency graphs.
+</Note>
+
+## Command Structure
+
+```bash
+/monorepo [action] [scope] [strategy] [parameters]
+```
+
+### Parameters
+
+<ParamField path="action" type="string" required>
+  Monorepo management action
+  - `setup` - Initialize new monorepo
+  - `migrate` - Migrate from polyrepo to monorepo
+  - `optimize` - Optimize build and performance
+  - `coordinate` - Coordinate multi-team development
+  - `analyze` - Analyze monorepo health
+  - `manage` - General monorepo management
+</ParamField>
+
+<ParamField path="scope" type="string" required>
+  Management scope
+  - `organization` - Organization-wide monorepo
+  - `team` - Team-level monorepo
+  - `project` - Project monorepo
+  - `services` - Services monorepo
+  - `libraries` - Libraries monorepo
+</ParamField>
+
+<ParamField path="strategy" type="string" default="optimized">
+  Management strategy
+  - `simple` - Simple monorepo structure
+  - `optimized` - Performance-optimized
+  - `scaled` - Enterprise-scale approach
+  - `federated` - Federated monorepo model
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```bash Initialize Monorepo
+/monorepo setup organization optimized --tools=turborepo,nx
+```
+
+```bash Polyrepo Migration
+/monorepo migrate organization scaled --preserve-history --parallel
+```
+
+```bash Build Optimization
+/monorepo optimize services optimized --caching --incremental
+```
+
+```bash Team Coordination
+/monorepo coordinate organization federated --code-ownership
+```
+
+</CodeGroup>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Build Optimization" icon="rocket">
+    Incremental builds, caching, and parallel execution for fast builds
+  </Card>
+  <Card title="Dependency Management" icon="link">
+    Centralized dependency management with workspace support
+  </Card>
+  <Card title="Code Ownership" icon="user-shield">
+    Clear team boundaries and code ownership with CODEOWNERS
+  </Card>
+  <Card title="Tooling Integration" icon="wrench">
+    Integration with Turborepo, Nx, Bazel, and other monorepo tools
+  </Card>
+</CardGroup>
+
+## Monorepo Architecture
+
+```text
+Monorepo Structure:
+.
+├── apps/
+│   ├── web-app/
+│   ├── mobile-app/
+│   └── admin-portal/
+├── packages/
+│   ├── ui-components/
+│   ├── shared-utils/
+│   └── api-client/
+├── services/
+│   ├── auth-service/
+│   ├── user-service/
+│   └── payment-service/
+├── tools/
+│   ├── build-scripts/
+│   └── deployment/
+├── docs/
+├── package.json
+├── turbo.json
+└── CODEOWNERS
+```
+
+## Migration from Polyrepo
+
+<Steps>
+  <Step title="Assessment and Planning">
+    Analyze current polyrepo structure
+    
+    <Accordion title="Pre-Migration Analysis">
+      - Inventory all repositories and dependencies
+      - Assess repository sizes and complexity
+      - Identify shared code and libraries
+      - Map team ownership and boundaries
+      - Plan migration phases and timeline
+    </Accordion>
+  </Step>
+  
+  <Step title="Monorepo Structure Design">
+    Design optimal monorepo organization
+    
+    ```bash
+    # Structure considerations
+    - Organize by domain, team, or function
+    - Define workspace boundaries
+    - Plan dependency relationships
+    - Design build and deployment strategies
+    ```
+  </Step>
+  
+  <Step title="History Preservation">
+    Migrate repositories while preserving history
+    
+    <Warning>
+    Preserving git history is critical for audit trails and code attribution.
+    </Warning>
+    
+    ```bash
+    # Git history migration
+    git subtree add --prefix=services/auth-service \
+      git@github.com:org/auth-service.git main
+    ```
+  </Step>
+  
+  <Step title="Tooling Setup">
+    Configure monorepo build tools
+    
+    <Tabs>
+      <Tab title="Turborepo">
+        ```json
+        // turbo.json
+        {
+          "pipeline": {
+            "build": {
+              "dependsOn": ["^build"],
+              "outputs": ["dist/**"]
+            },
+            "test": {
+              "dependsOn": ["build"],
+              "outputs": []
+            }
+          }
+        }
+        ```
+      </Tab>
+      
+      <Tab title="Nx">
+        ```json
+        // nx.json
+        {
+          "tasksRunnerOptions": {
+            "default": {
+              "runner": "nx/tasks-runners/default",
+              "options": {
+                "cacheableOperations": ["build", "test"],
+                "parallel": 3
+              }
+            }
+          }
+        }
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  
+  <Step title="Team Transition">
+    Coordinate team transitions and training
+    
+    - Provide monorepo training and documentation
+    - Update development workflows
+    - Migrate CI/CD pipelines
+    - Update deployment processes
+  </Step>
+</Steps>
+
+## Build Optimization Strategies
+
+<Tabs>
+  <Tab title="Incremental Builds">
+    ### Incremental Build System
+    
+    <CardGroup cols={2}>
+      <Card title="Dependency Tracking" icon="link">
+        Build only changed packages and their dependents
+      </Card>
+      <Card title="Build Caching" icon="database">
+        Cache build artifacts locally and remotely
+      </Card>
+    </CardGroup>
+    
+    ```typescript
+    Build Performance:
+    - Full build: 45 minutes
+    - Incremental build: 3-8 minutes (85% faster)
+    - Cached build: 30 seconds (99% faster)
+    ```
+    
+    <Info>
+    Incremental builds dramatically reduce development cycle time.
+    </Info>
+  </Tab>
+  
+  <Tab title="Parallel Execution">
+    ### Parallel Build Execution
+    
+    - Execute independent tasks in parallel
+    - Maximize CPU utilization
+    - Respect task dependencies
+    - Balance workload distribution
+    
+    ```mermaid
+    gantt
+        title Parallel Build Timeline
+        section Package A
+        Build A :a1, 0, 30s
+        section Package B
+        Build B :b1, 0, 30s
+        section Package C
+        Build C :c1, after a1, 20s
+        section Package D
+        Build D :d1, after b1, 20s
+    ```
+  </Tab>
+  
+  <Tab title="Remote Caching">
+    ### Remote Build Cache
+    
+    - Share build cache across team
+    - Cache CI/CD build artifacts
+    - Reduce redundant builds
+    - Speed up CI pipelines
+    
+    <Check>Remote caching eliminates duplicate work across the team</Check>
+  </Tab>
+  
+  <Tab title="Affected Detection">
+    ### Smart Affected Detection
+    
+    - Detect which packages are affected by changes
+    - Run tests only for affected code
+    - Optimize CI/CD pipeline execution
+    - Reduce build and test time
+    
+    ```bash
+    # Run tests for affected packages
+    nx affected:test --base=main --head=HEAD
+    ```
+  </Tab>
+</Tabs>
+
+## Dependency Management
+
+<AccordionGroup>
+  <Accordion title="Workspace Dependencies">
+    ### Workspace Dependency Management
+    
+    ```json
+    // package.json
+    {
+      "workspaces": [
+        "apps/*",
+        "packages/*",
+        "services/*"
+      ],
+      "dependencies": {
+        "@myorg/shared-utils": "workspace:*",
+        "@myorg/ui-components": "workspace:*"
+      }
+    }
+    ```
+    
+    - Centralized version management
+    - Workspace protocol for local packages
+    - Automatic dependency hoisting
+    - Consistent dependency versions
+  </Accordion>
+  
+  <Accordion title="Version Management">
+    ### Unified Version Management
+    
+    - Single source of truth for dependencies
+    - Prevent version conflicts
+    - Coordinate dependency updates
+    - Automated dependency upgrades
+    
+    <Warning>
+    Version mismatches can cause build failures and runtime issues.
+    </Warning>
+  </Accordion>
+  
+  <Accordion title="Shared Libraries">
+    ### Shared Package Management
+    
+    - Centralized shared code
+    - Clear package boundaries
+    - Internal package publishing
+    - Dependency graph management
+  </Accordion>
+</AccordionGroup>
+
+## Code Ownership and Team Boundaries
+
+### CODEOWNERS Configuration
+
+```text
+# CODEOWNERS file
+/apps/web-app/                  @frontend-team
+/apps/mobile-app/               @mobile-team
+/services/auth-service/         @backend-team @security-team
+/services/payment-service/      @backend-team @payments-team
+/packages/ui-components/        @frontend-team @design-system
+/packages/shared-utils/         @platform-team
+/docs/                          @documentation-team
+```
+
+<CardGroup cols={2}>
+  <Card title="Clear Ownership" icon="user-check">
+    Define clear ownership for code review and maintenance
+  </Card>
+  <Card title="Automated Reviews" icon="robot">
+    Automatically request reviews from code owners
+  </Card>
+  <Card title="Team Boundaries" icon="border-all">
+    Respect team boundaries and reduce coordination overhead
+  </Card>
+  <Card title="Audit Trail" icon="clipboard-list">
+    Track who is responsible for each part of the codebase
+  </Card>
+</CardGroup>
+
+## CI/CD Pipeline Optimization
+
+```yaml
+# Optimized CI pipeline
+name: Monorepo CI
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  affected:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build affected
+        run: npx turbo run build --filter=[HEAD^1]
+      
+      - name: Test affected
+        run: npx turbo run test --filter=[HEAD^1]
+      
+      - name: Lint affected
+        run: npx turbo run lint --filter=[HEAD^1]
+```
+
+<Accordion title="Pipeline Optimizations">
+  - Build only affected packages
+  - Parallel test execution
+  - Remote caching for faster builds
+  - Smart dependency ordering
+  - Fail-fast strategies
+</Accordion>
+
+## Monorepo Best Practices
+
+<Check>**Clear Structure** - Organize code by domain or team boundaries</Check>
+<Check>**Consistent Tooling** - Use consistent build and test tools across workspace</Check>
+<Check>**Code Ownership** - Define clear ownership with CODEOWNERS</Check>
+<Check>**Incremental Builds** - Implement incremental and cached builds</Check>
+<Check>**Dependency Management** - Maintain centralized dependency management</Check>
+<Check>**Documentation** - Document monorepo structure and conventions</Check>
+
+## Monorepo vs Polyrepo Trade-offs
+
+<Tabs>
+  <Tab title="Monorepo Advantages">
+    ### Monorepo Benefits
+    
+    - Simplified dependency management
+    - Atomic cross-project changes
+    - Better code sharing and reuse
+    - Unified versioning and releases
+    - Easier refactoring across boundaries
+    - Single CI/CD pipeline configuration
+  </Tab>
+  
+  <Tab title="Monorepo Challenges">
+    ### Monorepo Challenges
+    
+    - Larger repository size
+    - Requires build optimization tooling
+    - Increased CI/CD complexity
+    - Git performance considerations
+    - Team coordination overhead
+    - Access control complexity
+  </Tab>
+  
+  <Tab title="When to Use Monorepo">
+    ### Monorepo is Ideal For:
+    
+    - Tightly coupled services
+    - Shared libraries and components
+    - Organizations prioritizing collaboration
+    - Teams needing atomic changes
+    - Projects requiring consistent tooling
+  </Tab>
+</Tabs>
+
+## Performance Metrics
+
+<ResponseField name="Build Time" type="duration">
+  Average full build time and incremental build time
+</ResponseField>
+
+<ResponseField name="Cache Hit Rate" type="percentage">
+  Percentage of builds using cached artifacts
+</ResponseField>
+
+<ResponseField name="Test Execution Time" type="duration">
+  Time to run all tests vs affected tests
+</ResponseField>
+
+<ResponseField name="Repository Size" type="size">
+  Total repository size and growth rate
+</ResponseField>
+
+<ResponseField name="Developer Productivity" type="metric">
+  Time from commit to deployment
+</ResponseField>
+
+## Monitoring and Health
+
+<CardGroup cols={3}>
+  <Card title="Build Performance" icon="gauge">
+    Track build times and optimization opportunities
+  </Card>
+  <Card title="Dependency Health" icon="heart-pulse">
+    Monitor dependency graphs and detect issues
+  </Card>
+  <Card title="Code Quality" icon="star">
+    Track code quality metrics across packages
+  </Card>
+  <Card title="Repository Growth" icon="chart-line">
+    Monitor repository size and performance
+  </Card>
+  <Card title="Team Productivity" icon="users">
+    Measure team velocity and collaboration
+  </Card>
+  <Card title="CI/CD Performance" icon="rocket">
+    Track pipeline execution times and success rates
+  </Card>
+</CardGroup>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/multi-repo-sync" icon="arrows-rotate" href="/commands/11-enterprise-scale/multi-repo-sync">
+    Multi-repository synchronization
+  </Card>
+  <Card title="/dependency-map" icon="diagram-project" href="/commands/11-enterprise-scale/dependency-map">
+    Dependency mapping and analysis
+  </Card>
+  <Card title="/impact-analysis" icon="wave-pulse" href="/commands/11-enterprise-scale/impact-analysis">
+    Change impact analysis
+  </Card>
+</CardGroup>

@@ -1,0 +1,244 @@
+---
+title: "quick-fix"
+description: "Targeted fixes for common development issues with minimal effort and maximum impact"
+---
+
+Delivers rapid, targeted solutions for common development problems with auto-detection, immediate improvements, and validation steps.
+
+## Usage
+
+```bash
+/quick-fix [issue-type]
+```
+
+## Parameters
+
+- **issue-type**: security, performance, quality, dependencies, tests, docs, build
+
+## Examples
+
+```bash
+/quick-fix security
+/quick-fix performance
+/quick-fix dependencies
+/quick-fix build
+```
+
+## Issue Types
+
+### Security Quick Fixes
+
+**Immediate Actions**
+- Update packages with known vulnerabilities
+- Remove hardcoded secrets and externalize
+- Implement essential security headers
+- Add basic input sanitization
+- Enforce HTTPS redirection
+- Secure session configuration
+
+**Common Vulnerabilities**
+- SQL injection (parameterized queries)
+- XSS attacks (input sanitization)
+- CSRF protection (token implementation)
+- Authentication issues (session security)
+- Authorization gaps (access control)
+
+### Performance Quick Fixes
+
+**Database Optimization**
+- Add missing indexes for slow queries
+- Fix N+1 query problems
+- Optimize JOIN operations
+- Implement query result caching
+
+**Frontend Optimization**
+- Remove unused dependencies
+- Compress and optimize images
+- Implement lazy loading
+- Add appropriate cache headers
+- Bundle size reduction
+
+**Backend Optimization**
+- Fix memory leaks
+- Optimize API response times
+- Implement connection pooling
+- Add response compression
+
+### Code Quality Quick Fixes
+
+**Automated Improvements**
+- Auto-fix linting errors and warnings
+- Apply consistent code formatting
+- Remove dead code (unused variables, functions, imports)
+- Extract duplicated code to utilities
+- Standardize naming conventions
+- Add proper error handling and logging
+
+**Code Smells**
+- Long functions (extract methods)
+- Complex conditionals (simplify logic)
+- Magic numbers (extract constants)
+- Poor naming (rename for clarity)
+
+### Dependency Quick Fixes
+
+**Package Management**
+- Update to latest stable versions
+- Apply critical security patches
+- Remove unused dependencies
+- Resolve license conflicts
+- Run vulnerability scanning
+- Clean up package manifests
+
+**Dependency Health**
+- Check for deprecated packages
+- Identify packages with no maintainers
+- Review dependency tree depth
+- Audit transitive dependencies
+
+### Testing Quick Fixes
+
+**Test Coverage**
+- Add basic tests for untested critical functions
+- Fix failing tests blocking CI/CD
+- Increase coverage for critical paths
+- Improve test assertions
+- Clean up test data
+
+**Test Performance**
+- Speed up slow-running tests
+- Parallelize test execution
+- Optimize test setup/teardown
+- Remove redundant tests
+
+### Documentation Quick Fixes
+
+**Essential Documentation**
+- Create basic README with project overview
+- Add API endpoint documentation
+- Document complex code sections
+- Write environment setup guide
+- Create deployment instructions
+- Document common issues and solutions
+
+**Documentation Quality**
+- Update outdated information
+- Fix broken links
+- Add missing examples
+- Improve clarity and structure
+
+### Build Quick Fixes
+
+**Build Issues**
+- Fix common configuration problems
+- Resolve CI/CD pipeline failures
+- Fix environment variable issues
+- Resolve deployment problems
+- Fix containerization issues
+- Repair package script issues
+
+**Build Optimization**
+- Reduce build times
+- Implement build caching
+- Optimize CI/CD workflows
+- Parallel build execution
+
+## Fix Validation Process
+
+### Validation Steps
+
+1. **Pre-Fix Assessment**
+   - Measure current state
+   - Document baseline metrics
+   - Identify success criteria
+
+2. **Implementation**
+   - Apply targeted fix
+   - Document changes made
+   - Follow best practices
+
+3. **Validation**
+   - Verify fix works correctly
+   - Run relevant tests
+   - Check for side effects
+
+4. **Impact Measurement**
+   - Confirm improvement achieved
+   - Measure performance delta
+   - Validate business metrics
+
+5. **Documentation**
+   - Record what changed and why
+   - Update relevant documentation
+   - Share learnings with team
+
+6. **Follow-up**
+   - Suggest related improvements
+   - Identify prevention strategies
+   - Schedule deeper fixes if needed
+
+## Estimated Time
+
+- **Individual Fixes**: 15-60 minutes each
+- **Category Sweep**: 2-4 hours per issue type
+- **Full Quick-Fix Audit**: 1-2 days
+
+## Success Metrics
+
+- Issues resolved per time invested
+- Developer productivity improvements
+- Build time reductions
+- Security vulnerability count reduction
+- Performance metric improvements
+- Code quality score increases
+
+## Example Workflow
+
+```bash
+# Run security quick fixes
+/quick-fix security
+
+# Example output:
+# Analyzing security issues...
+# 
+# Found 3 critical security issues:
+# 1. Hardcoded API key in config.js (line 23)
+# 2. SQL injection vulnerability in users.js (line 156)
+# 3. Missing HTTPS enforcement in server.js
+# 
+# Fixing...
+# ✓ Moved API key to environment variable
+# ✓ Replaced string concatenation with parameterized query
+# ✓ Added HTTPS redirect middleware
+# 
+# Security improvements complete!
+# Vulnerabilities reduced: 15 → 3
+# Estimated time saved: 4 hours of security review
+```
+
+## Integration with Workflows
+
+### Daily Quick Fixes
+
+- Run quick-fix during daily standup
+- Address blockers immediately
+- Continuous small improvements
+
+### Sprint Quick Fixes
+
+- Pre-sprint cleanup
+- Mid-sprint optimization
+- Post-sprint housekeeping
+
+### Release Quick Fixes
+
+- Pre-release security check
+- Performance optimization pass
+- Documentation updates
+
+## Related Commands
+
+- `/audit-security` - Comprehensive security analysis
+- `/optimize` - Deep performance optimization
+- `/test` - Full testing strategy
+- `/tech-debt` - Strategic debt management

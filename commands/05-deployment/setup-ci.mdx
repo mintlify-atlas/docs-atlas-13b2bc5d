@@ -1,0 +1,282 @@
+---
+title: setup-ci
+description: Set up comprehensive CI/CD pipelines with security, testing, and deployment automation
+---
+
+## Usage
+
+```bash
+/setup-ci [platform] [project-type]
+```
+
+Set up comprehensive CI/CD pipelines with security, testing, and deployment automation across multiple platforms.
+
+## Parameters
+
+- **platform**: `github-actions`, `gitlab-ci`, `azure-devops`, `jenkins`, `circleci`, `bitbucket`
+- **project-type**: `nodejs`, `python`, `dotnet`, `java`, `go`, `rust`, `microservices`, `full-stack`
+
+## Examples
+
+```bash
+# GitHub Actions for Node.js
+/setup-ci "github-actions" "nodejs"
+
+# GitLab CI for Python project
+/setup-ci "gitlab-ci" "python"
+
+# Azure DevOps for .NET
+/setup-ci "azure-devops" "dotnet"
+
+# Jenkins pipeline for microservices
+/setup-ci "jenkins" "microservices"
+
+# Multi-environment deployment
+/setup-ci "github-actions" "full-stack" "multi-env"
+```
+
+## Pipeline Architecture
+
+### Multi-Stage Pipeline
+
+1. **Build Stage**: Dependency installation and code compilation
+2. **Test Stage**: Unit, integration, and end-to-end tests
+3. **Security Stage**: Vulnerability scanning and compliance checks
+4. **Deploy Stage**: Environment-specific deployment automation
+
+### Quality Gates
+
+- **Code Coverage**: Minimum coverage thresholds (e.g., 80%)
+- **Security Scan**: No high-severity vulnerabilities
+- **Test Results**: All tests must pass
+- **Performance**: No performance regressions
+- **Compliance**: Regulatory requirement validation
+
+## Platform-Specific Implementation
+
+### GitHub Actions
+
+```yaml
+name: CI/CD Pipeline
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+```
+
+### GitLab CI
+
+```yaml
+stages:
+  - build
+  - test
+  - security
+  - deploy
+
+variables:
+  NODE_VERSION: "20"
+
+cache:
+  paths:
+    - node_modules/
+
+build:
+  stage: build
+  image: node:$NODE_VERSION
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+```
+
+### Jenkins Pipeline
+
+```groovy
+pipeline {
+    agent any
+    
+    stages {
+        stage('Build') {
+            steps {
+                sh 'npm ci'
+                sh 'npm run build'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'npm test'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'npm run deploy'
+            }
+        }
+    }
+}
+```
+
+## Build & Test Automation
+
+### Build Pipeline
+
+- **Dependency management**: Cache and install dependencies
+- **Code compilation**: Build artifacts with optimization
+- **Asset optimization**: Bundle and optimize static assets
+- **Build verification**: Validate successful compilation
+
+### Testing Pipeline
+
+- **Unit tests**: Fast feedback on code changes
+- **Integration tests**: Component interaction validation
+- **End-to-end tests**: Full application workflow testing
+- **Performance tests**: Regression and load testing
+
+## Security Integration
+
+### Static Analysis
+
+- **Code scanning**: Security vulnerability detection (CodeQL, SonarQube)
+- **Dependency scanning**: Third-party vulnerability detection (Snyk, Dependabot)
+- **Secret scanning**: Prevent credential exposure (GitGuardian, TruffleHog)
+- **License compliance**: Open source license validation
+
+### Dynamic Analysis
+
+- **Runtime security**: Application security testing (DAST)
+- **Penetration testing**: Automated security validation
+- **Compliance scanning**: Regulatory requirement validation
+- **Container scanning**: Docker image security analysis
+
+## Multi-Stage Pipeline Features
+
+### Matrix Build Strategies
+
+- **Multiple language versions**: Test across Node.js 18, 20, 22
+- **Multiple operating systems**: Ubuntu, Windows, macOS
+- **Multiple databases**: PostgreSQL, MySQL, MongoDB
+- **Multiple browsers**: Chrome, Firefox, Safari (for e2e tests)
+
+### Quality Gate Integration
+
+- Security scanning must pass before merge
+- Linting and formatting enforced
+- Test coverage thresholds required
+- Manual approval for production deployments
+
+## Deployment Automation
+
+### Environment Management
+
+- **Development**: Continuous deployment from develop branch
+- **Staging**: Deployment on merge to main
+- **Production**: Manual approval or scheduled deployment
+- **Feature branches**: Ephemeral preview environments
+
+### Progressive Delivery
+
+- **Manual Approval**: Production deployments require approval
+- **Automatic Rollback**: Revert on health check failures
+- **Canary Releases**: Gradual rollout to subset of users
+- **Blue-Green Deployment**: Zero-downtime deployments
+
+## Changelog and Release Automation
+
+### Automatic Changelog Generation
+
+- Parse conventional commit messages
+- Generate release notes automatically
+- Categorize changes (features, fixes, breaking changes)
+- Include contributor information
+
+### Release Management
+
+- **Semantic versioning**: Automatic version bumping
+- **Git tags**: Create release tags automatically
+- **GitHub Releases**: Publish releases with notes
+- **Package publishing**: NPM, PyPI, Docker Hub
+
+## Monitoring & Observability
+
+### Pipeline Monitoring
+
+- **Build metrics**: Success rates, duration, failure analysis
+- **Test metrics**: Coverage, flakiness, performance trends
+- **Security metrics**: Vulnerability trends, compliance status
+- **Deployment metrics**: Frequency, lead time, failure rates
+
+### Application Monitoring
+
+- **Performance monitoring**: Response times, throughput
+- **Error tracking**: Exception monitoring and alerting
+- **Infrastructure monitoring**: Resource usage and health
+- **User experience monitoring**: Real user metrics
+
+## Performance Optimization
+
+### Caching Strategies
+
+- **Dependency caching**: npm, pip, maven, cargo caches
+- **Build caching**: Compiled artifacts and intermediate files
+- **Docker layer caching**: Optimize container builds
+- **Test result caching**: Skip tests for unchanged code
+
+### Parallel Execution
+
+- **Concurrent jobs**: Run independent stages in parallel
+- **Matrix builds**: Test multiple configurations simultaneously
+- **Test parallelization**: Split test suites across runners
+- **Resource optimization**: Right-size compute resources
+
+## Developer Experience
+
+### Fast Feedback
+
+- **Quick failure detection**: Fail fast on critical errors
+- **Incremental testing**: Run only affected tests
+- **Parallel execution**: Reduce overall pipeline time
+- **Real-time notifications**: Slack, email, mobile alerts
+
+### Clear Reporting
+
+- **Test reports**: Detailed failure information
+- **Coverage reports**: Visual coverage breakdown
+- **Security reports**: Vulnerability details and remediation
+- **Performance reports**: Benchmark comparisons
+
+## Implementation Checklist
+
+- [ ] **Repository setup**: Initialize CI/CD configuration
+- [ ] **Build pipeline**: Automated build and artifact generation
+- [ ] **Test automation**: Comprehensive test execution
+- [ ] **Security integration**: Automated security scanning
+- [ ] **Deployment automation**: Environment-specific deployments
+- [ ] **Monitoring setup**: Pipeline and application observability
+- [ ] **Documentation**: Team training and runbook creation
+
+## Related Commands
+
+- [/deploy](/commands/05-deployment/deploy) - Deployment strategies and automation
+- [/git](/commands/05-deployment/git) - Git workflow integration
+- [/pre-commit](/commands/05-deployment/pre-commit) - Pre-commit quality gates
+- [/test](/commands/04-testing/test) - Test automation setup

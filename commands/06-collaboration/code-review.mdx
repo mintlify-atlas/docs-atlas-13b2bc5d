@@ -1,0 +1,147 @@
+---
+title: "code-review"
+description: "Comprehensive automated code review with intelligent analysis and feedback"
+---
+
+Provides comprehensive automated code review capabilities with intelligent analysis and feedback across multiple dimensions.
+
+## Usage
+
+```bash
+/code-review [scope] [focus] [depth]
+```
+
+## Parameters
+
+- **scope**: pr, branch, commit, file, directory
+- **focus**: security, performance, maintainability, style, architecture, all
+- **depth**: quick, thorough, comprehensive, expert
+
+## Examples
+
+```bash
+/code-review pr security thorough
+/code-review branch all comprehensive
+/code-review commit performance quick
+/code-review file maintainability expert
+```
+
+## Key Features
+
+### Multi-Dimensional Analysis
+
+- **Code Quality Assessment**: Complexity analysis, maintainability evaluation, DRY principle validation
+- **Security Analysis**: OWASP Top 10 detection, input validation checks, vulnerability scanning
+- **Performance Optimization**: Algorithmic efficiency analysis, resource usage optimization, database query review
+- **Architecture Review**: Design pattern validation, separation of concerns, API design evaluation
+
+### Review Depth Levels
+
+#### Quick Review (5-15 minutes)
+Rapid assessment focusing on critical issues with overall quality scores and top findings.
+
+#### Thorough Review (30-60 minutes)
+Detailed analysis across all categories with specific issue identification and prioritized recommendations.
+
+#### Comprehensive Review (2-4 hours)
+Deep dive into architecture, security, performance with quantified metrics and remediation plans.
+
+#### Expert Review (1-2 days)
+Complete system analysis including threat modeling, capacity planning, and compliance assessment.
+
+## Analysis Categories
+
+### Code Quality Metrics
+
+- Cyclomatic complexity analysis
+- Maintainability index calculation
+- Technical debt quantification
+- Test coverage evaluation
+- Code duplication detection
+
+### Security Assessment
+
+- Vulnerability detection (SQL injection, XSS, etc.)
+- Input validation and sanitization
+- Authentication and authorization checks
+- Cryptography usage validation
+- Secrets management review
+- Dependency vulnerability scanning
+
+### Performance Analysis
+
+- Algorithm complexity (Big O analysis)
+- Memory leak detection
+- Database query optimization (N+1 problem detection)
+- Caching strategy evaluation
+- Bundle size and load time analysis
+- Scalability considerations
+
+### Architectural Evaluation
+
+- Design pattern appropriateness
+- Separation of concerns validation
+- API design consistency
+- Database schema review
+- Service coupling analysis
+- Technology choice validation
+
+## Automated Features
+
+### Static Code Analysis
+- Quality metrics calculation
+- Pattern recognition and anti-pattern detection
+- Best practice compliance checking
+- Framework-specific validation
+
+### Intelligent Suggestions
+- Refactoring opportunities identification
+- Code quality improvements
+- AI-powered optimization recommendations
+- Learning opportunity highlighting
+
+### Integration Capabilities
+
+- **Version Control**: GitHub/GitLab PR integration with automated reviews
+- **IDE Integration**: Real-time analysis and inline suggestions
+- **CI/CD Integration**: Automated quality gates and report generation
+
+## Collaborative Features
+
+### Team Review Workflows
+
+1. Automated pre-review (static analysis and basic checks)
+2. Expert system review (architecture and best practices)
+3. Human review assignment (intelligent reviewer routing)
+4. Collaborative discussion and resolution
+
+### Knowledge Transfer
+
+- Learning opportunities identification
+- Best practice sharing and documentation
+- Skill development suggestions
+- Mentoring support and guidance
+
+## Reporting
+
+### Quality Metrics Dashboard
+
+- Total reviews conducted with average review time
+- Issues found and fix rates
+- Quality trends and improvements
+- Team performance metrics
+
+### ROI Analysis
+
+- Time saved through automation
+- Quality improvement metrics
+- Knowledge transfer impact
+- Technical debt reduction
+
+## Related Commands
+
+- `/pre-commit` - Pre-commit quality checks
+- `/test` - Testing and coverage analysis
+- `/audit-security` - Deep security analysis
+- `/optimize` - Performance optimization
+- `/document` - Documentation generation

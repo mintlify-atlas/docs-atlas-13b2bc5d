@@ -1,0 +1,573 @@
+---
+title: Testing Guide
+description: Testing workflows, frameworks, and best practices for ccprompts
+---
+
+## Overview
+
+ccprompts uses a comprehensive testing strategy combining Jest unit tests, command validation, markdown linting, and security scanning to ensure quality and reliability across 70+ commands.
+
+## Test Infrastructure
+
+### Testing Stack
+
+- **Jest 29.7.0** - Unit testing framework
+- **Node.js 18-22** - Runtime (incompatible with Node 23+)
+- **Bun 1.1.34** - Test runner and package manager
+- **Markdownlint** - Documentation linting
+- **Custom Validators** - Multi-dimensional validation
+
+### Test Organization
+
+```
+tests/
+├── command-structure.test.js       # Command format validation
+├── file-utils.test.js              # File utility tests
+├── integration.test.js             # End-to-end tests
+├── main-validator.test.js          # Main validation logic
+├── modular-validators.test.js      # Modular validator tests
+├── performance-compatibility.test.js # Performance tests
+├── quality-scorer.test.js          # Quality scoring tests
+├── safety-validation.test.js       # Safety pattern tests
+├── security-validator.test.js      # Security validation
+├── structure-validator.test.js     # Structure validation
+├── validation.test.js              # Core validation tests
+├── jest-env-setup.js              # Environment setup
+├── jest-teardown.js               # Cleanup
+└── setup.js                       # Test configuration
+```
+
+## Running Tests
+
+### Full Test Suite
+
+Run all tests including Jest and validation:
+
+```bash
+bun run test
+```
+
+This executes:
+1. Jest unit tests
+2. Command validation (expects 70 commands)
+3. Output summary with pass/fail status
+
+### Jest Tests Only
+
+Run Jest tests without validation:
+
+```bash
+bun run test:jest
+```
+
+### Validation Only
+
+Run command validation without Jest:
+
+```bash
+bun run test:validate
+# or
+bun run validate
+```
+
+### Specific Test Files
+
+Run individual test files:
+
+```bash
+# Single test file
+bun run test:jest -- tests/validators/file-utils.test.js
+
+# Test files matching pattern
+bun run test:jest -- --testPathPattern="validators"
+
+# Tests matching name pattern
+bun run test:jest -- --testNamePattern="validation"
+```
+
+### Watch Mode
+
+Run tests in watch mode during development:
+
+```bash
+bun run test:jest -- --watch
+```
+
+## Validation System
+
+### Multi-Dimensional Validation
+
+The validation engine checks four dimensions:
+
+#### 1. Structural Validation
+
+Validates markdown structure and required sections:
+
+```bash
+bun run validate
+```
+
+**Checks:**
+- H1 title present
+- Required sections (Usage, Description, Safety, Related)
+- Proper heading levels
+- Code block formatting
+- Frontmatter structure (for agents)
+
+**Target:** 95%+ structural compliance
+
+#### 2. Security Validation
+
+Detects dangerous patterns and security issues:
+
+```bash
+bun run security-scan
+```
+
+**Checks:**
+- Hardcoded secrets (API keys, passwords, tokens)
+- Dangerous commands (`rm -rf`, `eval()`, `sudo`)
+- Insecure patterns (curl piped to bash, privileged Docker)
+- XSS vulnerabilities (innerHTML usage)
+- Template injection risks
+
+**Patterns detected:**
+- **Critical**: `rm -rf /`, remote code execution
+- **High**: `sudo`, `chmod`, `eval()`, `exec()`
+- **Medium**: File operations, network requests
+
+#### 3. Quality Validation
+
+Scores content quality and educational value:
+
+```bash
+bun run validate
+```
+
+**Metrics:**
+- Description completeness
+- Example quality and quantity
+- Educational value
+- Clarity and readability
+- Cross-reference quality
+
+**Scoring:** 0-100 scale per command
+
+#### 4. Performance Validation
+
+Ensures fast validation execution:
+
+```bash
+bun run validate
+```
+
+**Targets:**
+- Command discovery: \<100ms
+- Full validation: \<2s
+- **Current performance:** 3ms discovery + 28ms validation
+
+### Command Count Validation
+
+Validation requires exactly 70 commands:
+
+```bash
+EXPECTED_COMMAND_COUNT=70 bun run validate
+```
+
+If adding/removing commands, update the count:
+
+```bash
+# For 71 commands
+EXPECTED_COMMAND_COUNT=71 bun run validate
+```
+
+## Safety System Testing
+
+### Dagger Container Validation
+
+Test the safety system with containerized execution:
+
+```bash
+bun run safety-validate
+```
+
+**Tests:**
+- Pattern detection accuracy
+- Container isolation
+- Resource limits
+- Rollback mechanisms
+- Audit logging
+
+**Current metrics:**
+- 517+ test cases
+- 65.7% safety validation pass rate
+- Automatic dangerous pattern detection
+
+### Safe Command Execution
+
+Test commands safely in containers:
+
+```bash
+# Test mode (dry run)
+./scripts/safe-run.sh "rm -rf dangerous-path" --test
+
+# Real execution with safety
+./scripts/safe-run.sh "bun add untrusted-package" --project-path "/my/project"
+
+# Quick safety shortcuts
+./scripts/quick-safe.sh install    # Safe npm/bun install
+./scripts/quick-safe.sh build      # Safe build operations
+./scripts/quick-safe.sh rm-rf      # Safe file deletion
+```
+
+## Linting Tests
+
+### Markdown Linting
+
+Validate markdown formatting:
+
+```bash
+# Check for issues
+bun run lint
+
+# Auto-fix issues
+bun run lint:fix
+```
+
+**Rules (.markdownlint.json):**
+- Line length: 120 characters max
+- Consistent heading styles
+- Proper list formatting
+- No trailing punctuation in headers
+- Maximum 2 consecutive blank lines
+
+### Link Validation
+
+Check all markdown links:
+
+```bash
+bun run check-links
+```
+
+**Validates:**
+- Internal file links
+- External URLs
+- Anchor links
+- Image references
+
+## Writing Tests
+
+### Test File Structure
+
+Follow Jest best practices:
+
+```javascript
+// tests/my-feature.test.js
+const fs = require('fs');
+const path = require('path');
+const { myFunction } = require('../scripts/my-module');
+
+describe('My Feature', () => {
+  beforeAll(() => {
+    // Setup before all tests
+  });
+
+  afterAll(() => {
+    // Cleanup after all tests
+  });
+
+  beforeEach(() => {
+    // Setup before each test
+  });
+
+  afterEach(() => {
+    // Cleanup after each test
+  });
+
+  describe('myFunction', () => {
+    it('should handle valid input', () => {
+      const result = myFunction('valid');
+      expect(result).toBe(true);
+    });
+
+    it('should throw on invalid input', () => {
+      expect(() => myFunction(null)).toThrow();
+    });
+  });
+});
+```
+
+### Testing Command Structure
+
+Validate command format:
+
+```javascript
+describe('Command Structure', () => {
+  const commandPath = '.claude/commands/02-development/my-command.md';
+  let content;
+
+  beforeAll(() => {
+    content = fs.readFileSync(commandPath, 'utf8');
+  });
+
+  it('should have H1 title', () => {
+    expect(content).toMatch(/^# .+/m);
+  });
+
+  it('should have Usage section', () => {
+    expect(content).toContain('## Usage');
+  });
+
+  it('should have Description section', () => {
+    expect(content).toContain('## Description');
+  });
+
+  it('should have Safety Considerations', () => {
+    expect(content).toContain('## Safety Considerations');
+  });
+
+  it('should have Related Commands', () => {
+    expect(content).toContain('## Related Commands');
+  });
+});
+```
+
+### Testing Validators
+
+Test validation logic:
+
+```javascript
+const { validateStructure } = require('../scripts/validators/structure-validator');
+
+describe('Structure Validator', () => {
+  it('should pass valid markdown', () => {
+    const markdown = `# Test Command\n\n## Usage\n\n## Description\n\n## Safety Considerations\n\n## Related Commands`;
+    const result = validateStructure(markdown, 'test.md');
+    expect(result.valid).toBe(true);
+    expect(result.errors).toHaveLength(0);
+  });
+
+  it('should fail missing sections', () => {
+    const markdown = `# Test Command\n\n## Usage`;
+    const result = validateStructure(markdown, 'test.md');
+    expect(result.valid).toBe(false);
+    expect(result.errors.length).toBeGreaterThan(0);
+  });
+});
+```
+
+### Testing Security Patterns
+
+Validate security detection:
+
+```javascript
+const { detectDangerousPatterns } = require('../scripts/validators/security-validator');
+
+describe('Security Pattern Detection', () => {
+  it('should detect rm -rf /', () => {
+    const code = 'rm -rf /';
+    const patterns = detectDangerousPatterns(code);
+    expect(patterns).toContainEqual(
+      expect.objectContaining({
+        severity: 'critical',
+        message: expect.stringContaining('Recursive file deletion')
+      })
+    );
+  });
+
+  it('should not flag safe rm commands', () => {
+    const code = 'rm temp-file.txt';
+    const patterns = detectDangerousPatterns(code);
+    expect(patterns).toHaveLength(0);
+  });
+});
+```
+
+## CI/CD Testing
+
+### Full CI Pipeline
+
+Run complete validation:
+
+```bash
+bun run ci
+```
+
+**Executes:**
+1. Plugin validation
+2. Command validation (70 commands)
+3. Markdown linting
+4. Link checking
+
+### Pre-commit Testing
+
+Run before committing:
+
+```bash
+bun run precommit
+```
+
+**Validates:**
+- Command count
+- Structure
+- Security
+- Quality
+
+### GitHub Actions Example
+
+```yaml
+name: Test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.1.34
+      
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      
+      - name: Run tests
+        run: bun run test
+      
+      - name: Run CI pipeline
+        run: bun run ci
+```
+
+## Test Coverage
+
+### Collecting Coverage
+
+```bash
+bun run test:jest -- --coverage
+```
+
+**Coverage targets:**
+- Scripts: `scripts/**/*.js`
+- Source: `src/**/*.ts`
+- Validators: `scripts/validators/**/*.js`
+
+### Coverage Reports
+
+Generate detailed reports:
+
+```bash
+bun run test:jest -- --coverage --coverageReporters=html
+```
+
+View report: `open coverage/index.html`
+
+## Performance Testing
+
+### Validation Performance
+
+Measure validation speed:
+
+```bash
+time bun run validate
+```
+
+**Benchmarks:**
+- Discovery: \<100ms target (currently 3ms)
+- Validation: \<2s target (currently 28ms)
+- Full test suite: \<30s
+
+### Load Testing
+
+Test with many commands:
+
+```bash
+EXPECTED_COMMAND_COUNT=100 bun run validate
+```
+
+## Troubleshooting Tests
+
+### Node Version Issues
+
+**Problem:** Jest fails on Node 24+
+
+**Solution:**
+```bash
+# Use Node 22.x LTS
+nvm use 22
+# or
+mise use node@22
+```
+
+### Command Count Mismatch
+
+**Problem:** Expected 70 commands, found X
+
+**Solution:**
+```bash
+# Count actual files
+find .claude/commands -name "*.md" | wc -l
+
+# Update plugin.json if needed
+# Update EXPECTED_COMMAND_COUNT
+```
+
+### Failing Security Tests
+
+**Problem:** Security scan reports issues
+
+**Solution:**
+1. Review dangerous patterns in code blocks
+2. Add skip keywords if examples
+3. Document safety in Safety Considerations
+4. Use container isolation for dangerous commands
+
+### Linting Failures
+
+**Problem:** Markdown lint errors
+
+**Solution:**
+```bash
+# Auto-fix most issues
+bun run lint:fix
+
+# Review .markdownlint.json for rules
+```
+
+## Best Practices
+
+### Test Organization
+
+- Group related tests in `describe` blocks
+- Use descriptive test names
+- Keep tests focused and isolated
+- Clean up resources after tests
+
+### Test Data
+
+- Use realistic test data
+- Create fixtures for complex scenarios
+- Mock external dependencies
+- Test edge cases and error conditions
+
+### Assertions
+
+- Use specific matchers
+- Test both success and failure
+- Verify error messages
+- Check side effects
+
+### Performance
+
+- Keep tests fast (\<30s total)
+- Avoid unnecessary file I/O
+- Use beforeAll for expensive setup
+- Parallelize when possible
+
+## Next Steps
+
+- Learn [Validation System](/development/validation-system) internals
+- Review [Code Style](/development/code-style) guidelines
+- Explore [Command Structure](/development/command-structure) format
+- Understand [Architecture](/development/architecture) design

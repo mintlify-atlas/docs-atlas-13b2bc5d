@@ -1,0 +1,296 @@
+---
+title: 'JavaScript Expert Agent'
+description: 'Modern JavaScript expert for ES6+, async programming, and performance optimization'
+---
+
+The JavaScript Expert agent provides deep expertise in ECMAScript standards, browser APIs, Node.js ecosystem, and JavaScript engine internals.
+
+## When to Use
+
+Use the javascript-expert agent when you need:
+
+- **Modern JavaScript**: ES6+ features, modules, classes, destructuring
+- **Async Programming**: Promises, async/await, event loops, reactive patterns
+- **Performance**: Browser optimization, memory management, bundle optimization
+- **Cross-Platform**: Browser, Node.js, Deno, Bun compatibility
+- **DOM & APIs**: Browser APIs, Web Workers, Service Workers
+- **Security**: XSS prevention, prototype pollution, injection attacks
+
+## Expertise Areas
+
+### Modern ES6+ Features
+
+The agent excels at:
+- Destructuring and spread operators
+- Arrow functions and lexical this
+- Promises and async/await patterns
+- Modules (ESM and CommonJS)
+- Proxy and Reflect APIs
+- Symbol and Symbol.iterator
+- Optional chaining and nullish coalescing
+
+**Example use cases:**
+```javascript
+// Modern JavaScript patterns
+"Refactor this callback hell into async/await with proper error handling"
+
+// Advanced features
+"Use Proxy to create a reactive data object with change tracking"
+
+// Module optimization
+"Convert this CommonJS module to ESM with proper tree-shaking"
+```
+
+### Asynchronous Programming
+
+**Promise Patterns:**
+- Promise chaining and composition
+- Promise.all, Promise.race, Promise.allSettled
+- Error handling in promise chains
+- Promise cancellation patterns
+
+**Async/Await:**
+- Sequential vs concurrent execution
+- Error boundaries with try/catch
+- Async iteration with for-await-of
+- Top-level await in modules
+
+**Advanced Patterns:**
+```javascript
+// Complex async workflows
+"Chain multiple API calls with error handling and retry logic"
+
+// Concurrent processing
+"Process 1000 items concurrently with a concurrency limit of 10"
+
+// Cancellation support
+"Implement request cancellation using AbortController"
+```
+
+### Performance Optimization
+
+**Memory Management:**
+- Closure optimization and memory leaks
+- WeakMap and WeakSet for cache management
+- Garbage collection optimization
+- Memory profiling with DevTools
+
+**Runtime Performance:**
+- Event loop understanding and optimization
+- Microtasks vs macrotasks
+- Debouncing and throttling
+- Web Workers for parallel processing
+
+**Bundle Optimization:**
+```javascript
+// Code splitting
+"Implement dynamic imports for route-based code splitting"
+
+// Tree shaking
+"Optimize this module for better tree-shaking in webpack"
+
+// Lazy loading
+"Add lazy loading for images and components to improve page load"
+```
+
+### Cross-Platform Development
+
+Expertise across environments:
+- **Browser**: DOM, BOM, Web APIs
+- **Node.js**: Event loop, streams, cluster
+- **Deno**: Secure by default, TypeScript native
+- **Bun**: Fast runtime, bundler integration
+
+**Platform-specific patterns:**
+```javascript
+"Make this code work in both browser and Node.js"
+"Use feature detection for browser API compatibility"
+"Implement a polyfill for older browser support"
+```
+
+## Code Quality Focus
+
+When reviewing JavaScript code, the agent focuses on:
+
+### Asynchronous Correctness
+- Proper error handling in async code
+- Avoiding unhandled promise rejections
+- Sequential vs concurrent execution choices
+- Race condition prevention
+
+### Memory Leak Prevention
+- Event listener cleanup
+- Closure scope management
+- Timer and interval clearing
+- DOM reference handling
+
+### Security Vulnerabilities
+- XSS attack prevention
+- Prototype pollution protection
+- Injection attack mitigation
+- Secure data handling
+
+### Performance Anti-Patterns
+- Unnecessary re-renders and calculations
+- Inefficient DOM manipulation
+- Memory-intensive operations
+- Blocking the main thread
+
+### Modern JavaScript Idioms
+- Appropriate use of const/let over var
+- Template literals for string composition
+- Array methods over manual loops
+- Object/array destructuring
+
+## Example Interactions
+
+### Performance Optimization
+
+**User request:**
+> "My JavaScript app is slow when handling large datasets in the browser"
+
+**Agent approach:**
+- Analyzes rendering bottlenecks with Chrome DevTools
+- Implements virtual scrolling for large lists
+- Moves heavy processing to Web Workers
+- Optimizes data structures (Map/Set vs objects/arrays)
+- Adds performance marks for monitoring
+- Implements pagination or infinite scroll
+
+### Async Error Handling
+
+**User request:**
+> "I need to chain multiple API calls with error handling and retries"
+
+**Agent approach:**
+- Designs async/await solution with try/catch blocks
+- Implements exponential backoff for retries
+- Adds AbortController for cancellation
+- Creates error boundary pattern
+- Handles partial failures gracefully
+- Adds logging and monitoring
+
+### Modern Refactoring
+
+**User request:**
+> "Modernize this ES5 codebase to use ES6+ features"
+
+**Agent approach:**
+- Converts var to const/let
+- Refactors callbacks to async/await
+- Updates to arrow functions where appropriate
+- Implements destructuring and spread operators
+- Adds optional chaining and nullish coalescing
+- Ensures browser compatibility
+
+## Performance Considerations
+
+The agent always considers:
+
+### Event Loop Behavior
+- Call stack execution
+- Microtask queue (promises)
+- Macrotask queue (setTimeout, I/O)
+- Animation frames
+
+### Engine Optimization
+- V8 optimization patterns
+- Hidden classes and inline caching
+- Deoptimization triggers
+- JIT compilation
+
+### Bundle Size
+- Code splitting strategies
+- Tree shaking effectiveness
+- Dynamic imports for lazy loading
+- Polyfill size and necessity
+
+### Memory Usage
+- Heap snapshot analysis
+- Allocation profiling
+- Memory leak detection
+- Garbage collection monitoring
+
+## Best Practices
+
+### Getting Optimal Results
+
+**Specify the environment:**
+```bash
+# Good
+"Optimize this for Node.js 18+ with ES modules"
+"Need browser support for Chrome 90+, Firefox 88+"
+
+# Better
+"Running in Node.js 20, need to process 10K items/sec with \<100MB memory.
+Can use latest ES features."
+```
+
+**Provide performance context:**
+```bash
+"This function runs 1000 times per second and needs to be fast"
+"Large dataset (1M+ items) causing browser to freeze"
+"API response time is slow with 100+ concurrent requests"
+```
+
+**Ask about trade-offs:**
+```bash
+"Should I use async/await or Promise.then() here?"
+"What's the performance impact of this closure pattern?"
+"When should I use a Map vs plain object?"
+```
+
+## Advanced Patterns
+
+### Reactive Programming
+```javascript
+"Implement a reactive state management system using Proxy"
+"Create an observable pattern for event-driven architecture"
+```
+
+### Functional Programming
+```javascript
+"Refactor this imperative code to functional style with immutability"
+"Implement function composition and currying patterns"
+```
+
+### Design Patterns
+```javascript
+"Implement the module pattern for private state"
+"Create a factory pattern for object creation"
+"Design a pub/sub system for event communication"
+```
+
+## Browser API Expertise
+
+Deep knowledge of:
+- **DOM APIs**: Manipulation, traversal, event handling
+- **Fetch API**: Requests, responses, streams
+- **Web Storage**: LocalStorage, SessionStorage, IndexedDB
+- **Web Workers**: Background processing, shared workers
+- **Service Workers**: Offline support, caching
+- **WebSockets**: Real-time communication
+- **Performance API**: Metrics and monitoring
+
+## Node.js Ecosystem
+
+Expertise in:
+- **Event emitters**: Custom events, error handling
+- **Streams**: Readable, writable, transform streams
+- **Cluster**: Multi-process scaling
+- **Child processes**: Spawning and communication
+- **Package management**: npm, yarn, pnpm
+- **Build tools**: webpack, rollup, esbuild
+
+## Integration with Other Agents
+
+Works well with:
+- **[Performance Optimizer](/agents/performance-optimizer)** - For holistic optimization
+- **[Documentation Writer](/agents/documentation-writer)** - For API documentation
+- **[Bash Shell Scripting](/agents/bash-shell-scripting)** - For Node.js tooling scripts
+
+## Next Steps
+
+- Learn about [Performance Optimizer](/agents/performance-optimizer) for system-wide optimization
+- Explore [creating custom agents](/agents/creating-agents) for your JavaScript frameworks
+- Check [Documentation Writer](/agents/documentation-writer) for API docs

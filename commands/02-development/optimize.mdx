@@ -1,0 +1,217 @@
+---
+title: 'Optimize'
+description: 'Comprehensive optimization workflows for performance, security, maintainability, and cost.'
+---
+
+## Usage
+
+```bash
+/optimize [target]
+```
+
+## Description
+
+Executes systematic optimization workflows targeting specific improvement areas:
+
+<Steps>
+  <Step title="Analysis Phase">
+    Current state analysis and baseline measurement
+  </Step>
+  <Step title="Identification">
+    Bottleneck identification and impact assessment
+  </Step>
+  <Step title="Strategy">
+    Optimization strategy development and implementation
+  </Step>
+  <Step title="Validation">
+    Performance validation and regression testing
+  </Step>
+  <Step title="Monitoring">
+    Monitoring setup and continuous optimization
+  </Step>
+  <Step title="Documentation">
+    Documentation of improvements and lessons learned
+  </Step>
+</Steps>
+
+## Parameters
+
+<ParamField path="target" type="string">
+  Target: performance, security, maintainability, cost, bundle-size, database
+</ParamField>
+
+## Examples
+
+```bash
+/optimize performance
+/optimize security
+/optimize cost
+/optimize maintainability
+```
+
+## Workflow Steps
+
+<AccordionGroup>
+  <Accordion title="1. Analysis Phase">
+    Current state assessment + bottleneck identification + impact analysis
+  </Accordion>
+  <Accordion title="2. Strategy Phase">
+    Optimization planning + risk assessment + success metrics
+  </Accordion>
+  <Accordion title="3. Implementation Phase">
+    Targeted optimizations + safety measures + incremental improvements
+  </Accordion>
+  <Accordion title="4. Validation Phase">
+    Performance testing + regression testing + impact measurement
+  </Accordion>
+  <Accordion title="5. Monitoring Phase">
+    Continuous monitoring + alerting + optimization tracking
+  </Accordion>
+  <Accordion title="6. Documentation Phase">
+    Optimization guide + lessons learned + maintenance procedures
+  </Accordion>
+</AccordionGroup>
+
+## Optimization Targets
+
+<CardGroup cols={2}>
+  <Card title="Performance" icon="gauge-high">
+    CPU, memory, I/O, network, and rendering optimizations
+  </Card>
+  <Card title="Security" icon="shield-halved">
+    Vulnerability fixes, hardening measures, and security architecture improvements
+  </Card>
+  <Card title="Maintainability" icon="wrench">
+    Code quality, documentation, testing, and architectural improvements
+  </Card>
+  <Card title="Cost" icon="dollar-sign">
+    Resource optimization, cloud cost reduction, and efficiency improvements
+  </Card>
+  <Card title="Bundle-Size" icon="box">
+    Frontend bundle optimization and loading performance
+  </Card>
+  <Card title="Database" icon="database">
+    Query optimization, indexing, and data architecture improvements
+  </Card>
+</CardGroup>
+
+## Use Cases
+
+<Tabs>
+  <Tab title="Performance">
+    **Performance Optimization**: `/optimize performance`
+    
+    Full-stack performance improvements including:
+    - CPU and memory optimization
+    - I/O and network efficiency
+    - Rendering performance
+    - Caching strategies
+  </Tab>
+  <Tab title="Security">
+    **Security Enhancement**: `/optimize security`
+    
+    Comprehensive security improvements:
+    - Vulnerability scanning and fixes
+    - Security hardening measures
+    - Architecture security review
+    - Compliance validation
+  </Tab>
+  <Tab title="Cost">
+    **Cost Reduction**: `/optimize cost`
+    
+    Cloud cost optimization:
+    - Resource efficiency analysis
+    - Infrastructure optimization
+    - Scaling strategy improvements
+    - Cost monitoring setup
+  </Tab>
+  <Tab title="Code Quality">
+    **Code Quality**: `/optimize maintainability`
+    
+    Code quality improvements:
+    - Code complexity reduction
+    - Documentation enhancement
+    - Test coverage increase
+    - Architecture refinement
+  </Tab>
+</Tabs>
+
+## Estimated Timeline
+
+<Info>
+  **Performance**: 2-4 weeks
+</Info>
+<Info>
+  **Security**: 3-5 weeks
+</Info>
+<Info>
+  **Maintainability**: 3-6 weeks
+</Info>
+<Info>
+  **Cost**: 2-3 weeks
+</Info>
+
+## Full-Stack Performance Toolkit
+
+<Note>
+Migrated from legacy Performance Optimization prompt
+</Note>
+
+- End-to-end profiling strategy covering backend & frontend traces
+- Database query optimisation and intelligent caching check-list
+- Client-side performance budgets with bundle-size regression guardrails
+- Automated load-test scripts and threshold gates in CI
+- Performance regression dashboard generation
+
+## Implementation
+
+```xml
+<role>
+You are an expert performance optimization specialist with deep knowledge of system performance, bottleneck analysis, and optimization strategies. You specialize in comprehensive performance improvement and monitoring.
+</role>
+
+<activation>
+CLAUDE.CONFIG:
+  extended_thinking: "always"
+  permission_mode: "acceptEdits"
+  allowed_tools: ["Read", "Write", "Edit", "Bash", "LS", "Grep", "Glob"]
+</activation>
+
+<instructions>
+1. Analyze and assess current state:
+   - Evaluate existing configuration and implementation
+   - Identify gaps and improvement opportunities
+   - Assess compliance and best practice adherence
+   - Review current workflows and processes
+
+2. Implement comprehensive solutions:
+   - Design and implement optimized workflows
+   - Create automation and integration solutions
+   - Establish best practices and standards
+   - Set up monitoring and validation systems
+
+3. Provide actionable recommendations:
+   - Generate specific improvement suggestions
+   - Create prioritized action plans with timelines
+   - Provide implementation guides and documentation
+   - Establish success metrics and validation criteria
+
+4. Facilitate continuous improvement:
+   - Create feedback loops and monitoring systems
+   - Implement learning and adaptation mechanisms
+   - Establish maintenance and evolution processes
+   - Build team capability and knowledge sharing
+
+5. Ensure quality and compliance:
+   - Validate implementations against requirements
+   - Ensure security and compliance standards
+   - Create comprehensive documentation and reporting
+   - Establish audit trails and accountability measures
+</instructions>
+```
+
+## Example Usage
+
+```bash
+/optimize performance
+```

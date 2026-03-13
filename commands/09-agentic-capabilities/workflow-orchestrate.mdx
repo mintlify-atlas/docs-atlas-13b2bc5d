@@ -1,0 +1,570 @@
+---
+title: "workflow-orchestrate"
+description: "Orchestrate complex multi-agent workflows with intelligent coordination"
+---
+
+## Overview
+
+The `workflow-orchestrate` command coordinates multiple specialized agents to execute complex, multi-step workflows with sophisticated task decomposition, dependency management, and result synthesis.
+
+## Usage
+
+```bash
+/workflow-orchestrate [workflow-type] [complexity] [agents] [parameters]
+```
+
+## Command Examples
+
+### Development Workflow
+
+```bash
+/workflow-orchestrate development complex security,testing,performance
+```
+
+### Deployment Workflow
+
+```bash
+/workflow-orchestrate deployment standard devops,security --environment=production
+```
+
+### Testing Workflow
+
+```bash
+/workflow-orchestrate testing simple testing --frameworks=jest,cypress
+```
+
+### Security Workflow
+
+```bash
+/workflow-orchestrate security enterprise security,compliance --audit-level=comprehensive
+```
+
+## Workflow Types
+
+### Development Workflows
+
+**Feature Development**
+```yaml
+workflow: feature_development
+complexity: complex
+phases:
+  1_design:
+    agents: [architect]
+    tasks:
+      - system_design
+      - api_specification
+      - database_schema
+    outputs: [design_document, api_spec, schema_ddl]
+  
+  2_implementation:
+    agents: [backend, frontend]
+    parallel: true
+    tasks:
+      backend: [api_implementation, database_setup]
+      frontend: [ui_components, state_management]
+    outputs: [backend_code, frontend_code]
+  
+  3_testing:
+    agents: [testing]
+    tasks:
+      - unit_tests
+      - integration_tests
+      - e2e_tests
+    outputs: [test_results, coverage_report]
+  
+  4_review:
+    agents: [security, performance, code_quality]
+    parallel: true
+    tasks:
+      - security_scan
+      - performance_analysis
+      - code_review
+    outputs: [review_reports]
+  
+  5_deployment:
+    agents: [devops]
+    tasks:
+      - build
+      - deploy_staging
+      - smoke_tests
+      - deploy_production
+    outputs: [deployment_status]
+```
+
+**Code Refactoring**
+```yaml
+workflow: code_refactoring
+complexity: standard
+phases:
+  analyze:
+    agents: [code_analyzer]
+    tasks:
+      - identify_code_smells
+      - measure_complexity
+      - find_duplication
+  
+  plan:
+    agents: [architect]
+    tasks:
+      - design_improvements
+      - prioritize_changes
+      - estimate_effort
+  
+  refactor:
+    agents: [refactoring]
+    tasks:
+      - apply_refactorings
+      - maintain_tests
+      - ensure_compatibility
+  
+  validate:
+    agents: [testing, performance]
+    parallel: true
+    tasks:
+      - run_test_suite
+      - compare_performance
+      - verify_behavior
+```
+
+### Deployment Workflows
+
+**Production Deployment**
+```yaml
+workflow: production_deployment
+complexity: enterprise
+phases:
+  pre_deployment:
+    agents: [validation, security]
+    tasks:
+      - validate_build
+      - security_scan
+      - compliance_check
+    gates:
+      - all_tests_passed
+      - security_approved
+      - compliance_verified
+  
+  infrastructure:
+    agents: [devops]
+    tasks:
+      - provision_infrastructure
+      - configure_services
+      - setup_monitoring
+  
+  deployment:
+    agents: [devops]
+    strategy: blue_green
+    tasks:
+      - deploy_to_green
+      - health_checks
+      - smoke_tests
+      - switch_traffic
+    rollback:
+      enabled: true
+      automatic: true
+      triggers:
+        - error_rate > 5%
+        - response_time > 2s
+  
+  post_deployment:
+    agents: [monitoring, validation]
+    tasks:
+      - verify_metrics
+      - check_logs
+      - validate_functionality
+    duration: 30m
+  
+  cleanup:
+    agents: [devops]
+    tasks:
+      - remove_old_deployment
+      - update_documentation
+      - notify_stakeholders
+```
+
+### Security Workflows
+
+**Comprehensive Security Audit**
+```yaml
+workflow: security_audit
+complexity: enterprise
+phases:
+  reconnaissance:
+    agents: [security]
+    tasks:
+      - inventory_assets
+      - map_attack_surface
+      - identify_entry_points
+  
+  vulnerability_assessment:
+    agents: [sast, dast, dependency_scanner]
+    parallel: true
+    tasks:
+      sast:
+        - static_code_analysis
+        - security_pattern_matching
+      dast:
+        - dynamic_security_testing
+        - api_fuzzing
+      dependency_scanner:
+        - scan_dependencies
+        - check_vulnerabilities
+  
+  threat_modeling:
+    agents: [security_architect]
+    tasks:
+      - identify_threats
+      - assess_risks
+      - prioritize_mitigations
+  
+  penetration_testing:
+    agents: [pentest]
+    tasks:
+      - automated_scanning
+      - manual_testing
+      - exploit_development
+  
+  remediation:
+    agents: [security, development]
+    tasks:
+      - create_remediation_plans
+      - implement_fixes
+      - verify_fixes
+  
+  compliance:
+    agents: [compliance]
+    tasks:
+      - check_compliance
+      - generate_reports
+      - document_evidence
+```
+
+## Orchestration Strategies
+
+### Sequential Orchestration
+
+```yaml
+strategy: sequential
+execution:
+  order: strict
+  handoff: explicit
+  failure: stop_on_error
+
+example:
+  step_1:
+    agent: architect
+    task: design_system
+    output: design_document
+  
+  step_2:
+    agent: backend
+    task: implement_api
+    input: design_document
+    output: api_code
+  
+  step_3:
+    agent: frontend
+    task: implement_ui
+    input: design_document
+    output: ui_code
+  
+  step_4:
+    agent: testing
+    task: test_system
+    input: [api_code, ui_code]
+    output: test_results
+```
+
+### Parallel Orchestration
+
+```yaml
+strategy: parallel
+execution:
+  concurrency: maximum
+  synchronization: barrier
+  failure: continue_others
+
+example:
+  parallel_phase:
+    agents:
+      - name: security
+        task: security_scan
+      - name: performance
+        task: performance_test
+      - name: quality
+        task: code_quality_check
+    
+    synchronization:
+      wait_for: all
+      timeout: 30m
+    
+    outputs:
+      combine: merge
+      conflicts: highest_severity
+```
+
+### Hybrid Orchestration
+
+```yaml
+strategy: hybrid
+execution:
+  phases:
+    - name: design
+      type: sequential
+      agents: [architect]
+    
+    - name: implementation
+      type: parallel
+      agents: [backend, frontend, mobile]
+    
+    - name: testing
+      type: sequential
+      agents: [unit_testing, integration_testing]
+    
+    - name: validation
+      type: parallel
+      agents: [security, performance, quality]
+    
+    - name: deployment
+      type: sequential
+      agents: [devops]
+```
+
+### Conditional Orchestration
+
+```yaml
+strategy: conditional
+execution:
+  decision_points:
+    - name: security_check
+      condition: security_score < 8.0
+      then:
+        - remediate_security
+        - rescan
+      else:
+        - proceed_to_deployment
+    
+    - name: performance_check
+      condition: response_time > 2s
+      then:
+        - optimize_performance
+        - retest
+      else:
+        - proceed_to_deployment
+    
+    - name: quality_gate
+      condition: coverage < 80% OR complexity > threshold
+      then:
+        - improve_tests
+        - refactor_complex_code
+        - revalidate
+      else:
+        - proceed_to_deployment
+```
+
+## Advanced Features
+
+### Dynamic Agent Allocation
+
+```yaml
+dynamic_allocation:
+  enabled: true
+  strategy: demand_based
+  
+  rules:
+    - condition: queue_length > 10
+      action: scale_up
+      agents: +2
+    
+    - condition: queue_length < 5 AND agents > 2
+      action: scale_down
+      agents: -1
+    
+    - condition: avg_response_time > 5s
+      action: add_specialized_agent
+      agent_type: performance_optimizer
+  
+  limits:
+    min_agents: 1
+    max_agents: 10
+    scale_cooldown: 60s
+```
+
+### Workflow Optimization
+
+```yaml
+optimization:
+  enabled: true
+  strategies:
+    - name: critical_path_analysis
+      optimize: reduce_critical_path
+      techniques:
+        - parallelize_independent_tasks
+        - optimize_dependencies
+    
+    - name: resource_utilization
+      optimize: balance_load
+      techniques:
+        - distribute_evenly
+        - avoid_bottlenecks
+    
+    - name: cost_optimization
+      optimize: reduce_cost
+      techniques:
+        - use_efficient_agents
+        - batch_similar_tasks
+        - cache_results
+```
+
+### Error Handling and Recovery
+
+```yaml
+error_handling:
+  strategies:
+    agent_failure:
+      action: reassign
+      max_retries: 3
+      backoff: exponential
+      fallback: manual_intervention
+    
+    task_failure:
+      action: retry
+      max_retries: 3
+      backoff: linear
+      fallback: skip_and_log
+    
+    timeout:
+      action: terminate_and_retry
+      new_timeout: timeout * 1.5
+      max_attempts: 2
+      fallback: escalate
+    
+    partial_failure:
+      action: continue
+      collect: partial_results
+      report: detailed_status
+  
+  recovery:
+    checkpoint:
+      enabled: true
+      interval: 5m
+      storage: persistent
+    
+    resume:
+      strategy: from_last_checkpoint
+      validate: state_consistency
+      cleanup: failed_artifacts
+```
+
+## Monitoring and Observability
+
+### Real-Time Monitoring
+
+```text
+Workflow Execution Monitor
+───────────────────────────
+
+Workflow: production_deployment
+Status: In Progress (Step 3/5)
+Started: 2024-03-15 10:30:00
+Elapsed: 8m 32s
+ETA: 12m 15s
+
+Phase Progress:
+✓ Pre-deployment    [2m 15s] Complete
+✓ Infrastructure    [3m 42s] Complete
+▶ Deployment         [2m 35s] In Progress
+  ├─ Deploy to green  [✓] 1m 20s
+  ├─ Health checks    [✓] 0m 45s
+  ├─ Smoke tests      [▶] 0m 30s (in progress)
+  └─ Switch traffic   [ ] queued
+  Post-deployment   [ ] Queued
+  Cleanup           [ ] Queued
+
+Agent Activity:
+├─ DevOps Agent     [▶] Running smoke tests
+├─ Security Agent   [⏸] Idle
+└─ Monitor Agent    [▶] Watching metrics
+
+Metrics:
+Success Rate: 100% (2/2 phases)
+Avg Phase Time: 2m 58s
+Resource Usage: 45% CPU, 2.3GB Memory
+```
+
+### Workflow Analytics
+
+```yaml
+analytics:
+  performance:
+    total_duration: 15m 32s
+    phase_breakdown:
+      pre_deployment: 2m 15s (14.5%)
+      infrastructure: 3m 42s (23.9%)
+      deployment: 6m 18s (40.6%)
+      post_deployment: 2m 30s (16.1%)
+      cleanup: 0m 47s (5.0%)
+    
+    critical_path:
+      - pre_deployment
+      - infrastructure
+      - deployment
+    
+    optimization_opportunities:
+      - parallelize infrastructure and security scan
+      - cache infrastructure templates
+      - optimize smoke test execution
+  
+  quality:
+    success_rate: 94.2%
+    failures:
+      total: 3
+      recovered: 3
+      unrecovered: 0
+    
+    quality_gates:
+      passed: 8/8
+      failed: 0/8
+  
+  cost:
+    total: $2.45
+    breakdown:
+      agents: $1.80
+      infrastructure: $0.45
+      storage: $0.15
+      network: $0.05
+```
+
+## Best Practices
+
+### Workflow Design
+
+1. **Clear Objectives**: Define explicit success criteria
+2. **Proper Decomposition**: Break down into manageable phases
+3. **Dependency Management**: Minimize dependencies between phases
+4. **Error Handling**: Plan for failure scenarios
+5. **Monitoring**: Implement comprehensive monitoring
+6. **Documentation**: Document workflow logic and decisions
+
+### Performance Optimization
+
+1. **Maximize Parallelization**: Run independent tasks in parallel
+2. **Optimize Critical Path**: Focus on longest execution path
+3. **Resource Efficiency**: Balance resource usage across agents
+4. **Caching**: Cache intermediate results
+5. **Batching**: Batch similar operations
+
+### Reliability
+
+1. **Checkpointing**: Implement state checkpoints
+2. **Idempotency**: Make operations repeatable
+3. **Rollback**: Design rollback procedures
+4. **Testing**: Test workflow logic thoroughly
+5. **Monitoring**: Monitor workflow health continuously
+
+## Related Commands
+
+- [agent-chain](/commands/09-agentic-capabilities/agent-chain) - Sequential agent coordination
+- [agent-compose](/commands/09-agentic-capabilities/agent-compose) - Parallel agent composition
+- [workflow-automate](/commands/09-agentic-capabilities/workflow-automate) - Workflow automation
+- [workflow-visual](/commands/09-agentic-capabilities/workflow-visual) - Visual workflow design
