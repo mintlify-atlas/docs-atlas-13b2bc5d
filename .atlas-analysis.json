@@ -1,0 +1,329 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "ccprompts",
+  "projectDescription": "A comprehensive Claude Code plugin with 70+ slash commands, specialized AI agents, and a Dagger-based safety system for enterprise development workflows.",
+  "theme": "aspen",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/commands",
+              "concepts/agents",
+              "concepts/safety-system",
+              "concepts/validation"
+            ]
+          },
+          {
+            "group": "Plugin Usage",
+            "pages": [
+              "plugin/installation",
+              "plugin/team-setup",
+              "plugin/marketplace"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Commands",
+        "groups": [
+          {
+            "group": "Workflow",
+            "pages": [
+              "commands/00-initial-workflow/analyze-project",
+              "commands/00-initial-workflow/intelligent-chain"
+            ]
+          },
+          {
+            "group": "Project Setup",
+            "pages": [
+              "commands/01-project-setup/document",
+              "commands/01-project-setup/learn",
+              "commands/01-project-setup/mcp"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "commands/02-development/backup",
+              "commands/02-development/debug-session",
+              "commands/02-development/migrate",
+              "commands/02-development/optimize",
+              "commands/02-development/refactor"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "commands/03-security/audit-security",
+              "commands/03-security/comply",
+              "commands/03-security/harden",
+              "commands/03-security/incident-response"
+            ]
+          },
+          {
+            "group": "Testing",
+            "pages": [
+              "commands/04-testing/test",
+              "commands/04-testing/troubleshoot"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "commands/05-deployment/deploy",
+              "commands/05-deployment/git",
+              "commands/05-deployment/pre-commit",
+              "commands/05-deployment/setup-ci"
+            ]
+          },
+          {
+            "group": "Collaboration",
+            "pages": [
+              "commands/06-collaboration/code-review",
+              "commands/06-collaboration/daily-standup",
+              "commands/06-collaboration/release-notes",
+              "commands/06-collaboration/sprint-planning"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "commands/07-utilities/best-practices",
+              "commands/07-utilities/export-config",
+              "commands/07-utilities/list-prompts",
+              "commands/07-utilities/prompt-stats",
+              "commands/07-utilities/search-prompts",
+              "commands/07-utilities/tech-debt",
+              "commands/07-utilities/workflow-builder"
+            ]
+          },
+          {
+            "group": "Extras",
+            "pages": [
+              "commands/08-extras/health-check",
+              "commands/08-extras/knowledge-base",
+              "commands/08-extras/modernize",
+              "commands/08-extras/quick-fix"
+            ]
+          },
+          {
+            "group": "Agentic Capabilities",
+            "pages": [
+              "commands/09-agentic-capabilities/agent-chain",
+              "commands/09-agentic-capabilities/agent-compose",
+              "commands/09-agentic-capabilities/agent-init",
+              "commands/09-agentic-capabilities/ai-sdk",
+              "commands/09-agentic-capabilities/context-optimize",
+              "commands/09-agentic-capabilities/dashboard",
+              "commands/09-agentic-capabilities/mcp-discover",
+              "commands/09-agentic-capabilities/mcp-registry",
+              "commands/09-agentic-capabilities/parallel-agent",
+              "commands/09-agentic-capabilities/prompt-engineer",
+              "commands/09-agentic-capabilities/tool-discover",
+              "commands/09-agentic-capabilities/workflow-orchestrate"
+            ]
+          },
+          {
+            "group": "AI-Native Development",
+            "pages": [
+              "commands/10-ai-native-development/ai-architect",
+              "commands/10-ai-native-development/ai-pair-program",
+              "commands/10-ai-native-development/code-explain",
+              "commands/10-ai-native-development/context-graph",
+              "commands/10-ai-native-development/llm-optimize",
+              "commands/10-ai-native-development/pattern-detect",
+              "commands/10-ai-native-development/prompt-library",
+              "commands/10-ai-native-development/semantic-search",
+              "commands/10-ai-native-development/smart-refactor",
+              "commands/10-ai-native-development/test-generate"
+            ]
+          },
+          {
+            "group": "Enterprise Scale",
+            "pages": [
+              "commands/11-enterprise-scale/compliance-report",
+              "commands/11-enterprise-scale/dependency-map",
+              "commands/11-enterprise-scale/enterprise-onboard",
+              "commands/11-enterprise-scale/governance",
+              "commands/11-enterprise-scale/impact-analysis",
+              "commands/11-enterprise-scale/monorepo",
+              "commands/11-enterprise-scale/multi-repo-sync",
+              "commands/11-enterprise-scale/policy-enforce"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agents",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "agents/overview",
+              "agents/creating-agents"
+            ]
+          },
+          {
+            "group": "Language Experts",
+            "pages": [
+              "agents/python-pro",
+              "agents/javascript-expert",
+              "agents/golang-pro",
+              "agents/rust-expert"
+            ]
+          },
+          {
+            "group": "Specialized Agents",
+            "pages": [
+              "agents/bash-shell-scripting",
+              "agents/fastapi-optimizer",
+              "agents/performance-optimizer",
+              "agents/systems-architect",
+              "agents/documentation-writer",
+              "agents/agent-template-wizard"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Safety & Validation",
+        "groups": [
+          {
+            "group": "Safety System",
+            "pages": [
+              "safety/overview",
+              "safety/dagger-containers",
+              "safety/dangerous-patterns",
+              "safety/safe-execution"
+            ]
+          },
+          {
+            "group": "Validation",
+            "pages": [
+              "validation/overview",
+              "validation/structural",
+              "validation/security",
+              "validation/quality",
+              "validation/performance"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/contributing",
+              "development/adding-commands",
+              "development/testing",
+              "development/code-style"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "development/architecture",
+              "development/command-structure",
+              "development/validation-system",
+              "development/plugin-system"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "70+ slash commands organized across 12 development phases",
+    "10 specialized AI agents for domain expertise",
+    "Dagger-based containerized safety system for secure command execution",
+    "Multi-dimensional validation (structural, security, quality, performance)",
+    "Agent template system with wizard-based creation",
+    "MCP server discovery and integration",
+    "Enterprise governance and multi-repo management",
+    "Team collaboration workflows and plugin marketplace support"
+  ],
+  "publicApiSurface": [
+    "/analyze-project",
+    "/intelligent-chain",
+    "/document",
+    "/learn",
+    "/mcp",
+    "/backup",
+    "/debug-session",
+    "/migrate",
+    "/optimize",
+    "/refactor",
+    "/audit-security",
+    "/comply",
+    "/harden",
+    "/incident-response",
+    "/test",
+    "/troubleshoot",
+    "/deploy",
+    "/git",
+    "/pre-commit",
+    "/setup-ci",
+    "/code-review",
+    "/daily-standup",
+    "/release-notes",
+    "/sprint-planning",
+    "/best-practices",
+    "/export-config",
+    "/list-prompts",
+    "/prompt-stats",
+    "/search-prompts",
+    "/tech-debt",
+    "/workflow-builder",
+    "/health-check",
+    "/knowledge-base",
+    "/modernize",
+    "/quick-fix",
+    "/agent-chain",
+    "/agent-compose",
+    "/agent-init",
+    "/ai-sdk",
+    "/context-optimize",
+    "/dashboard",
+    "/mcp-discover",
+    "/mcp-registry",
+    "/parallel-agent",
+    "/prompt-engineer",
+    "/tool-discover",
+    "/workflow-orchestrate",
+    "/ai-architect",
+    "/ai-pair-program",
+    "/code-explain",
+    "/context-graph",
+    "/llm-optimize",
+    "/pattern-detect",
+    "/prompt-library",
+    "/semantic-search",
+    "/smart-refactor",
+    "/test-generate",
+    "/compliance-report",
+    "/dependency-map",
+    "/enterprise-onboard",
+    "/governance",
+    "/impact-analysis",
+    "/monorepo",
+    "/multi-repo-sync",
+    "/policy-enforce"
+  ]
+}
